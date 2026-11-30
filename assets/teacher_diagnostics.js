@@ -75,6 +75,36 @@
       misconceptionEn: 'Surface Praise: showering praise only on quick responders while shy or back-bench students remain passive.',
       misconceptionHi: 'केवल जल्दी उत्तर देने वाले 2-3 बच्चों की तारीफ करना, जबकि बाकी बच्चे मूकदर्शक बने रहें।'
     },
+    VIDEO_PEDAGOGY: {
+      cycle: 'NOV',
+      qNum: 'Q220',
+      domainEn: 'Using Videos for Active Discussion (November)',
+      domainHi: 'वीडियो द्वारा सक्रिय कक्षा संवाद (नवंबर सत्र)',
+      bestPracticeEn: 'Ask a warm-up question before the video, pause mid-way for student guesses, and hold a discussion afterward.',
+      bestPracticeHi: 'वीडियो से पहले पूर्व अनुभव जानें, बीच में रोककर अनुमान लगवाएं और अंत में सामूहिक चर्चा करवाएं।',
+      misconceptionEn: 'Playing the video start-to-finish without pauses and moving straight to Q&A.',
+      misconceptionHi: 'वीडियो को बिना रोके दिखाना और केवल प्रश्नोत्तर दोहराना।'
+    },
+    AI_PROMPT_TASK: {
+      cycle: 'NOV',
+      qNum: 'Q219',
+      domainEn: 'Writing Clear AI Prompts: Task Step (November)',
+      domainHi: 'AI प्रॉम्प्ट में कार्य (Task) का महत्व (नवंबर सत्र)',
+      bestPracticeEn: 'Always specify the Task in an AI prompt so the lesson plan includes clear learning outcomes and assessment checks.',
+      bestPracticeHi: 'AI प्रॉम्प्ट में Task स्पष्ट लिखें ताकि पाठयोजना में सीखने के प्रतिफल और आकलन के तरीके शामिल हों।',
+      misconceptionEn: 'Assuming a missing Task only makes the grade level unclear.',
+      misconceptionHi: 'यह मानना कि Task न होने से केवल कक्षा-स्तर अस्पष्ट होगा।'
+    },
+    AI_PLAN_CHECK: {
+      cycle: 'NOV',
+      qNum: 'Q218',
+      domainEn: 'Checking AI Lesson Plans (November)',
+      domainHi: 'AI पाठ योजना की गुणवत्ता जांच (नवंबर सत्र)',
+      bestPracticeEn: 'Check AI lesson plans for simple inclusive language, textbook accuracy, and classroom feasibility before teaching.',
+      bestPracticeHi: 'AI पाठयोजना की सरल भाषा, पाठ्यपुस्तक से मिलान और व्यावहारिकता की जांच अवश्य करें।',
+      misconceptionEn: 'Using AI-generated lesson plans directly in class without checking textbook alignment.',
+      misconceptionHi: 'AI द्वारा बनाई पाठयोजना को बिना जांचे सीधे कक्षा में लागू करना।'
+    },
     // September Only Questions:
     TLM_CYCLE: {
       cycle: 'SEP',
@@ -270,6 +300,7 @@
       const cycle = row[5] || 'AUG';
       const augScore = row[6] !== null ? Number(row[6]) : null;
       const sepScore = row[7] !== null ? Number(row[7]) : null;
+      const novScore = (row[16] !== undefined && row[16] !== null) ? Number(row[16]) : null;
       const overallScore = Number(row[8]);
       const tier = row[9];
       const gaps = row[10] ? row[10].split(',').filter(Boolean) : [];
@@ -279,18 +310,21 @@
       const text97 = opt97[row[14]] || '';
       const trustScore = row[15] !== undefined ? Number(row[15]) : 100.0;
 
-      // Trajectory calculation for persistent teachers
+      // Trajectory calculation across attended cycles
       let trajectory = 'SINGLE';
       let delta = null;
-      if (cycle === 'BOTH' && augScore !== null && sepScore !== null) {
-        delta = Math.round((sepScore - augScore) * 10) / 10;
+      const attendedScores = [augScore, sepScore, novScore].filter(s => s !== null);
+      if (attendedScores.length >= 2) {
+        const firstScore = attendedScores[0];
+        const latestScore = attendedScores[attendedScores.length - 1];
+        delta = Math.round((latestScore - firstScore) * 10) / 10;
         if (delta >= 20.0) {
           trajectory = 'RISING';
-        } else if (augScore >= 80.0 && sepScore >= 80.0) {
+        } else if (attendedScores.every(s => s >= 80.0)) {
           trajectory = 'CHAMPION';
         } else if (delta <= -20.0) {
           trajectory = 'DROP';
-        } else if (augScore < 40.0 && sepScore < 40.0) {
+        } else if (attendedScores.every(s => s < 40.0)) {
           trajectory = 'PERSISTENT_SUPPORT';
         } else {
           trajectory = 'STABLE';
@@ -307,6 +341,7 @@
         cy: cycle,
         as: augScore,
         ss: sepScore,
+        ns: novScore,
         sc: overallScore,
         tr: trustScore,
         t: tier,
@@ -376,7 +411,7 @@
       else if (t.traj === 'PERSISTENT_SUPPORT') trajSupp++;
 
       scoreSum += t.sc;
-      if (t.cy === 'BOTH') persistent++;
+      if (t.cy === 'BOTH' || t.cy === 'ALL_3' || t.cy === 'AUG+NOV' || t.cy === 'SEP+NOV') persistent++;
     }
 
     const avgScore = total > 0 ? (scoreSum / total).toFixed(1) : '0.0';
@@ -555,8 +590,14 @@
     // 1. Compute cohort based on District, Block, Cycle, and Search query (independent of active Tier & Trajectory)
     const baseCohort = allTeachers.filter(t => {
       // Cycle match
-      if (selectedCycle !== 'ALL' && t.cy !== selectedCycle) {
-        return false;
+      if (selectedCycle !== 'ALL') {
+        if (selectedCycle === 'CORE3' && t.cy !== 'ALL_3') return false;
+        else if (selectedCycle === 'RE_ENGAGED' && t.cy !== 'AUG+NOV') return false;
+        else if (selectedCycle === 'NOV_FIRST' && t.cy !== 'NOV') return false;
+        else if (selectedCycle === 'NOV_ALL' && t.ns === null) return false;
+        else if (selectedCycle === 'BOTH' && t.cy !== 'BOTH' && t.cy !== 'ALL_3') return false;
+        else if (selectedCycle === 'AUG' && t.cy !== 'AUG') return false;
+        else if (selectedCycle === 'SEP' && t.cy !== 'SEP') return false;
       }
       // District match
       if (selectedDist !== 'ALL' && t.d !== selectedDist) {
@@ -589,9 +630,9 @@
 
     // 4. Prioritize teachers who attended BOTH sessions first, then score or trajectory delta
     filteredTeachers.sort((a, b) => {
-      // 1. Both sessions priority
-      const aBoth = (a.cy === 'BOTH') ? 1 : 0;
-      const bBoth = (b.cy === 'BOTH') ? 1 : 0;
+      // 1. Multi-cycle sessions priority
+      const aBoth = (a.cy === 'ALL_3' || a.cy === 'BOTH' || a.cy === 'AUG+NOV' || a.cy === 'SEP+NOV') ? 1 : 0;
+      const bBoth = (b.cy === 'ALL_3' || b.cy === 'BOTH' || b.cy === 'AUG+NOV' || b.cy === 'SEP+NOV') ? 1 : 0;
       if (aBoth !== bBoth) {
         return bBoth - aBoth; // BOTH comes first
       }
@@ -687,7 +728,7 @@
       const cycleBadge = getCycleBadge(t.cy);
 
       let trajBadge = '';
-      if (t.cy === 'BOTH' && t.delta !== null) {
+      if (t.delta !== null) {
         if (t.delta > 0) {
           trajBadge = `<div style="font-size: 10px; font-weight: 800; color: #059669; margin-top: 3px;">+${t.delta}% 📈</div>`;
         } else if (t.delta < 0) {
@@ -861,26 +902,30 @@
           </div>
         </div>
 
-        <!-- Metrics Ribbon (4 Cards) -->
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-hairline); border-bottom: 1px solid var(--border-subtle);">
-          <div style="background: var(--bg-surface-1); padding: 12px 14px; text-align: center;">
-            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'अगस्त प्राप्तांक' : 'August Pedagogy'}</div>
-            <div style="font-size: 15px; font-weight: 800; font-family: var(--font-mono); margin-top: 4px; color: ${teacher.as !== null ? 'var(--text-primary)' : 'var(--text-dim)'};">
-              ${teacher.as !== null ? teacher.as.toFixed(1) + '%' : (isHi ? 'सत्र में उपस्थित नहीं' : 'Not Attended')}
+        <!-- Metrics Ribbon (5 Cards) -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 1px; background: var(--border-hairline); border-bottom: 1px solid var(--border-subtle);">
+          <div style="background: var(--bg-surface-1); padding: 10px 10px; text-align: center;">
+            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'अगस्त प्राप्तांक' : 'August'}</div>
+            <div style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); margin-top: 4px; color: ${teacher.as !== null ? 'var(--text-primary)' : 'var(--text-dim)'};">
+              ${teacher.as !== null ? teacher.as.toFixed(1) + '%' : 'N/A'}
             </div>
-            ${teacher.as === null ? `<div style="font-size: 9px; color: var(--text-dim); margin-top: 2px;">${isHi ? 'कोई अंक नहीं' : 'Score: N/A'}</div>` : ''}
           </div>
-          <div style="background: var(--bg-surface-1); padding: 12px 14px; text-align: center;">
-            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'सितंबर प्राप्तांक' : 'September Pedagogy'}</div>
-            <div style="font-size: 15px; font-weight: 800; font-family: var(--font-mono); margin-top: 4px; color: ${teacher.ss !== null ? 'var(--text-primary)' : 'var(--text-dim)'};">
-              ${teacher.ss !== null ? teacher.ss.toFixed(1) + '%' : (isHi ? 'सत्र में उपस्थित नहीं' : 'Not Attended')}
+          <div style="background: var(--bg-surface-1); padding: 10px 10px; text-align: center;">
+            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'सितंबर प्राप्तांक' : 'September'}</div>
+            <div style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); margin-top: 4px; color: ${teacher.ss !== null ? 'var(--text-primary)' : 'var(--text-dim)'};">
+              ${teacher.ss !== null ? teacher.ss.toFixed(1) + '%' : 'N/A'}
             </div>
-            ${teacher.ss === null ? `<div style="font-size: 9px; color: var(--text-dim); margin-top: 2px;">${isHi ? 'कोई अंक नहीं' : 'Score: N/A'}</div>` : ''}
           </div>
-          <div style="background: var(--bg-surface-1); padding: 12px 14px; text-align: center;">
-            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'उपस्थिति चक्र' : 'Attendance Cycle'}</div>
-            <div style="font-size: 12px; font-weight: 800; margin-top: 4px; color: var(--peepul-teal);">
-              ${teacher.cy === 'BOTH' ? (isHi ? 'दोनों सत्र' : 'Both Cycles') : (teacher.cy === 'AUG' ? (isHi ? 'केवल अगस्त' : 'August Only') : (isHi ? 'केवल सितंबर' : 'September Only'))}
+          <div style="background: var(--bg-surface-1); padding: 10px 10px; text-align: center;">
+            <div style="font-size: 10px; font-weight: 700; color: #7c3aed;">${isHi ? 'नवंबर प्राप्तांक' : 'November'}</div>
+            <div style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); margin-top: 4px; color: ${teacher.ns !== null ? '#7c3aed' : 'var(--text-dim)'};">
+              ${teacher.ns !== null ? teacher.ns.toFixed(1) + '%' : 'N/A'}
+            </div>
+          </div>
+          <div style="background: var(--bg-surface-1); padding: 10px 10px; text-align: center;">
+            <div style="font-size: 10px; font-weight: 700; color: var(--text-muted);">${isHi ? 'उपस्थिति चक्र' : 'Cycles'}</div>
+            <div style="font-size: 11px; font-weight: 800; margin-top: 4px; color: var(--peepul-teal);">
+              ${teacher.cy.replace('ALL_3', 'AUG+SEP+NOV').replace('BOTH', 'AUG+SEP')}
             </div>
           </div>
           <div style="background: var(--bg-surface-1); padding: 12px 14px; text-align: center;">
@@ -1456,8 +1501,14 @@
     const isHi = (window.currentLang === 'hi');
     const size = large ? 'font-size: 11px; padding: 3px 8px;' : 'font-size: 9.5px; padding: 2px 6px;';
     
-    if (cycle === 'BOTH') {
-      return `<span style="background: rgba(79, 70, 229, 0.1); color: var(--peepul-indigo); border: 1px solid rgba(79, 70, 229, 0.25); border-radius: 4px; font-weight: 700; ${size}">AUG + SEP</span>`;
+    if (cycle === 'ALL_3') {
+      return `<span style="background: rgba(5, 150, 105, 0.12); color: #059669; border: 1px solid rgba(5, 150, 105, 0.3); border-radius: 4px; font-weight: 700; ${size}">AUG+SEP+NOV</span>`;
+    } else if (cycle === 'AUG+NOV' || cycle === 'SEP+NOV') {
+      return `<span style="background: rgba(124, 58, 237, 0.10); color: #7c3aed; border: 1px solid rgba(124, 58, 237, 0.25); border-radius: 4px; font-weight: 700; ${size}">${cycle}</span>`;
+    } else if (cycle === 'NOV') {
+      return `<span style="background: rgba(124, 58, 237, 0.12); color: #7c3aed; border: 1px solid rgba(124, 58, 237, 0.3); border-radius: 4px; font-weight: 700; ${size}">NOV</span>`;
+    } else if (cycle === 'BOTH') {
+      return `<span style="background: rgba(79, 70, 229, 0.1); color: var(--peepul-indigo); border: 1px solid rgba(79, 70, 229, 0.25); border-radius: 4px; font-weight: 700; ${size}">AUG+SEP</span>`;
     } else if (cycle === 'AUG') {
       return `<span style="background: rgba(0, 138, 171, 0.08); color: var(--peepul-teal); border: 1px solid rgba(0, 138, 171, 0.2); border-radius: 4px; font-weight: 700; ${size}">AUG</span>`;
     } else {
