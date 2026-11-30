@@ -11508,36 +11508,36 @@ Action Plan
         }
       }
 
-      // 2. Populate Diagnostic Intervention Box
+      // 2. Populate Diagnostic Intervention Box (Plain, humanized English)
       const pedDiagBox = document.getElementById('pedDiagBoxContainer');
       if (pedDiagBox) {
         if (currentCycle === 'NOV') {
           pedDiagBox.innerHTML = `
             <div style="background: rgba(37, 99, 235, 0.05); border-left: 3px solid #2563eb; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #1d4ed8; font-size: 13.5px;">1. 3-Stage Constructivist Video Pedagogy (Q220)</strong>
-                <span class="pill-badge" style="background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); font-size: 10px;">Proficiency: 48.4%</span>
+                <strong style="color: #1d4ed8; font-size: 13.5px;">1. Using Videos in Class (Q220 / DO Q215)</strong>
+                <span class="pill-badge" style="background: rgba(37, 99, 235, 0.12); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.3); font-size: 10px;">48.4% CLSS · 52.7% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                <strong>48.4% (10,678 teachers)</strong> mastered pre-inquiry, pause-prediction, and discussion. <strong>29.2%</strong> defaulted to passive Q&A recitation.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>48.4% (10,678 teachers)</strong> know how to pause a video for student guesses and group talk. Another <strong>29.2%</strong> repeat the main points and go straight to Q&amp;A. <strong>Next step:</strong> Run a 10-minute pause-and-discuss demo in December cluster meetings.
               </div>
             </div>
             <div style="background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #dc2626; font-size: 13.5px;">2. AI Prompt Architecture: 'Task' Component Omission (Q219)</strong>
-                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Critical Priority: 27.9%</span>
+                <strong style="color: #dc2626; font-size: 13.5px;">2. Writing Clear AI Prompts (Q219 / DO Q216)</strong>
+                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Needs Focus: 27.9% CLSS · 31.7% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Only <strong>27.9%</strong> recognized that omitting 'Task' in prompts leads to missing learning outcomes and assessment rubrics.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                Only <strong>27.9%</strong> of teachers (and <strong>31.7%</strong> of DO leaders) spotted that leaving out the <strong>Task</strong> causes AI lesson plans to miss learning outcomes and assessment steps. <strong>Next step:</strong> Add a 4-part prompt template and hands-on practice to the December Facilitator Guide.
               </div>
             </div>
             <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #059669; font-size: 13.5px;">3. AI Lesson Plan Quality Control & Verification (Q218)</strong>
-                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">High Vigilance: 73.9%</span>
+                <strong style="color: #059669; font-size: 13.5px;">3. Checking AI Lesson Plans (Q218 / DO Q217)</strong>
+                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">Strong: 73.9% CLSS · 76.9% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                <strong>73.9% (16,320 teachers)</strong> verified AI content against textbooks to protect against hallucinations and inaccuracies.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>73.9% (16,320 teachers)</strong> check AI-generated plans against their textbooks for accuracy, simple language, and classroom fit before teaching.
               </div>
             </div>
           `;
@@ -11545,38 +11545,29 @@ Action Plan
           pedDiagBox.innerHTML = `
             <div style="background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #dc2626; font-size: 13.5px;">1. Probing Inquiry vs Answer Telling Gap (Q178)</strong>
-                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Critical Priority (22.3%)</span>
+                <strong style="color: #dc2626; font-size: 13.5px;">1. Asking Follow-Up Questions (Q178 / DO Q175)</strong>
+                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Needs Focus: 22.3% CLSS · 23.4% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Only <strong>22.3%</strong> of teachers probe students' underlying logic when using TLMs. <strong>77.7%</strong> immediately supply the correct answer.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                Only <strong>22.3%</strong> of teachers ask students why they chose an answer when using TLMs. <strong>77.7%</strong> give the correct answer right away. <strong>Next step:</strong> Practice 15-minute questioning drills during block orientations.
               </div>
             </div>
             <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #d97706; font-size: 13.5px;">2. Cyclical TLM Process Mastery (Q177)</strong>
-                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">Growth Opportunity (42.5%)</span>
+                <strong style="color: #d97706; font-size: 13.5px;">2. Full TLM Teaching Cycle (Q177 / DO Q174)</strong>
+                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">42.5% CLSS · 52.3% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                <strong>42.5%</strong> master the complete TLM sequence (Experience → Reflect → Consolidate). <strong>57.5%</strong> skip reflection.
-              </div>
-            </div>
-            <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #059669; font-size: 13.5px;">3. Learning Consolidation Protocol (Q179)</strong>
-                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">High Proficiency (76.3%)</span>
-              </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                <strong>76.3%</strong> effectively summarize learnings into actionable notes before concluding TLM sessions.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>42.5%</strong> of teachers follow all three steps (try the activity, reflect on it, then summarize). <strong>57.5%</strong> skip the reflection step.
               </div>
             </div>
-            <div style="background: rgba(99, 102, 241, 0.05); border-left: 3px solid #6366f1; padding: 10px 14px; border-radius: 0 8px 8px 0;">
+            <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #4f46e5; font-size: 13.5px;">4. September Statewide Field Directive</strong>
-                <span class="pill-badge" style="background: rgba(99, 102, 241, 0.12); color: #4f46e5; border-color: rgba(99, 102, 241, 0.3); font-size: 10px;">RSK Mandate</span>
+                <strong style="color: #059669; font-size: 13.5px;">3. Wrapping Up Lessons (Q179 / DO Q176)</strong>
+                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">Strong: 76.3% CLSS · 84.7% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Mandate 15-minute hands-on inquiry simulation drills during all October block orientations.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>76.3%</strong> of teachers (and <strong>84.7%</strong> of DO leaders) summarize key takeaways clearly before ending a TLM session.
               </div>
             </div>
           `;
@@ -11584,38 +11575,38 @@ Action Plan
           pedDiagBox.innerHTML = `
             <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #059669; font-size: 13.5px;">1. Stellar Problem-Solving Utility (Q90)</strong>
-                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">99.3% State Benchmark</span>
+                <strong style="color: #059669; font-size: 13.5px;">1. Classroom Usefulness (Q90)</strong>
+                <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">99.3% Agreement</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Across 46,954 teacher responses in August & September, <strong>99.3%</strong> consistently affirm that monthly peer dialogue directly resolves real classroom hurdles.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                Across <strong>69,025 teacher responses</strong> in August, September, and November, <strong>99.3%</strong> say the monthly cluster discussions help solve real classroom problems.
               </div>
             </div>
             <div style="background: rgba(2, 132, 199, 0.05); border-left: 3px solid #0284c7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #0284c7; font-size: 13.5px;">2. Purpose Alignment & Design Understanding (Q82)</strong>
-                <span class="pill-badge" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.3); font-size: 10px;">63.6% Accuracy</span>
+                <strong style="color: #0284c7; font-size: 13.5px;">2. Clearer Session Purpose (Q82)</strong>
+                <span class="pill-badge" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.3); font-size: 10px;">63.6% Average</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                <strong>63.6%</strong> of teachers retain primary meeting goals and session intent across both cycles (Aug: 62.4% → Sep: 64.9%).
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                About <strong>63.6%</strong> of teachers identify the main purpose of Shaikshik Samwad accurately across cycles (rising from 62.4% in Aug to 64.9% in Sep).
               </div>
             </div>
             <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #d97706; font-size: 13.5px;">3. Safe Climate & Reflective Consolidation (Q96 / Q179)</strong>
-                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">69.1% Blended</span>
+                <strong style="color: #d97706; font-size: 13.5px;">3. Safe Classrooms, Lesson Wrap-Up &amp; AI Checks (Q96 · Q179 · Q218)</strong>
+                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">73.9%–78.4%</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Positive trajectory: Psychological safety in August stood at <strong>62.0%</strong>, advancing to <strong>76.3%</strong> learning consolidation in September.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                Teachers score well on building a safe classroom climate (<strong>78.4%</strong> in Aug), wrapping up TLM lessons (<strong>76.3%</strong> in Sep), and checking AI plans against textbooks (<strong>73.9%</strong> in Nov).
               </div>
             </div>
             <div style="background: rgba(239, 68, 68, 0.05); border-left: 3px solid #ef4444; padding: 10px 14px; border-radius: 0 8px 8px 0;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #dc2626; font-size: 13.5px;">4. Active Pedagogical Inquiry & Practice (Aug Q95/Q97 + Sep Q177/Q178)</strong>
-                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Priority Intervention (36.9%)</span>
+                <strong style="color: #dc2626; font-size: 13.5px;">4. Where Hands-On Practice Is Needed (Q178 · Q219)</strong>
+                <span class="pill-badge" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; border-color: rgba(239, 68, 68, 0.3); font-size: 10px;">Priority: 22.3%–27.9%</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Teachers need targeted simulation coaching on asking open-ended inquiry questions (Q178: 22.3%) and structuring active student group work (Q95: 35.9%).
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                Practical skills lag behind concept checks: asking follow-up questions (<strong>22.3%</strong> CLSS, <strong>23.4%</strong> DO) and writing AI prompts (<strong>27.9%</strong> CLSS, <strong>31.7%</strong> DO). <strong>Next step:</strong> Share the December Facilitator Guide 2 to 3 days early and add live demos on projectors or TVs.
               </div>
             </div>
           `;
@@ -11623,41 +11614,29 @@ Action Plan
           pedDiagBox.innerHTML = `
             <div style="background: rgba(2, 132, 199, 0.05); border-left: 3px solid #0284c7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #0284c7; font-size: 13.5px;">1. Concept Recall vs Belongingness Divergence (Q86 vs Q97)</strong>
-                <span class="pill-badge" style="background: rgba(244, 63, 94, 0.12); color: #e11d48; border-color: rgba(244, 63, 94, 0.3); font-size: 10px;">State Priority Gap</span>
+                <strong style="color: #0284c7; font-size: 13.5px;">1. Helping Every Student Belong (Q97 / DO Q45)</strong>
+                <span class="pill-badge" style="background: rgba(244, 63, 94, 0.12); color: #e11d48; border-color: rgba(244, 63, 94, 0.3); font-size: 10px;">74.6% CLSS · 39.3% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                While <strong>84.6%</strong> of teachers retain primary session takeaways (Q86), only <strong>33.9%</strong> correctly grasp how to cultivate authentic classroom belongingness (Q97).
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>74.6%</strong> of teachers spotted how to help quiet students feel included, while DO leaders scored <strong>39.3%</strong> on the same question.
               </div>
             </div>
-
             <div style="background: rgba(245, 158, 11, 0.05); border-left: 3px solid #f59e0b; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #d97706; font-size: 13.5px;">2. Psychological Safety in Classroom (Q96)</strong>
-                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">Moderate Competency (62.0%)</span>
+                <strong style="color: #d97706; font-size: 13.5px;">2. Safe Classroom Climate (Q96 / DO Q44)</strong>
+                <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border-color: rgba(245, 158, 11, 0.3); font-size: 10px;">78.4% CLSS · 66.7% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Psychological safety scores stand at <strong>62.0%</strong>. Over 37% of teachers conflate discipline with passive silence rather than supportive questioning.
-              </div>
-            </div>
-
-            <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #059669; font-size: 13.5px;">3. Purposeful Group Work vs Seating Setup (Q95)</strong>
-                <span class="pill-badge" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.3); font-size: 10px;">35.9% Accuracy</span>
-              </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                Only <strong>35.9%</strong> of teachers recognize group work as a tool for peer problem solving. Over 64% treat it solely as physical desk arrangements.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>78.4%</strong> of teachers (and <strong>66.7%</strong> of DO leaders) chose supportive questioning over strict silence so students feel safe answering.
               </div>
             </div>
-
-            <div style="background: rgba(99, 102, 241, 0.05); border-left: 3px solid #6366f1; padding: 10px 14px; border-radius: 0 8px 8px 0;">
+            <div style="background: rgba(16, 185, 129, 0.05); border-left: 3px solid #10b981; padding: 10px 14px; border-radius: 0 8px 8px 0;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="color: #4f46e5; font-size: 13.5px;">4. August Statewide Master Directives</strong>
-                <span class="pill-badge" style="background: rgba(99, 102, 241, 0.12); color: #4f46e5; border-color: rgba(99, 102, 241, 0.3); font-size: 10px;">Action Directive</span>
+                <strong style="color: #059669; font-size: 13.5px;">3. Meaningful Group Work (Q95 / DO Q43)</strong>
+                <span class="pill-badge" style="background: rgba(2, 132, 199, 0.12); color: #0284c7; border-color: rgba(2, 132, 199, 0.3); font-size: 10px;">52.1% CLSS · 38.1% DO</span>
               </div>
-              <div style="color: var(--text-secondary); font-size: 12.5px;">
-                RSK Pedagogy Unit must mandate structured 20-minute simulation drills during each monthly cluster meeting with peer observation protocols.
+              <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
+                <strong>52.1%</strong> of teachers connect group work with student voice and shared responsibility. <strong>Next step:</strong> Run 20-minute peer practice demos in cluster meetings.
               </div>
             </div>
           `;
