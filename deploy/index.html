@@ -4171,44 +4171,49 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <canvas id="pedRadarChart"></canvas>
 </div>
 </div>
-<div class="panel-box" id="pedThematicBox">
-<div class="panel-head" style="flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;">
-<div>
-<div class="panel-head-title" id="pedThematicHeadTitle" style="display: flex; align-items: center; gap: 8px;">
-<span>🎯</span>
+<div class="panel-box" id="pedThematicBox" style="display: flex; flex-direction: column; min-width: 0; max-width: 100%; overflow: hidden;">
+<style>
+  #pedThematicCardsContainer .q-badge { padding: 1px 5px !important; font-size: 9.5px !important; gap: 2px !important; flex-shrink: 0; }
+  @media (max-width: 768px) {
+    #pedThematicCardsContainer { grid-template-columns: 1fr !important; }
+  }
+</style>
+<div class="panel-head" style="flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start;">
+<div style="min-width: 220px; flex: 1;">
+<div class="panel-head-title" id="pedThematicHeadTitle" style="display: flex; align-items: center; gap: 8px; line-height: 1.25;">
 <span id="pedThematicTitleText">Tri-Cycle Pedagogy Themes: Joyful Learning (Aug) vs. TLM (Sep) vs. AI (Nov)</span>
 </div>
-<div id="pedThematicSubtitle" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
-Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Responses)
+<div id="pedThematicSubtitle" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
+Accuracy (%) on 3 module-specific pedagogy questions per cycle (N = 69,025) · Click a bar or Q-badge to inspect
 </div>
 </div>
 
 <!-- View Switcher Pills -->
-<div class="slicer-pills" id="pedThematicViewSlicer" style="gap: 4px;">
-<button type="button" class="slicer-btn active" id="btnThematicRadar" onclick="setThematicPedView('RADAR', this)" style="font-size: 10.5px; padding: 3px 8px; font-weight: 700;">
-🕸️ Radar View
+<div class="slicer-pills" id="pedThematicViewSlicer" role="tablist" aria-label="Thematic pedagogy view" style="gap: 4px; flex-shrink: 0;">
+<button type="button" class="slicer-btn active" id="btnThematicRadar" onclick="setThematicPedView('RADAR', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
+Radar View
 </button>
-<button type="button" class="slicer-btn" id="btnThematicBar" onclick="setThematicPedView('BAR', this)" style="font-size: 10.5px; padding: 3px 8px; font-weight: 700;">
-📊 Bar View
+<button type="button" class="slicer-btn" id="btnThematicBar" onclick="setThematicPedView('BAR', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
+Bar View
 </button>
-<button type="button" class="slicer-btn" id="btnThematicPlan" onclick="setThematicPedView('PLAN', this)" style="font-size: 10.5px; padding: 3px 8px; font-weight: 700;">
-💡 Action Plan
+<button type="button" class="slicer-btn" id="btnThematicPlan" onclick="setThematicPedView('PLAN', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
+Action Plan
 </button>
 </div>
 </div>
 
 <!-- Chart Stage for Thematic Radar & Bar -->
-<div class="chart-stage" id="pedThematicChartStage" style="min-height: 250px; height: 260px;">
+<div class="chart-stage" id="pedThematicChartStage" style="min-height: 290px; height: 300px; position: relative;">
 <canvas id="pedThematicCompChart"></canvas>
 </div>
 
 <!-- Thematic Metric Cards Container (Always visible in RADAR and BAR views) -->
-<div id="pedThematicCardsContainer" style="margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
+<div id="pedThematicCardsContainer" style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
 <!-- Populated dynamically via renderThematicPedagogyChart() -->
 </div>
 
 <!-- Statewide Pedagogical Diagnostics & Intervention Plan (Shown when Action Plan is clicked) -->
-<div id="pedDiagBoxContainer" style="display: none; margin-top: 10px; font-size: 12.5px; line-height: 1.5; flex-direction: column; gap: 8px;">
+<div id="pedDiagBoxContainer" style="display: none; margin-top: 12px; font-size: 12.5px; line-height: 1.5; flex-direction: column; gap: 8px;">
 <!-- Populated via initPedagogyRadar -->
 </div>
 </div>
@@ -11993,16 +11998,16 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
       }
       if (subEl) {
         subEl.innerText = isHi
-          ? 'तीनों माह के 3-3 विशिष्ट शिक्षणशास्त्रीय प्रश्नों का तुलनात्मक विश्लेषण (N = 69,025)'
-          : 'Comparative Analysis of 3 Core Pedagogy Questions Across Workshop Modules (N = 69,025)';
+          ? 'प्रत्येक चक्र के 3 विशिष्ट प्रश्नों में शिक्षक शुद्धता % (N = 69,025) · प्रश्न देखने के लिए बार या बैज पर क्लिक करें'
+          : 'Accuracy (%) on 3 module-specific pedagogy questions per cycle (N = 69,025) · Click a bar or Q-badge to inspect';
       }
 
       const btnRad = document.getElementById('btnThematicRadar');
-      if (btnRad) btnRad.innerHTML = isHi ? '🕸️ रडार व्यू' : '🕸️ Radar View';
+      if (btnRad) btnRad.innerText = isHi ? 'रडार व्यू' : 'Radar View';
       const btnBar = document.getElementById('btnThematicBar');
-      if (btnBar) btnBar.innerHTML = isHi ? '📊 बार चार्ट' : '📊 Bar View';
+      if (btnBar) btnBar.innerText = isHi ? 'बार व्यू' : 'Bar View';
       const btnPlan = document.getElementById('btnThematicPlan');
-      if (btnPlan) btnPlan.innerHTML = isHi ? '💡 कार्य योजना' : '💡 Action Plan';
+      if (btnPlan) btnPlan.innerText = isHi ? 'कार्य योजना' : 'Action Plan';
 
       if (view === 'PLAN') {
         if (chartStage) chartStage.style.display = 'none';
@@ -12011,7 +12016,10 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
         return;
       }
 
-      if (chartStage) chartStage.style.display = 'block';
+      if (chartStage) {
+        chartStage.style.display = 'block';
+        chartStage.style.height = view === 'RADAR' ? '360px' : '300px';
+      }
       if (cardsContainer) cardsContainer.style.display = 'grid';
       if (diagBox) diagBox.style.display = 'none';
 
@@ -12028,17 +12036,18 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
       const ctx = canvas.getContext('2d');
       const isDark = document.documentElement.classList.contains('dark');
       const textColor = isDark ? '#e2e8f0' : '#1e293b';
-      const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
+      const mutedColor = isDark ? '#94a3b8' : '#64748b';
+      const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
 
       if (view === 'RADAR') {
         const radarAxes = isHi ? [
-          '1. शिक्षण विधि / चक्रीय प्रक्रिया\n(Aug: Q95 | Sep: Q177 | Nov: Q220)',
-          '2. चिंतनशील जांच / प्रॉम्प्टिंग\n(Aug: Q96 | Sep: Q178 | Nov: Q219)',
-          '3. गुणवत्ता सत्यापन / सीख समेकन\n(Aug: Q97 | Sep: Q179 | Nov: Q218)'
+          ['1. मुख्य शिक्षण प्रक्रिया', 'Aug Q95 · Sep Q177', 'Nov Q220'],
+          ['2. कक्षा संवाद व जांच', 'Aug Q96 · Sep Q178', 'Nov Q219'],
+          ['3. सीख समेकन व सत्यापन', 'Aug Q97 · Sep Q179', 'Nov Q218']
         ] : [
-          '1. Core Instructional Sequence\n(Aug: Q95 | Sep: Q177 | Nov: Q220)',
-          '2. Inquiry Probing & Prompting\n(Aug: Q96 | Sep: Q178 | Nov: Q219)',
-          '3. Quality Verification & Synthesis\n(Aug: Q97 | Sep: Q179 | Nov: Q218)'
+          ['1. Instructional Practice', 'Aug Q95 · Sep Q177', 'Nov Q220'],
+          ['2. Inquiry & Climate', 'Aug Q96 · Sep Q178', 'Nov Q219'],
+          ['3. Synthesis & Checks', 'Aug Q97 · Sep Q179', 'Nov Q218']
         ];
 
         const chartConfig = {
@@ -12047,37 +12056,37 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
             labels: radarAxes,
             datasets: [
               {
-                label: isHi ? '🟡 अगस्त: जॉयफुल लर्निंग (औसत 68.4%)' : '🟡 August: Joyful Learning (Avg 68.4%)',
+                label: isHi ? 'अगस्त: जॉयफुल लर्निंग (औसत 68.4%)' : 'Aug: Joyful Learning (Avg 68.4%)',
                 data: [52.1, 78.4, 74.6],
                 borderColor: '#d97706',
-                backgroundColor: isDark ? 'rgba(217, 119, 6, 0.28)' : 'rgba(245, 158, 11, 0.20)',
+                backgroundColor: isDark ? 'rgba(217, 119, 6, 0.22)' : 'rgba(217, 119, 6, 0.14)',
                 borderWidth: 2.5,
                 pointBackgroundColor: '#d97706',
-                pointBorderColor: '#ffffff',
+                pointBorderColor: isDark ? '#0f172a' : '#ffffff',
                 pointBorderWidth: 1.5,
                 pointRadius: 4.5,
                 pointHoverRadius: 6.5
               },
               {
-                label: isHi ? '🔵 सितंबर: टीएलएम शिक्षणशास्त्र (औसत 47.0%)' : '🔵 September: TLM Pedagogy (Avg 47.0%)',
+                label: isHi ? 'सितंबर: टीएलएम शिक्षणशास्त्र (औसत 47.0%)' : 'Sep: TLM Pedagogy (Avg 47.0%)',
                 data: [42.5, 22.3, 76.3],
                 borderColor: '#008aab',
-                backgroundColor: isDark ? 'rgba(0, 138, 171, 0.28)' : 'rgba(0, 138, 171, 0.20)',
+                backgroundColor: isDark ? 'rgba(0, 138, 171, 0.24)' : 'rgba(0, 138, 171, 0.15)',
                 borderWidth: 2.5,
                 pointBackgroundColor: '#008aab',
-                pointBorderColor: '#ffffff',
+                pointBorderColor: isDark ? '#0f172a' : '#ffffff',
                 pointBorderWidth: 1.5,
                 pointRadius: 4.5,
                 pointHoverRadius: 6.5
               },
               {
-                label: isHi ? '🟣 नवंबर: एआई व वीडियो शिक्षणशास्त्र (औसत 50.1%)' : '🟣 November: AI & Video Pedagogy (Avg 50.1%)',
+                label: isHi ? 'नवंबर: एआई व वीडियो (औसत 50.1%)' : 'Nov: AI & Video (Avg 50.1%)',
                 data: [48.4, 27.9, 73.9],
-                borderColor: '#2563eb',
-                backgroundColor: isDark ? 'rgba(37, 99, 235, 0.32)' : 'rgba(37, 99, 235, 0.20)',
+                borderColor: '#7c3aed',
+                backgroundColor: isDark ? 'rgba(124, 58, 237, 0.26)' : 'rgba(124, 58, 237, 0.16)',
                 borderWidth: 2.5,
-                pointBackgroundColor: '#2563eb',
-                pointBorderColor: '#ffffff',
+                pointBackgroundColor: '#7c3aed',
+                pointBorderColor: isDark ? '#0f172a' : '#ffffff',
                 pointBorderWidth: 1.5,
                 pointRadius: 4.5,
                 pointHoverRadius: 6.5
@@ -12087,34 +12096,43 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+              padding: { top: 0, bottom: 4, left: 4, right: 4 }
+            },
             scales: {
               r: {
                 min: 0,
                 max: 100,
                 ticks: {
-                  stepSize: 20,
+                  stepSize: 25,
                   display: true,
-                  color: isDark ? '#94a3b8' : '#64748b',
+                  color: mutedColor,
                   backdropColor: 'transparent',
-                  font: { size: 9, family: 'var(--font-mono)' }
+                  callback: v => v + '%',
+                  font: { size: 9.5, family: 'var(--font-mono)' }
                 },
-                grid: { color: gridColor },
+                grid: { color: gridColor, circular: true },
                 angleLines: { color: gridColor },
                 pointLabels: {
                   color: textColor,
-                  font: { size: 10, weight: '700' }
+                  padding: 6,
+                  font: { size: 10.5, weight: '700', lineHeight: 1.25 }
                 }
               }
             },
             plugins: {
+              datalabels: { display: false },
               legend: {
                 display: true,
                 position: 'top',
                 labels: {
                   color: textColor,
-                  boxWidth: 12,
-                  padding: 8,
-                  font: { size: 10, weight: '600' }
+                  usePointStyle: true,
+                  pointStyle: 'circle',
+                  boxWidth: 8,
+                  boxHeight: 8,
+                  padding: 14,
+                  font: { size: 11, weight: '600' }
                 }
               },
               tooltip: {
@@ -12124,12 +12142,12 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
                     const dIdx = ctx.datasetIndex;
                     const pIdx = ctx.dataIndex;
                     const qMap = [
-                      ['Q95 (Student Agency)', 'Q96 (Safe Climate)', 'Q97 (Belongingness)'],
-                      ['Q177 (TLM Cycle)', 'Q178 (Probing Inquiry)', 'Q179 (Consolidation)'],
-                      ['Q220 (Video Pedagogy)', 'Q219 (AI Prompt Task)', 'Q218 (AI Verification Rubric)']
+                      ['Q95 · Student Agency', 'Q96 · Safe Climate', 'Q97 · Belongingness'],
+                      ['Q177 · TLM Cycle', 'Q178 · Probing Inquiry', 'Q179 · Consolidation'],
+                      ['Q220 · Video Pedagogy', 'Q219 · AI Prompt Task', 'Q218 · AI Verification']
                     ];
                     const qLabel = (qMap[dIdx] && qMap[dIdx][pIdx]) ? qMap[dIdx][pIdx] : '';
-                    return ` ${ctx.dataset.label}: ${val}% [${qLabel}]`;
+                    return ` ${ctx.dataset.label}: ${val}% (${qLabel})`;
                   }
                 }
               }
@@ -12144,41 +12162,75 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
         window.chartInstances.pedThematicComp = chartObj;
 
       } else if (view === 'BAR') {
-        const barLabels = [
-          isHi ? 'अगस्त: सक्रिय सहभागिता (Q95)' : 'Aug: Student Agency (Q95)',
-          isHi ? 'अगस्त: सुरक्षित वातावरण (Q96)' : 'Aug: Safe Space (Q96)',
-          isHi ? 'अगस्त: कक्षा में अपनत्व (Q97)' : 'Aug: Belongingness (Q97)',
-          isHi ? 'सितंबर: टीएलएम चक्र (Q177)' : 'Sep: TLM Cycle (Q177)',
-          isHi ? 'सितंबर: चिंतनशील जांच (Q178)' : 'Sep: Probing Inquiry (Q178)',
-          isHi ? 'सितंबर: सीख समेकन (Q179)' : 'Sep: Consolidation (Q179)',
-          isHi ? 'नवंबर: वीडियो शिक्षणशास्त्र (Q220)' : 'Nov: Video Pedagogy (Q220)',
-          isHi ? 'नवंबर: प्रॉम्प्ट टास्क घटक (Q219)' : 'Nov: AI Prompt Task (Q219)',
-          isHi ? 'नवंबर: एआई पाठ सत्यापन (Q218)' : 'Nov: AI Verification (Q218)'
+        const barLabels = isHi ? [
+          ['सक्रिय', 'सहभागिता', 'Aug · Q95'],
+          ['सुरक्षित', 'वातावरण', 'Aug · Q96'],
+          ['कक्षा में', 'अपनत्व', 'Aug · Q97'],
+          ['टीएलएम', 'चक्र', 'Sep · Q177'],
+          ['चिंतनशील', 'जांच', 'Sep · Q178'],
+          ['सीख', 'समेकन', 'Sep · Q179'],
+          ['वीडियो', 'शिक्षण', 'Nov · Q220'],
+          ['AI प्रॉम्प्ट', 'टास्क', 'Nov · Q219'],
+          ['AI पाठ', 'सत्यापन', 'Nov · Q218']
+        ] : [
+          ['Student', 'Agency', 'Aug · Q95'],
+          ['Safe', 'Climate', 'Aug · Q96'],
+          ['Classroom', 'Belonging', 'Aug · Q97'],
+          ['TLM', 'Cycle', 'Sep · Q177'],
+          ['Probing', 'Inquiry', 'Sep · Q178'],
+          ['Lesson', 'Synthesis', 'Sep · Q179'],
+          ['Video', 'Pedagogy', 'Nov · Q220'],
+          ['AI Prompt', 'Task', 'Nov · Q219'],
+          ['AI Lesson', 'Check', 'Nov · Q218']
         ];
 
         const barData = [52.1, 78.4, 74.6, 42.5, 22.3, 76.3, 48.4, 27.9, 73.9];
         const barColors = [
-          '#f59e0b', '#d97706', '#b45309', // August Joyful Learning
-          '#06b6d4', '#008aab', '#0e7490', // September TLM
-          '#3b82f6', '#2563eb', '#1d4ed8'  // November AI & Video
+          '#d97706', '#d97706', '#d97706', // August Joyful Learning
+          '#008aab', '#008aab', '#008aab', // September TLM
+          '#7c3aed', '#7c3aed', '#7c3aed'  // November AI & Video
         ];
 
         const barQids = ['95', '96', '97', '177', '178', '179', '220', '219', '218'];
+
+        const barValueLabelsPlugin = {
+          id: 'barValueLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx: c, data } = chart;
+            const meta = chart.getDatasetMeta(0);
+            if (!meta || !meta.data) return;
+            c.save();
+            c.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            c.textAlign = 'center';
+            c.textBaseline = 'bottom';
+            meta.data.forEach((bar, i) => {
+              const val = data.datasets[0].data[i];
+              c.fillStyle = textColor;
+              c.fillText(val + '%', bar.x, bar.y - 4);
+            });
+            c.restore();
+          }
+        };
 
         const chartConfig = {
           type: 'bar',
           data: {
             labels: barLabels,
             datasets: [{
-              label: isHi ? 'सत्यापित शिक्षक शुद्धता %' : 'Verified Teacher Accuracy %',
+              label: isHi ? 'शिक्षक शुद्धता %' : 'Teacher Accuracy %',
               data: barData,
               backgroundColor: barColors,
-              borderRadius: 4
+              borderRadius: 6,
+              maxBarThickness: 36
             }]
           },
+          plugins: [barValueLabelsPlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+              padding: { top: 20, right: 8, left: 4, bottom: 0 }
+            },
             onClick: (evt, elements) => {
               if (elements && elements.length > 0) {
                 const idx = elements[0].index;
@@ -12188,13 +12240,20 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
                 }
               }
             },
+            onHover: (evt, elements) => {
+              if (evt.native && evt.native.target) {
+                evt.native.target.style.cursor = elements.length ? 'pointer' : 'default';
+              }
+            },
             scales: {
               y: {
                 min: 0,
                 max: 100,
                 grid: { color: gridColor },
                 ticks: {
-                  color: isDark ? '#94a3b8' : '#64748b',
+                  stepSize: 20,
+                  color: mutedColor,
+                  font: { size: 10, family: 'var(--font-mono)' },
                   callback: v => v + '%'
                 }
               },
@@ -12202,18 +12261,25 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
                 grid: { display: false },
                 ticks: {
                   color: textColor,
-                  font: { size: 8.5 },
-                  maxRotation: 45,
-                  minRotation: 30
+                  font: { size: 9.5, weight: '600', lineHeight: 1.2 },
+                  maxRotation: 0,
+                  minRotation: 0,
+                  autoSkip: false
                 }
               }
             },
             plugins: {
+              datalabels: { display: false },
               legend: { display: false },
               tooltip: {
                 callbacks: {
+                  title: function(items) {
+                    if (!items.length) return '';
+                    const lbl = items[0].label;
+                    return Array.isArray(lbl) ? lbl.join(' — ') : String(lbl);
+                  },
                   afterLabel: function() {
-                    return isHi ? '🖱️ क्लिक करें: सीधे प्रश्न पर जाएं' : '🖱️ Click bar to inspect survey question';
+                    return isHi ? 'क्लिक करें: सीधे सर्वे प्रश्न पर जाएं' : 'Click bar to inspect survey question';
                   }
                 }
               }
@@ -12230,69 +12296,84 @@ Comparative Analysis of 3 Workshop Focus Questions Across Cycles (N = 69,025 Res
 
       // Populate Thematic Cards below chart
       if (cardsContainer) {
+        const cardStyle = (accent) => `background: var(--bg-surface-1); border: 1px solid var(--border-hairline); border-top: 3px solid ${accent}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0;`;
+        const rowStyle = `display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary);`;
+        const lblStyle = `display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`;
+        const valStyle = (color) => `font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; color: ${color}; flex-shrink: 0;`;
+        const avgStyle = (bg, color) => `font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 10.5px; font-weight: 700; color: ${color}; background: ${bg}; padding: 2px 6px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;`;
+
         cardsContainer.innerHTML = `
           <!-- August Card -->
-          <div style="background: var(--bg-surface-1); border: 1px solid rgba(217, 119, 6, 0.3); border-top: 3px solid #d97706; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="color: #d97706; font-size: 11.5px;">🟡 ${isHi ? 'अगस्त: जॉयफुल लर्निंग' : 'August: Joyful Learning'}</strong>
-              <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: #d97706;">68.4% Avg</span>
+          <div style="${cardStyle('#d97706')}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+              <div style="min-width: 0;">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #d97706;">Aug 2026</div>
+                <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'अगस्त: जॉयफुल लर्निंग' : 'August: Joyful Learning'}</strong>
+              </div>
+              <span style="${avgStyle('rgba(217, 119, 6, 0.12)', '#d97706')}">68.4% Avg</span>
             </div>
-            <div style="font-size: 10.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('95', 'Q95')} ${isHi ? 'सक्रिय सहभागिता' : 'Student Agency'}:</span>
-                <strong style="font-family: var(--font-mono); color: #d97706;">52.1%</strong>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('95', 'Q95')} <span>${isHi ? 'सक्रिय सहभागिता' : 'Agency'}</span></span>
+                <strong style="${valStyle('#d97706')}">52.1%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('96', 'Q96')} ${isHi ? 'सुरक्षित वातावरण' : 'Safe Climate'}:</span>
-                <strong style="font-family: var(--font-mono); color: #059669;">78.4%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('96', 'Q96')} <span>${isHi ? 'सुरक्षित वातावरण' : 'Safe Climate'}</span></span>
+                <strong style="${valStyle('#059669')}">78.4%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('97', 'Q97')} ${isHi ? 'कक्षा में अपनत्व' : 'Belongingness'}:</span>
-                <strong style="font-family: var(--font-mono); color: #059669;">74.6%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('97', 'Q97')} <span>${isHi ? 'कक्षा में अपनत्व' : 'Belonging'}</span></span>
+                <strong style="${valStyle('#059669')}">74.6%</strong>
               </div>
             </div>
           </div>
 
           <!-- September Card -->
-          <div style="background: var(--bg-surface-1); border: 1px solid rgba(0, 138, 171, 0.3); border-top: 3px solid #008aab; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="color: #008aab; font-size: 11.5px;">🔵 ${isHi ? 'सितंबर: TLM शिक्षणशास्त्र' : 'September: TLM Pedagogy'}</strong>
-              <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: #008aab;">47.0% Avg</span>
+          <div style="${cardStyle('#008aab')}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+              <div style="min-width: 0;">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #008aab;">Sep 2026</div>
+                <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'सितंबर: TLM शिक्षणशास्त्र' : 'September: TLM Pedagogy'}</strong>
+              </div>
+              <span style="${avgStyle('rgba(0, 138, 171, 0.12)', '#008aab')}">47.0% Avg</span>
             </div>
-            <div style="font-size: 10.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('177', 'Q177')} ${isHi ? 'टीएलएम चक्रीय क्रम' : 'TLM Cycle'}:</span>
-                <strong style="font-family: var(--font-mono); color: #d97706;">42.5%</strong>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('177', 'Q177')} <span>${isHi ? 'टीएलएम चक्र' : 'TLM Cycle'}</span></span>
+                <strong style="${valStyle('#d97706')}">42.5%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('178', 'Q178')} ${isHi ? 'चिंतनशील जांच' : 'Probing Inquiry'}:</span>
-                <strong style="font-family: var(--font-mono); color: #dc2626;">22.3%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('178', 'Q178')} <span>${isHi ? 'चिंतनशील जांच' : 'Probing'}</span></span>
+                <strong style="${valStyle('#dc2626')}">22.3%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('179', 'Q179')} ${isHi ? 'सीख समेकन' : 'Consolidation'}:</span>
-                <strong style="font-family: var(--font-mono); color: #059669;">76.3%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('179', 'Q179')} <span>${isHi ? 'सीख समेकन' : 'Synthesis'}</span></span>
+                <strong style="${valStyle('#059669')}">76.3%</strong>
               </div>
             </div>
           </div>
 
           <!-- November Card -->
-          <div style="background: var(--bg-surface-1); border: 1px solid rgba(37, 99, 235, 0.3); border-top: 3px solid #2563eb; border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <strong style="color: #2563eb; font-size: 11.5px;">🟣 ${isHi ? 'नवंबर: AI व वीडियो शिक्षणशास्त्र' : 'November: AI & Video Pedagogy'}</strong>
-              <span style="font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: #2563eb;">50.1% Avg</span>
+          <div style="${cardStyle('#7c3aed')}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+              <div style="min-width: 0;">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #7c3aed;">Nov 2026</div>
+                <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'नवंबर: AI व वीडियो शिक्षणशास्त्र' : 'November: AI & Video Pedagogy'}</strong>
+              </div>
+              <span style="${avgStyle('rgba(124, 58, 237, 0.12)', '#7c3aed')}">50.1% Avg</span>
             </div>
-            <div style="font-size: 10.5px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px;">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('220', 'Q220')} ${isHi ? 'वीडियो शिक्षणशास्त्र' : 'Video Pedagogy'}:</span>
-                <strong style="font-family: var(--font-mono); color: #d97706;">48.4%</strong>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('220', 'Q220')} <span>${isHi ? 'वीडियो शिक्षण' : 'Video Ped.'}</span></span>
+                <strong style="${valStyle('#d97706')}">48.4%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('219', 'Q219')} ${isHi ? 'प्रॉम्प्ट टास्क घटक' : 'Prompt Task'}:</span>
-                <strong style="font-family: var(--font-mono); color: #dc2626;">27.9%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('219', 'Q219')} <span>${isHi ? 'प्रॉम्प्ट टास्क' : 'Prompt Task'}</span></span>
+                <strong style="${valStyle('#dc2626')}">27.9%</strong>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span>${renderQBadge('218', 'Q218')} ${isHi ? 'एआई पाठ सत्यापन' : 'AI Verification'}:</span>
-                <strong style="font-family: var(--font-mono); color: #059669;">73.9%</strong>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('218', 'Q218')} <span>${isHi ? 'एआई सत्यापन' : 'AI Check'}</span></span>
+                <strong style="${valStyle('#059669')}">73.9%</strong>
               </div>
             </div>
           </div>
