@@ -3364,30 +3364,38 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
               </div>
             </div>
 
-            <div class="panel-box">
-              <div class="panel-head">
+            <div class="panel-box" id="ovWhoAttendedPanel">
+              <div class="panel-head" style="margin-bottom: 10px;">
                 <div>
                   <div class="panel-head-title" id="ovCadreBreakdownTitle">👥 Who Attended?</div>
                   <div id="ovCadreBreakdownRef" style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;">
-                    [Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx [Sheet: Participants]</em>, <em>Facilitator</em>, <em>Observer</em> | Sheet: <strong>Summary</strong>]
+                    [Ref: <em>CLSS &amp; DO Telemetry</em> | <strong>Participants, Facilitators &amp; Monitors</strong>]
                   </div>
                 </div>
               </div>
-              <div style="display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; align-items: center;">
-                <div class="chart-stage" style="height: 195px;">
+              <div style="display: grid; grid-template-columns: 155px 1fr; gap: 16px; align-items: center;">
+                <div class="chart-stage" style="height: 155px; width: 155px; margin: 0 auto;">
                   <canvas id="ovDonutStakeholder"></canvas>
                 </div>
-                <!-- Quick Leaderboard Summary (Dynamic Percentage-based Extremes) -->
-                <div id="ovQuickExtremesContainer" style="padding: 4px 0;">
-                  <div id="ovQuickExtremesTitle" style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase;">⚡ Quick Turnout Extremes (% of Work Universe):</div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; background: var(--bg-surface-2); padding: 7px 10px; border-radius: 6px; margin-bottom: 6px;">
-                    <span id="ovQuickTopText">🥇 <strong>Top Lead:</strong> Loading...</span>
-                    <span class="font-mono" id="ovQuickTopBadge" style="color: var(--accent-emerald); font-weight: 700; white-space: nowrap; margin-left: 8px;">High Turnout</span>
+                <div id="ovRoleHighlights" style="display: flex; flex-direction: column; gap: 8px; min-width: 0;">
+                  <!-- Populated dynamically with exact headcounts, % share & CLSS/DO split -->
+                </div>
+              </div>
+              <!-- Quick Leaderboard Summary (Dynamic Percentage-based Extremes) -->
+              <div id="ovQuickExtremesContainer" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-hairline); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px;">
+                <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; background: rgba(5, 150, 105, 0.06); border: 1px solid rgba(5, 150, 105, 0.22); padding: 8px 10px; border-radius: 8px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span id="ovQuickExtremesTitle" style="font-size: 10px; font-family: var(--font-mono); color: #059669; font-weight: 700; text-transform: uppercase;">Top Lead (% of Universe)</span>
+                    <span class="font-mono" id="ovQuickTopBadge" style="color: #059669; font-weight: 700; font-size: 10px; background: rgba(5, 150, 105, 0.12); padding: 1px 6px; border-radius: 4px;">High Turnout</span>
                   </div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; background: rgba(220, 38, 38, 0.04); border: 1px solid rgba(29, 78, 216, 0.15); padding: 7px 10px; border-radius: 6px;">
-                    <span id="ovQuickLowText">⚠️ <strong>Low / Stalled:</strong> Loading...</span>
-                    <span class="font-mono" id="ovQuickLowBadge" style="color: var(--accent-rose); font-weight: 700; white-space: nowrap; margin-left: 8px;">Priority Mobilization</span>
+                  <div id="ovQuickTopText" style="color: var(--text-primary); line-height: 1.4;">Loading...</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; background: rgba(220, 38, 38, 0.05); border: 1px solid rgba(220, 38, 38, 0.22); padding: 8px 10px; border-radius: 8px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 10px; font-family: var(--font-mono); color: #dc2626; font-weight: 700; text-transform: uppercase;">Needs Follow-Up</span>
+                    <span class="font-mono" id="ovQuickLowBadge" style="color: #dc2626; font-weight: 700; font-size: 10px; background: rgba(220, 38, 38, 0.12); padding: 1px 6px; border-radius: 4px;">Priority Outreach</span>
                   </div>
+                  <div id="ovQuickLowText" style="color: var(--text-primary); line-height: 1.4;">Loading...</div>
                 </div>
               </div>
             </div>
@@ -6679,7 +6687,7 @@ Action Plan
       if (ovCadreRef) {
         if (curProg === 'DO') ovCadreRef.innerHTML = `[Ref: <em>${doFile}</em> | Sheets: <strong>Participants, Facilitator, Monitor</strong>]`;
         else if (curProg === 'CLSS') ovCadreRef.innerHTML = `[Ref: <em>${clssFile}</em> | Sheets: <strong>Participants, Facilitator, Monitor</strong>]`;
-        else ovCadreRef.innerHTML = `[Ref: <em>${bothFiles}</em> | All 6 Data Sheets (CLSS & DO Participantss)]`;
+        else ovCadreRef.innerHTML = `[Ref: <em>${bothFiles}</em> | All 6 Data Sheets (CLSS & DO Participants)]`;
       }
 
       const ovPedRef = document.getElementById('ovPedagogyChartRef');
@@ -8351,64 +8359,129 @@ Action Plan
         });
       }
 
-      // 2. Stakeholder Donut Chart
+      // 2. Stakeholder Ring Chart + Highlighted Role Figure Cards
       if (charts.ovDonutStakeholder) charts.ovDonutStakeholder.destroy();
       const ctx2 = document.getElementById('ovDonutStakeholder')?.getContext('2d');
       if (ctx2) {
-        let tTeach = 0, tFac = 0, tMon = 0;
+        let tTeachClss = 0, tTeachDo = 0, tFacClss = 0, tFacDo = 0, tMonClss = 0, tMonDo = 0;
         dists.forEach(d => {
-          if (activeProgram === 'DO') {
-            tTeach += (d.do_participants || 0);
-            tFac += (d.do_facilitators || 0);
-            tMon += (d.do_monitors || 0);
-          } else if (activeProgram === 'CLSS') {
-            tTeach += (d.attendees || 0);
-            tFac += (d.facilitators || 0);
-            tMon += (d.monitors || 0);
-          } else {
-            tTeach += (d.attendees || 0) + (d.do_participants || 0);
-            tFac += (d.facilitators || 0) + (d.do_facilitators || 0);
-            tMon += (d.monitors || 0) + (d.do_monitors || 0);
-          }
+          tTeachClss += (d.attendees || 0);
+          tTeachDo   += (d.do_participants || 0);
+          tFacClss   += (d.facilitators || 0);
+          tFacDo     += (d.do_facilitators || 0);
+          tMonClss   += (d.monitors || 0);
+          tMonDo     += (d.do_monitors || 0);
         });
 
-        const donutTotal = tTeach + tFac + tMon || 1;
-        const pTeach = ((tTeach / donutTotal) * 100).toFixed(1);
-        const pFac = ((tFac / donutTotal) * 100).toFixed(1);
-        const pMon = ((tMon / donutTotal) * 100).toFixed(1);
+        const tTeach = activeProgram === 'DO' ? tTeachDo : (activeProgram === 'CLSS' ? tTeachClss : tTeachClss + tTeachDo);
+        const tFac   = activeProgram === 'DO' ? tFacDo   : (activeProgram === 'CLSS' ? tFacClss   : tFacClss + tFacDo);
+        const tMon   = activeProgram === 'DO' ? tMonDo   : (activeProgram === 'CLSS' ? tMonClss   : tMonClss + tMonDo);
+
+        const donutTotal = tTeach + tFac + tMon;
+        const safeTotal = donutTotal || 1;
+        const pTeach = ((tTeach / safeTotal) * 100).toFixed(1);
+        const pFac = ((tFac / safeTotal) * 100).toFixed(1);
+        const pMon = ((tMon / safeTotal) * 100).toFixed(1);
+
+        const centerTotalPlugin = {
+          id: 'whoAttendedCenterTotal',
+          afterDraw(chart) {
+            const { ctx: c, chartArea } = chart;
+            if (!chartArea) return;
+            const cx = (chartArea.left + chartArea.right) / 2;
+            const cy = (chartArea.top + chartArea.bottom) / 2;
+            c.save();
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.fillStyle = theme.textColor;
+            c.font = '800 18px ui-monospace, SFMono-Regular, Menlo, monospace';
+            c.fillText(donutTotal.toLocaleString(), cx, cy - 7);
+            c.fillStyle = theme.mutedColor || '#64748b';
+            c.font = '700 9px system-ui, sans-serif';
+            c.fillText(isHi ? 'कुल उपस्थिति' : 'TOTAL ATTENDED', cx, cy + 12);
+            c.restore();
+          }
+        };
 
         charts.ovDonutStakeholder = new Chart(ctx2, {
           type: 'doughnut',
           data: {
             labels: [
-              isHi ? `शिक्षक / प्रतिभागी (${pTeach}%)` : `Teachers/Participants (${pTeach}%)`,
+              isHi ? `शिक्षक / प्रतिभागी (${pTeach}%)` : `Teachers / Participants (${pTeach}%)`,
               isHi ? `सुगमकर्ता (${pFac}%)` : `Facilitators (${pFac}%)`,
-              isHi ? `पर्यवेक्षक / मॉनिटर (${pMon}%)` : `Monitors/Observers (${pMon}%)`
+              isHi ? `पर्यवेक्षक / मॉनिटर (${pMon}%)` : `Monitors / Observers (${pMon}%)`
             ],
             datasets: [{
               data: [tTeach, tFac, tMon],
-              backgroundColor: ['#008aab', '#10b981', '#f59e0b']
+              backgroundColor: ['#008aab', '#10b981', '#d97706'],
+              borderColor: theme.isDark ? '#0f172a' : '#ffffff',
+              borderWidth: 2,
+              borderRadius: 4,
+              hoverOffset: 5
             }]
           },
+          plugins: [centerTotalPlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            cutout: '68%',
             plugins: {
-              legend: { position: 'bottom', labels: { font: { size: 10.5 }, color: theme.textColor } },
-              datalabels: {
-                display: true,
-                color: '#ffffff',
-                font: { weight: '800', size: 11, family: theme.fontMono },
-                formatter: function(val, ctx) {
-                  const total = ctx.dataset.data.reduce((a, b) => a + b, 0) || 1;
-                  const pct = ((val / total) * 100).toFixed(1);
-                  return pct >= 4 ? `${pct}%` : '';
+              legend: { display: false },
+              datalabels: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: function(c) {
+                    const v = Number(c.raw || 0);
+                    const p = ((v / safeTotal) * 100).toFixed(1);
+                    return ` ${c.label.split(' (')[0]}: ${v.toLocaleString()} (${p}%)`;
+                  }
                 }
               }
-            },
-            cutout: '58%'
+            }
           }
         });
+
+        // Populate Highlighted Role Figure Cards
+        const roleBox = document.getElementById('ovRoleHighlights');
+        if (roleBox) {
+          const rolesMeta = [
+            {
+              name: isHi ? 'शिक्षक / प्रतिभागी' : 'Teachers / Participants',
+              val: tTeach, pct: pTeach, color: '#008aab', bg: 'rgba(0, 138, 171, 0.08)',
+              sub: activeProgram === 'ALL' ? `CLSS ${tTeachClss.toLocaleString()} · DO ${tTeachDo.toLocaleString()}` : `${activeProgram} Cohort`
+            },
+            {
+              name: isHi ? 'सुगमकर्ता (Facilitators)' : 'Facilitators',
+              val: tFac, pct: pFac, color: '#10b981', bg: 'rgba(16, 185, 129, 0.08)',
+              sub: activeProgram === 'ALL' ? `CLSS ${tFacClss.toLocaleString()} · DO ${tFacDo.toLocaleString()}` : `${activeProgram} Cohort`
+            },
+            {
+              name: isHi ? 'पर्यवेक्षक / मॉनिटर' : 'Monitors / Observers',
+              val: tMon, pct: pMon, color: '#d97706', bg: 'rgba(217, 119, 6, 0.09)',
+              sub: activeProgram === 'ALL' ? `CLSS ${tMonClss.toLocaleString()} · DO ${tMonDo.toLocaleString()}` : `${activeProgram} Cohort`
+            }
+          ];
+          roleBox.innerHTML = rolesMeta.map(r => `
+            <div style="background: var(--bg-surface-1); border: 1px solid var(--border-hairline); border-radius: 8px; padding: 7px 10px;">
+              <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px;">
+                <span style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--text-primary); min-width: 0;">
+                  <span style="width: 8px; height: 8px; border-radius: 50%; background: ${r.color}; flex-shrink: 0;"></span>
+                  <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${r.name}</span>
+                </span>
+                <span style="display: flex; align-items: baseline; gap: 6px; flex-shrink: 0;">
+                  <strong class="font-mono" style="font-size: 14px; font-weight: 800; color: ${r.color}; font-variant-numeric: tabular-nums;">${r.val.toLocaleString()}</strong>
+                  <span class="font-mono" style="font-size: 10px; font-weight: 700; color: ${r.color}; background: ${r.bg}; padding: 1px 5px; border-radius: 4px;">${r.pct}%</span>
+                </span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px;">
+                <div style="flex: 1; height: 4px; background: var(--bg-surface-2); border-radius: 2px; overflow: hidden;">
+                  <div style="width: ${Math.max(Number(r.pct), 3)}%; height: 100%; background: ${r.color}; border-radius: 2px;"></div>
+                </div>
+                <span class="font-mono" style="font-size: 9.5px; color: var(--text-muted); white-space: nowrap;">${r.sub}</span>
+              </div>
+            </div>
+          `).join('');
+        }
       }
 
       
@@ -8421,8 +8494,8 @@ Action Plan
 
       if (qExtTitle) {
         qExtTitle.innerText = isHi 
-          ? '⚡ त्वरित सहभागिता चरम सीमाएं (कार्य यूनिवर्स का %):' 
-          : '⚡ Quick Turnout Extremes (% of Work Universe):';
+          ? 'शीर्ष सहभागिता (% यूनिवर्स)' 
+          : 'Top Lead (% of Universe)';
       }
 
       if (sortedList && sortedList.length >= 3) {
@@ -8432,13 +8505,11 @@ Action Plan
           const name = isHi ? getDistName(d.district) : d.district;
           const att = activeProgram === 'DO' ? (d.do_participants || 0) : (d.attendees || 0);
           const univ = getDistrictUniverse(d);
-          return `${name} (<strong>${p}%</strong> · ${att.toLocaleString()}/${univ.toLocaleString()})`;
-        }).join(', ');
+          return `<span style="display:inline-block; margin-right:8px;"><strong>${name}</strong> <span class="font-mono" style="color:#059669; font-weight:700;">${p}%</span> <span style="color:var(--text-muted); font-size:10px;">(${att.toLocaleString()}/${univ.toLocaleString()})</span></span>`;
+        }).join('');
 
         if (qTopText) {
-          qTopText.innerHTML = isHi 
-            ? `🥇 <strong>सर्वोच्च सहभागिता:</strong> ${topStr}` 
-            : `🥇 <strong>Top Lead:</strong> ${topStr}`;
+          qTopText.innerHTML = topStr;
         }
         if (qTopBadge) {
           qTopBadge.innerText = isHi ? 'उच्च सहभागिता' : 'High Turnout';
@@ -8452,13 +8523,11 @@ Action Plan
           const name = isHi ? getDistName(d.district) : d.district;
           const att = activeProgram === 'DO' ? (d.do_participants || 0) : (d.attendees || 0);
           const univ = getDistrictUniverse(d);
-          return `${name} (<strong>${p}%</strong> · ${att.toLocaleString()}/${univ.toLocaleString()})`;
-        }).join(', ');
+          return `<span style="display:inline-block; margin-right:8px;"><strong>${name}</strong> <span class="font-mono" style="color:#dc2626; font-weight:700;">${p}%</span> <span style="color:var(--text-muted); font-size:10px;">(${att.toLocaleString()}/${univ.toLocaleString()})</span></span>`;
+        }).join('');
 
         if (qLowText) {
-          qLowText.innerHTML = isHi 
-            ? `⚠️ <strong>न्यूनतम सहभागिता:</strong> ${lowStr}` 
-            : `⚠️ <strong>Low / Stalled:</strong> ${lowStr}`;
+          qLowText.innerHTML = lowStr;
         }
         if (qLowBadge) {
           qLowBadge.innerText = isHi ? 'प्रोत्साहन आवश्यक' : 'Priority Mobilization';
