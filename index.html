@@ -4190,12 +4190,18 @@ CLSS (Teachers) vs. DO (Leaders) accuracy (%) across 3 module-specific pedagogy 
 
 <!-- View Switcher Pills -->
 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0;">
-<div class="slicer-pills" id="pedThematicProgSlicer" role="group" aria-label="Program filter" style="gap: 3px;">
-<button type="button" class="slicer-btn active" id="btnThematicProgClss" onclick="setThematicPedProg('CLSS', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;" title="Show CLSS Teachers on Radar">
-CLSS
+<div class="slicer-pills" id="pedThematicCycleSlicer" role="group" aria-label="Cycle scope" style="gap: 3px;">
+<button type="button" class="slicer-btn active" id="btnThematicCycAll" onclick="setThematicPedCycle('ALL', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;">
+All 9
 </button>
-<button type="button" class="slicer-btn" id="btnThematicProgDo" onclick="setThematicPedProg('DO', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;" title="Show DO Leaders on Radar">
-DO
+<button type="button" class="slicer-btn" id="btnThematicCycAug" onclick="setThematicPedCycle('AUG', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;">
+Aug
+</button>
+<button type="button" class="slicer-btn" id="btnThematicCycSep" onclick="setThematicPedCycle('SEP', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;">
+Sep
+</button>
+<button type="button" class="slicer-btn" id="btnThematicCycNov" onclick="setThematicPedCycle('NOV', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;">
+Nov
 </button>
 </div>
 <div class="slicer-pills" id="pedThematicViewSlicer" role="tablist" aria-label="Thematic pedagogy view" style="gap: 4px;">
@@ -11898,12 +11904,12 @@ Action Plan
     // THEMATIC PEDAGOGY COMPARISON ENGINE: AUGUST (JOYFUL) vs SEP (TLM) vs NOV (AI)
     // ==========================================================================
     window.currentThematicPedView = window.currentThematicPedView || 'RADAR';
-    window.currentThematicPedProg = window.currentThematicPedProg || 'CLSS';
+    window.currentThematicPedCycle = window.currentThematicPedCycle || 'ALL';
 
-    window.setThematicPedProg = function(prog, btn) {
-      window.currentThematicPedProg = prog || 'CLSS';
+    window.setThematicPedCycle = function(cyc, btn) {
+      window.currentThematicPedCycle = cyc || 'ALL';
       if (btn) {
-        document.querySelectorAll('#pedThematicProgSlicer .slicer-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#pedThematicCycleSlicer .slicer-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
       renderThematicPedagogyChart();
@@ -11921,7 +11927,7 @@ Action Plan
     function renderThematicPedagogyChart() {
       const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi');
       const view = window.currentThematicPedView || 'RADAR';
-      const prog = window.currentThematicPedProg || 'CLSS';
+      const cycFilter = window.currentThematicPedCycle || 'ALL';
 
       const chartStage = document.getElementById('pedThematicChartStage');
       const cardsContainer = document.getElementById('pedThematicCardsContainer');
@@ -11936,12 +11942,12 @@ Action Plan
       }
       if (subEl) {
         subEl.innerText = isHi
-          ? 'CLSS (शिक्षक) बनाम DO (अधिकारी) तुलनात्मक शुद्धता % · बार या Q-बैज पर क्लिक कर प्रश्न देखें'
-          : 'CLSS (Teachers) vs. DO (Leaders) accuracy (%) across 3 module-specific pedagogy questions per cycle';
+          ? 'CLSS (शिक्षक) बनाम DO (अधिकारी) तुलनात्मक शुद्धता % · दोनों का अंतर सीधे रडार और बार पर देखें'
+          : 'CLSS (Teachers) vs. DO (Leaders) accuracy (%) overlaid across all 9 thematic questions';
       }
 
       const btnRad = document.getElementById('btnThematicRadar');
-      if (btnRad) btnRad.innerText = isHi ? 'रडार व्यू' : 'Radar View';
+      if (btnRad) btnRad.innerText = isHi ? 'रडार (CLSS vs DO)' : 'Radar (CLSS vs DO)';
       const btnBar = document.getElementById('btnThematicBar');
       if (btnBar) btnBar.innerText = isHi ? 'बार (CLSS vs DO)' : 'Bar (CLSS vs DO)';
       const btnPlan = document.getElementById('btnThematicPlan');
@@ -11977,33 +11983,26 @@ Action Plan
       const mutedColor = isDark ? '#94a3b8' : '#64748b';
       const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
 
-      if (view === 'RADAR') {
-        const isDO = (prog === 'DO');
-        const radarAxes = isHi ? (isDO ? [
-          ['1. मुख्य शिक्षण प्रक्रिया', 'DO: Aug Q43 · Sep Q174 · Nov Q215'],
-          ['2. कक्षा संवाद व जांच', 'DO: Aug Q44 · Sep Q175 · Nov Q216'],
-          ['3. सीख समेकन व सत्यापन', 'DO: Aug Q45 · Sep Q176 · Nov Q217']
-        ] : [
-          ['1. मुख्य शिक्षण प्रक्रिया', 'CLSS: Aug Q95 · Sep Q177 · Nov Q220'],
-          ['2. कक्षा संवाद व जांच', 'CLSS: Aug Q96 · Sep Q178 · Nov Q219'],
-          ['3. सीख समेकन व सत्यापन', 'CLSS: Aug Q97 · Sep Q179 · Nov Q218']
-        ]) : (isDO ? [
-          ['1. Instructional Practice', 'DO: Aug Q43 · Sep Q174 · Nov Q215'],
-          ['2. Inquiry & Climate', 'DO: Aug Q44 · Sep Q175 · Nov Q216'],
-          ['3. Synthesis & Checks', 'DO: Aug Q45 · Sep Q176 · Nov Q217']
-        ] : [
-          ['1. Instructional Practice', 'Aug Q95 · Sep Q177', 'Nov Q220'],
-          ['2. Inquiry & Climate', 'Aug Q96 · Sep Q178', 'Nov Q219'],
-          ['3. Synthesis & Checks', 'Aug Q97 · Sep Q179', 'Nov Q218']
-        ]);
+      const allItems = [
+        { cyc: 'AUG', labelEn: ['Aug: Agency', 'Q95 / Q43'], labelHi: ['अगस्त: सक्रियता', 'Q95 / Q43'], clss: 52.1, doVal: 38.1, qClss: '95', qDo: '43', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'AUG', labelEn: ['Aug: Climate', 'Q96 / Q44'], labelHi: ['अगस्त: सुरक्षा', 'Q96 / Q44'], clss: 78.4, doVal: 66.7, qClss: '96', qDo: '44', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'AUG', labelEn: ['Aug: Belong', 'Q97 / Q45'], labelHi: ['अगस्त: अपनत्व', 'Q97 / Q45'], clss: 74.6, doVal: 39.3, qClss: '97', qDo: '45', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: TLM Cycle', 'Q177 / Q174'], labelHi: ['सितं: TLM चक्र', 'Q177 / Q174'], clss: 42.5, doVal: 52.3, qClss: '177', qDo: '174', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: Probing', 'Q178 / Q175'], labelHi: ['सितं: जांच', 'Q178 / Q175'], clss: 22.3, doVal: 23.4, qClss: '178', qDo: '175', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: Synthesis', 'Q179 / Q176'], labelHi: ['सितं: समेकन', 'Q179 / Q176'], clss: 76.3, doVal: 84.7, qClss: '179', qDo: '176', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: Video', 'Q220 / Q215'], labelHi: ['नवं: वीडियो', 'Q220 / Q215'], clss: 48.4, doVal: 52.7, qClss: '220', qDo: '215', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: Prompt', 'Q219 / Q216'], labelHi: ['नवं: प्रॉम्प्ट', 'Q219 / Q216'], clss: 27.9, doVal: 31.7, qClss: '219', qDo: '216', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: AI Check', 'Q218 / Q217'], labelHi: ['नवं: AI जांच', 'Q218 / Q217'], clss: 73.9, doVal: 76.9, qClss: '218', qDo: '217', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' }
+      ];
 
-        const augVals = isDO ? [38.1, 66.7, 39.3] : [52.1, 78.4, 74.6];
-        const sepVals = isDO ? [52.3, 23.4, 84.7] : [42.5, 22.3, 76.3];
-        const novVals = isDO ? [52.7, 31.7, 76.9] : [48.4, 27.9, 73.9];
-        const augAvg = isDO ? '48.0%' : '68.4%';
-        const sepAvg = isDO ? '53.5%' : '47.0%';
-        const novAvg = isDO ? '53.8%' : '50.1%';
-        const progTag = isDO ? ' (DO)' : '';
+      const activeItems = cycFilter === 'ALL' ? allItems : allItems.filter(it => it.cyc === cycFilter);
+      const clssAvg = (activeItems.reduce((s, it) => s + it.clss, 0) / activeItems.length).toFixed(1);
+      const doAvg = (activeItems.reduce((s, it) => s + it.doVal, 0) / activeItems.length).toFixed(1);
+
+      if (view === 'RADAR') {
+        const radarAxes = activeItems.map(it => isHi ? it.labelHi : it.labelEn);
+        const clssVals = activeItems.map(it => it.clss);
+        const doVals = activeItems.map(it => it.doVal);
 
         const chartConfig = {
           type: 'radar',
@@ -12011,22 +12010,10 @@ Action Plan
             labels: radarAxes,
             datasets: [
               {
-                label: isHi ? `अगस्त: जॉयफुल लर्निंग${progTag} (औसत ${augAvg})` : `Aug: Joyful Learning${progTag} (Avg ${augAvg})`,
-                data: augVals,
-                borderColor: '#d97706',
-                backgroundColor: isDark ? 'rgba(217, 119, 6, 0.22)' : 'rgba(217, 119, 6, 0.14)',
-                borderWidth: 2.5,
-                pointBackgroundColor: '#d97706',
-                pointBorderColor: isDark ? '#0f172a' : '#ffffff',
-                pointBorderWidth: 1.5,
-                pointRadius: 4.5,
-                pointHoverRadius: 6.5
-              },
-              {
-                label: isHi ? `सितंबर: टीएलएम शिक्षणशास्त्र${progTag} (औसत ${sepAvg})` : `Sep: TLM Pedagogy${progTag} (Avg ${sepAvg})`,
-                data: sepVals,
+                label: isHi ? `👨‍🏫 CLSS शिक्षक शुद्धता % (औसत ${clssAvg}%)` : `👨‍🏫 CLSS Teachers % (Avg ${clssAvg}%)`,
+                data: clssVals,
                 borderColor: '#008aab',
-                backgroundColor: isDark ? 'rgba(0, 138, 171, 0.24)' : 'rgba(0, 138, 171, 0.15)',
+                backgroundColor: isDark ? 'rgba(0, 138, 171, 0.28)' : 'rgba(0, 138, 171, 0.18)',
                 borderWidth: 2.5,
                 pointBackgroundColor: '#008aab',
                 pointBorderColor: isDark ? '#0f172a' : '#ffffff',
@@ -12035,12 +12022,13 @@ Action Plan
                 pointHoverRadius: 6.5
               },
               {
-                label: isHi ? `नवंबर: एआई व वीडियो${progTag} (औसत ${novAvg})` : `Nov: AI & Video${progTag} (Avg ${novAvg})`,
-                data: novVals,
-                borderColor: '#7c3aed',
-                backgroundColor: isDark ? 'rgba(124, 58, 237, 0.26)' : 'rgba(124, 58, 237, 0.16)',
+                label: isHi ? `🤝 DO अधिकारी बेसलाइन % (औसत ${doAvg}%)` : `🤝 DO Leaders % (Avg ${doAvg}%)`,
+                data: doVals,
+                borderColor: '#ea580c',
+                borderDash: [5, 4],
+                backgroundColor: isDark ? 'rgba(234, 88, 12, 0.20)' : 'rgba(234, 88, 12, 0.12)',
                 borderWidth: 2.5,
-                pointBackgroundColor: '#7c3aed',
+                pointBackgroundColor: '#ea580c',
                 pointBorderColor: isDark ? '#0f172a' : '#ffffff',
                 pointBorderWidth: 1.5,
                 pointRadius: 4.5,
@@ -12052,7 +12040,7 @@ Action Plan
             responsive: true,
             maintainAspectRatio: false,
             layout: {
-              padding: { top: 0, bottom: 4, left: 4, right: 4 }
+              padding: { top: 0, bottom: 4, left: 6, right: 6 }
             },
             scales: {
               r: {
@@ -12070,8 +12058,8 @@ Action Plan
                 angleLines: { color: gridColor },
                 pointLabels: {
                   color: textColor,
-                  padding: 6,
-                  font: { size: 10.5, weight: '700', lineHeight: 1.25 }
+                  padding: 8,
+                  font: { size: 10, weight: '700', lineHeight: 1.25 }
                 }
               }
             },
@@ -12092,21 +12080,17 @@ Action Plan
               },
               tooltip: {
                 callbacks: {
-                  label: function(ctx) {
-                    const val = ctx.raw;
-                    const dIdx = ctx.datasetIndex;
-                    const pIdx = ctx.dataIndex;
-                    const qMap = isDO ? [
-                      ['Q43 (DO Agency)', 'Q44 (DO Safe Climate)', 'Q45 (DO Belonging)'],
-                      ['Q174 (DO TLM Cycle)', 'Q175 (DO Probing)', 'Q176 (DO Synthesis)'],
-                      ['Q215 (DO Video Ped.)', 'Q216 (DO Prompt Task)', 'Q217 (DO AI Check)']
-                    ] : [
-                      ['Q95 · Student Agency', 'Q96 · Safe Climate', 'Q97 · Belongingness'],
-                      ['Q177 · TLM Cycle', 'Q178 · Probing Inquiry', 'Q179 · Consolidation'],
-                      ['Q220 · Video Pedagogy', 'Q219 · AI Prompt Task', 'Q218 · AI Verification']
-                    ];
-                    const qLabel = (qMap[dIdx] && qMap[dIdx][pIdx]) ? qMap[dIdx][pIdx] : '';
-                    return ` ${ctx.dataset.label}: ${val}% (${qLabel})`;
+                  title: function(items) {
+                    if (!items.length) return '';
+                    const lbl = items[0].label;
+                    return Array.isArray(lbl) ? lbl.join(' — ') : String(lbl);
+                  },
+                  afterBody: function(items) {
+                    if (!items.length) return '';
+                    const it = activeItems[items[0].dataIndex];
+                    if (!it) return '';
+                    const diff = (it.doVal - it.clss).toFixed(1);
+                    return `DO vs CLSS Gap: ${diff >= 0 ? '+' : ''}${diff}%`;
                   }
                 }
               }
@@ -12121,43 +12105,13 @@ Action Plan
         window.chartInstances.pedThematicComp = chartObj;
 
       } else if (view === 'BAR') {
-        const barLabels = isHi ? [
-          ['सक्रिय', 'सहभागिता', 'Aug Q95/43'],
-          ['सुरक्षित', 'वातावरण', 'Aug Q96/44'],
-          ['कक्षा में', 'अपनत्व', 'Aug Q97/45'],
-          ['टीएलएम', 'चक्र', 'Sep Q177/174'],
-          ['चिंतनशील', 'जांच', 'Sep Q178/175'],
-          ['सीख', 'समेकन', 'Sep Q179/176'],
-          ['वीडियो', 'शिक्षण', 'Nov Q220/215'],
-          ['AI प्रॉम्प्ट', 'टास्क', 'Nov Q219/216'],
-          ['AI पाठ', 'सत्यापन', 'Nov Q218/217']
-        ] : [
-          ['Student', 'Agency', 'Aug Q95/43'],
-          ['Safe', 'Climate', 'Aug Q96/44'],
-          ['Classroom', 'Belonging', 'Aug Q97/45'],
-          ['TLM', 'Cycle', 'Sep Q177/174'],
-          ['Probing', 'Inquiry', 'Sep Q178/175'],
-          ['Lesson', 'Synthesis', 'Sep Q179/176'],
-          ['Video', 'Pedagogy', 'Nov Q220/215'],
-          ['AI Prompt', 'Task', 'Nov Q219/216'],
-          ['AI Lesson', 'Check', 'Nov Q218/217']
-        ];
-
-        const clssData = [52.1, 78.4, 74.6, 42.5, 22.3, 76.3, 48.4, 27.9, 73.9];
-        const doData   = [38.1, 66.7, 39.3, 52.3, 23.4, 84.7, 52.7, 31.7, 76.9];
-        const clssColors = [
-          '#d97706', '#d97706', '#d97706',
-          '#008aab', '#008aab', '#008aab',
-          '#7c3aed', '#7c3aed', '#7c3aed'
-        ];
-        const doColors = [
-          'rgba(217, 119, 6, 0.35)', 'rgba(217, 119, 6, 0.35)', 'rgba(217, 119, 6, 0.35)',
-          'rgba(0, 138, 171, 0.35)', 'rgba(0, 138, 171, 0.35)', 'rgba(0, 138, 171, 0.35)',
-          'rgba(124, 58, 237, 0.35)', 'rgba(124, 58, 237, 0.35)', 'rgba(124, 58, 237, 0.35)'
-        ];
-
-        const barQidsClss = ['95', '96', '97', '177', '178', '179', '220', '219', '218'];
-        const barQidsDo   = ['43', '44', '45', '174', '175', '176', '215', '216', '217'];
+        const barLabels = activeItems.map(it => isHi ? it.labelHi : it.labelEn);
+        const clssData = activeItems.map(it => it.clss);
+        const doData   = activeItems.map(it => it.doVal);
+        const clssColors = activeItems.map(it => it.color);
+        const doColors = activeItems.map(it => it.doFill);
+        const barQidsClss = activeItems.map(it => it.qClss);
+        const barQidsDo   = activeItems.map(it => it.qDo);
 
         const barValueLabelsPlugin = {
           id: 'barValueLabels',
