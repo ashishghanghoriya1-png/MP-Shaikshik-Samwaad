@@ -4184,21 +4184,31 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <span id="pedThematicTitleText">Tri-Cycle Pedagogy Themes: Joyful Learning (Aug) vs. TLM (Sep) vs. AI (Nov)</span>
 </div>
 <div id="pedThematicSubtitle" style="font-size: 11.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;">
-Accuracy (%) on 3 module-specific pedagogy questions per cycle (N = 69,025) · Click a bar or Q-badge to inspect
+CLSS (Teachers) vs. DO (Leaders) accuracy (%) across 3 module-specific pedagogy questions per cycle · Click a bar or Q-badge to inspect
 </div>
 </div>
 
 <!-- View Switcher Pills -->
-<div class="slicer-pills" id="pedThematicViewSlicer" role="tablist" aria-label="Thematic pedagogy view" style="gap: 4px; flex-shrink: 0;">
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex-shrink: 0;">
+<div class="slicer-pills" id="pedThematicProgSlicer" role="group" aria-label="Program filter" style="gap: 3px;">
+<button type="button" class="slicer-btn active" id="btnThematicProgClss" onclick="setThematicPedProg('CLSS', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;" title="Show CLSS Teachers on Radar">
+CLSS
+</button>
+<button type="button" class="slicer-btn" id="btnThematicProgDo" onclick="setThematicPedProg('DO', this)" style="font-size: 10.5px; padding: 4px 8px; font-weight: 700;" title="Show DO Leaders on Radar">
+DO
+</button>
+</div>
+<div class="slicer-pills" id="pedThematicViewSlicer" role="tablist" aria-label="Thematic pedagogy view" style="gap: 4px;">
 <button type="button" class="slicer-btn active" id="btnThematicRadar" onclick="setThematicPedView('RADAR', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
 Radar View
 </button>
 <button type="button" class="slicer-btn" id="btnThematicBar" onclick="setThematicPedView('BAR', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
-Bar View
+Bar (CLSS vs DO)
 </button>
 <button type="button" class="slicer-btn" id="btnThematicPlan" onclick="setThematicPedView('PLAN', this)" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">
 Action Plan
 </button>
+</div>
 </div>
 </div>
 
@@ -11909,6 +11919,16 @@ Action Plan
     // THEMATIC PEDAGOGY COMPARISON ENGINE: AUGUST (JOYFUL) vs SEP (TLM) vs NOV (AI)
     // ==========================================================================
     window.currentThematicPedView = window.currentThematicPedView || 'RADAR';
+    window.currentThematicPedProg = window.currentThematicPedProg || 'CLSS';
+
+    window.setThematicPedProg = function(prog, btn) {
+      window.currentThematicPedProg = prog || 'CLSS';
+      if (btn) {
+        document.querySelectorAll('#pedThematicProgSlicer .slicer-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderThematicPedagogyChart();
+    };
 
     window.setThematicPedView = function(view, btn) {
       window.currentThematicPedView = view;
@@ -11922,6 +11942,7 @@ Action Plan
     function renderThematicPedagogyChart() {
       const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi');
       const view = window.currentThematicPedView || 'RADAR';
+      const prog = window.currentThematicPedProg || 'CLSS';
 
       const chartStage = document.getElementById('pedThematicChartStage');
       const cardsContainer = document.getElementById('pedThematicCardsContainer');
@@ -11936,14 +11957,14 @@ Action Plan
       }
       if (subEl) {
         subEl.innerText = isHi
-          ? 'प्रत्येक चक्र के 3 विशिष्ट प्रश्नों में शिक्षक शुद्धता % (N = 69,025) · प्रश्न देखने के लिए बार या बैज पर क्लिक करें'
-          : 'Accuracy (%) on 3 module-specific pedagogy questions per cycle (N = 69,025) · Click a bar or Q-badge to inspect';
+          ? 'CLSS (शिक्षक) बनाम DO (अधिकारी) तुलनात्मक शुद्धता % · बार या Q-बैज पर क्लिक कर प्रश्न देखें'
+          : 'CLSS (Teachers) vs. DO (Leaders) accuracy (%) across 3 module-specific pedagogy questions per cycle';
       }
 
       const btnRad = document.getElementById('btnThematicRadar');
       if (btnRad) btnRad.innerText = isHi ? 'रडार व्यू' : 'Radar View';
       const btnBar = document.getElementById('btnThematicBar');
-      if (btnBar) btnBar.innerText = isHi ? 'बार व्यू' : 'Bar View';
+      if (btnBar) btnBar.innerText = isHi ? 'बार (CLSS vs DO)' : 'Bar (CLSS vs DO)';
       const btnPlan = document.getElementById('btnThematicPlan');
       if (btnPlan) btnPlan.innerText = isHi ? 'कार्य योजना' : 'Action Plan';
 
@@ -11956,7 +11977,7 @@ Action Plan
 
       if (chartStage) {
         chartStage.style.display = 'block';
-        chartStage.style.height = view === 'RADAR' ? '360px' : '300px';
+        chartStage.style.height = view === 'RADAR' ? '360px' : '310px';
       }
       if (cardsContainer) cardsContainer.style.display = 'grid';
       if (diagBox) diagBox.style.display = 'none';
@@ -11978,15 +11999,32 @@ Action Plan
       const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
 
       if (view === 'RADAR') {
-        const radarAxes = isHi ? [
-          ['1. मुख्य शिक्षण प्रक्रिया', 'Aug Q95 · Sep Q177', 'Nov Q220'],
-          ['2. कक्षा संवाद व जांच', 'Aug Q96 · Sep Q178', 'Nov Q219'],
-          ['3. सीख समेकन व सत्यापन', 'Aug Q97 · Sep Q179', 'Nov Q218']
+        const isDO = (prog === 'DO');
+        const radarAxes = isHi ? (isDO ? [
+          ['1. मुख्य शिक्षण प्रक्रिया', 'DO: Aug Q43 · Sep Q174 · Nov Q215'],
+          ['2. कक्षा संवाद व जांच', 'DO: Aug Q44 · Sep Q175 · Nov Q216'],
+          ['3. सीख समेकन व सत्यापन', 'DO: Aug Q45 · Sep Q176 · Nov Q217']
+        ] : [
+          ['1. मुख्य शिक्षण प्रक्रिया', 'CLSS: Aug Q95 · Sep Q177 · Nov Q220'],
+          ['2. कक्षा संवाद व जांच', 'CLSS: Aug Q96 · Sep Q178 · Nov Q219'],
+          ['3. सीख समेकन व सत्यापन', 'CLSS: Aug Q97 · Sep Q179 · Nov Q218']
+        ]) : (isDO ? [
+          ['1. Instructional Practice', 'DO: Aug Q43 · Sep Q174 · Nov Q215'],
+          ['2. Inquiry & Climate', 'DO: Aug Q44 · Sep Q175 · Nov Q216'],
+          ['3. Synthesis & Checks', 'DO: Aug Q45 · Sep Q176 · Nov Q217']
         ] : [
           ['1. Instructional Practice', 'Aug Q95 · Sep Q177', 'Nov Q220'],
           ['2. Inquiry & Climate', 'Aug Q96 · Sep Q178', 'Nov Q219'],
           ['3. Synthesis & Checks', 'Aug Q97 · Sep Q179', 'Nov Q218']
-        ];
+        ]);
+
+        const augVals = isDO ? [38.1, 66.7, 39.3] : [52.1, 78.4, 74.6];
+        const sepVals = isDO ? [52.3, 23.4, 84.7] : [42.5, 22.3, 76.3];
+        const novVals = isDO ? [52.7, 31.7, 76.9] : [48.4, 27.9, 73.9];
+        const augAvg = isDO ? '48.0%' : '68.4%';
+        const sepAvg = isDO ? '53.5%' : '47.0%';
+        const novAvg = isDO ? '53.8%' : '50.1%';
+        const progTag = isDO ? ' (DO)' : '';
 
         const chartConfig = {
           type: 'radar',
@@ -11994,8 +12032,8 @@ Action Plan
             labels: radarAxes,
             datasets: [
               {
-                label: isHi ? 'अगस्त: जॉयफुल लर्निंग (औसत 68.4%)' : 'Aug: Joyful Learning (Avg 68.4%)',
-                data: [52.1, 78.4, 74.6],
+                label: isHi ? `अगस्त: जॉयफुल लर्निंग${progTag} (औसत ${augAvg})` : `Aug: Joyful Learning${progTag} (Avg ${augAvg})`,
+                data: augVals,
                 borderColor: '#d97706',
                 backgroundColor: isDark ? 'rgba(217, 119, 6, 0.22)' : 'rgba(217, 119, 6, 0.14)',
                 borderWidth: 2.5,
@@ -12006,8 +12044,8 @@ Action Plan
                 pointHoverRadius: 6.5
               },
               {
-                label: isHi ? 'सितंबर: टीएलएम शिक्षणशास्त्र (औसत 47.0%)' : 'Sep: TLM Pedagogy (Avg 47.0%)',
-                data: [42.5, 22.3, 76.3],
+                label: isHi ? `सितंबर: टीएलएम शिक्षणशास्त्र${progTag} (औसत ${sepAvg})` : `Sep: TLM Pedagogy${progTag} (Avg ${sepAvg})`,
+                data: sepVals,
                 borderColor: '#008aab',
                 backgroundColor: isDark ? 'rgba(0, 138, 171, 0.24)' : 'rgba(0, 138, 171, 0.15)',
                 borderWidth: 2.5,
@@ -12018,8 +12056,8 @@ Action Plan
                 pointHoverRadius: 6.5
               },
               {
-                label: isHi ? 'नवंबर: एआई व वीडियो (औसत 50.1%)' : 'Nov: AI & Video (Avg 50.1%)',
-                data: [48.4, 27.9, 73.9],
+                label: isHi ? `नवंबर: एआई व वीडियो${progTag} (औसत ${novAvg})` : `Nov: AI & Video${progTag} (Avg ${novAvg})`,
+                data: novVals,
                 borderColor: '#7c3aed',
                 backgroundColor: isDark ? 'rgba(124, 58, 237, 0.26)' : 'rgba(124, 58, 237, 0.16)',
                 borderWidth: 2.5,
@@ -12079,7 +12117,11 @@ Action Plan
                     const val = ctx.raw;
                     const dIdx = ctx.datasetIndex;
                     const pIdx = ctx.dataIndex;
-                    const qMap = [
+                    const qMap = isDO ? [
+                      ['Q43 (DO Agency)', 'Q44 (DO Safe Climate)', 'Q45 (DO Belonging)'],
+                      ['Q174 (DO TLM Cycle)', 'Q175 (DO Probing)', 'Q176 (DO Synthesis)'],
+                      ['Q215 (DO Video Ped.)', 'Q216 (DO Prompt Task)', 'Q217 (DO AI Check)']
+                    ] : [
                       ['Q95 · Student Agency', 'Q96 · Safe Climate', 'Q97 · Belongingness'],
                       ['Q177 · TLM Cycle', 'Q178 · Probing Inquiry', 'Q179 · Consolidation'],
                       ['Q220 · Video Pedagogy', 'Q219 · AI Prompt Task', 'Q218 · AI Verification']
@@ -12101,50 +12143,59 @@ Action Plan
 
       } else if (view === 'BAR') {
         const barLabels = isHi ? [
-          ['सक्रिय', 'सहभागिता', 'Aug · Q95'],
-          ['सुरक्षित', 'वातावरण', 'Aug · Q96'],
-          ['कक्षा में', 'अपनत्व', 'Aug · Q97'],
-          ['टीएलएम', 'चक्र', 'Sep · Q177'],
-          ['चिंतनशील', 'जांच', 'Sep · Q178'],
-          ['सीख', 'समेकन', 'Sep · Q179'],
-          ['वीडियो', 'शिक्षण', 'Nov · Q220'],
-          ['AI प्रॉम्प्ट', 'टास्क', 'Nov · Q219'],
-          ['AI पाठ', 'सत्यापन', 'Nov · Q218']
+          ['सक्रिय', 'सहभागिता', 'Aug Q95/43'],
+          ['सुरक्षित', 'वातावरण', 'Aug Q96/44'],
+          ['कक्षा में', 'अपनत्व', 'Aug Q97/45'],
+          ['टीएलएम', 'चक्र', 'Sep Q177/174'],
+          ['चिंतनशील', 'जांच', 'Sep Q178/175'],
+          ['सीख', 'समेकन', 'Sep Q179/176'],
+          ['वीडियो', 'शिक्षण', 'Nov Q220/215'],
+          ['AI प्रॉम्प्ट', 'टास्क', 'Nov Q219/216'],
+          ['AI पाठ', 'सत्यापन', 'Nov Q218/217']
         ] : [
-          ['Student', 'Agency', 'Aug · Q95'],
-          ['Safe', 'Climate', 'Aug · Q96'],
-          ['Classroom', 'Belonging', 'Aug · Q97'],
-          ['TLM', 'Cycle', 'Sep · Q177'],
-          ['Probing', 'Inquiry', 'Sep · Q178'],
-          ['Lesson', 'Synthesis', 'Sep · Q179'],
-          ['Video', 'Pedagogy', 'Nov · Q220'],
-          ['AI Prompt', 'Task', 'Nov · Q219'],
-          ['AI Lesson', 'Check', 'Nov · Q218']
+          ['Student', 'Agency', 'Aug Q95/43'],
+          ['Safe', 'Climate', 'Aug Q96/44'],
+          ['Classroom', 'Belonging', 'Aug Q97/45'],
+          ['TLM', 'Cycle', 'Sep Q177/174'],
+          ['Probing', 'Inquiry', 'Sep Q178/175'],
+          ['Lesson', 'Synthesis', 'Sep Q179/176'],
+          ['Video', 'Pedagogy', 'Nov Q220/215'],
+          ['AI Prompt', 'Task', 'Nov Q219/216'],
+          ['AI Lesson', 'Check', 'Nov Q218/217']
         ];
 
-        const barData = [52.1, 78.4, 74.6, 42.5, 22.3, 76.3, 48.4, 27.9, 73.9];
-        const barColors = [
-          '#d97706', '#d97706', '#d97706', // August Joyful Learning
-          '#008aab', '#008aab', '#008aab', // September TLM
-          '#7c3aed', '#7c3aed', '#7c3aed'  // November AI & Video
+        const clssData = [52.1, 78.4, 74.6, 42.5, 22.3, 76.3, 48.4, 27.9, 73.9];
+        const doData   = [38.1, 66.7, 39.3, 52.3, 23.4, 84.7, 52.7, 31.7, 76.9];
+        const clssColors = [
+          '#d97706', '#d97706', '#d97706',
+          '#008aab', '#008aab', '#008aab',
+          '#7c3aed', '#7c3aed', '#7c3aed'
+        ];
+        const doColors = [
+          'rgba(217, 119, 6, 0.35)', 'rgba(217, 119, 6, 0.35)', 'rgba(217, 119, 6, 0.35)',
+          'rgba(0, 138, 171, 0.35)', 'rgba(0, 138, 171, 0.35)', 'rgba(0, 138, 171, 0.35)',
+          'rgba(124, 58, 237, 0.35)', 'rgba(124, 58, 237, 0.35)', 'rgba(124, 58, 237, 0.35)'
         ];
 
-        const barQids = ['95', '96', '97', '177', '178', '179', '220', '219', '218'];
+        const barQidsClss = ['95', '96', '97', '177', '178', '179', '220', '219', '218'];
+        const barQidsDo   = ['43', '44', '45', '174', '175', '176', '215', '216', '217'];
 
         const barValueLabelsPlugin = {
           id: 'barValueLabels',
           afterDatasetsDraw(chart) {
             const { ctx: c, data } = chart;
-            const meta = chart.getDatasetMeta(0);
-            if (!meta || !meta.data) return;
             c.save();
-            c.font = '700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace';
+            c.font = '700 8.5px ui-monospace, SFMono-Regular, Menlo, monospace';
             c.textAlign = 'center';
             c.textBaseline = 'bottom';
-            meta.data.forEach((bar, i) => {
-              const val = data.datasets[0].data[i];
-              c.fillStyle = textColor;
-              c.fillText(val + '%', bar.x, bar.y - 4);
+            [0, 1].forEach(dsIdx => {
+              const meta = chart.getDatasetMeta(dsIdx);
+              if (!meta || !meta.data) return;
+              meta.data.forEach((bar, i) => {
+                const val = data.datasets[dsIdx].data[i];
+                c.fillStyle = dsIdx === 0 ? textColor : mutedColor;
+                c.fillText(val + '%', bar.x, bar.y - 3);
+              });
             });
             c.restore();
           }
@@ -12154,25 +12205,39 @@ Action Plan
           type: 'bar',
           data: {
             labels: barLabels,
-            datasets: [{
-              label: isHi ? 'शिक्षक शुद्धता %' : 'Teacher Accuracy %',
-              data: barData,
-              backgroundColor: barColors,
-              borderRadius: 6,
-              maxBarThickness: 36
-            }]
+            datasets: [
+              {
+                label: isHi ? 'CLSS (शिक्षक)' : 'CLSS (Teachers)',
+                data: clssData,
+                backgroundColor: clssColors,
+                borderRadius: 4,
+                barPercentage: 0.85,
+                categoryPercentage: 0.78
+              },
+              {
+                label: isHi ? 'DO (जिला/ब्लॉक अधिकारी)' : 'DO (Leaders)',
+                data: doData,
+                backgroundColor: doColors,
+                borderColor: clssColors,
+                borderWidth: 1.5,
+                borderRadius: 4,
+                barPercentage: 0.85,
+                categoryPercentage: 0.78
+              }
+            ]
           },
           plugins: [barValueLabelsPlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
             layout: {
-              padding: { top: 20, right: 8, left: 4, bottom: 0 }
+              padding: { top: 18, right: 6, left: 4, bottom: 0 }
             },
             onClick: (evt, elements) => {
               if (elements && elements.length > 0) {
+                const dsIdx = elements[0].datasetIndex;
                 const idx = elements[0].index;
-                const qid = barQids[idx];
+                const qid = dsIdx === 1 ? barQidsDo[idx] : barQidsClss[idx];
                 if (qid && typeof window.jumpToQuestionExplorer === 'function') {
                   window.jumpToQuestionExplorer(qid);
                 }
@@ -12199,7 +12264,7 @@ Action Plan
                 grid: { display: false },
                 ticks: {
                   color: textColor,
-                  font: { size: 9.5, weight: '600', lineHeight: 1.2 },
+                  font: { size: 9, weight: '600', lineHeight: 1.15 },
                   maxRotation: 0,
                   minRotation: 0,
                   autoSkip: false
@@ -12208,7 +12273,16 @@ Action Plan
             },
             plugins: {
               datalabels: { display: false },
-              legend: { display: false },
+              legend: {
+                display: true,
+                position: 'top',
+                labels: {
+                  color: textColor,
+                  boxWidth: 12,
+                  padding: 12,
+                  font: { size: 10.5, weight: '600' }
+                }
+              },
               tooltip: {
                 callbacks: {
                   title: function(items) {
@@ -12216,8 +12290,12 @@ Action Plan
                     const lbl = items[0].label;
                     return Array.isArray(lbl) ? lbl.join(' — ') : String(lbl);
                   },
-                  afterLabel: function() {
-                    return isHi ? 'क्लिक करें: सीधे सर्वे प्रश्न पर जाएं' : 'Click bar to inspect survey question';
+                  afterBody: function(items) {
+                    if (!items.length) return '';
+                    const idx = items[0].dataIndex;
+                    const diff = (doData[idx] - clssData[idx]).toFixed(1);
+                    const sign = diff >= 0 ? '+' : '';
+                    return `DO vs CLSS Gap: ${sign}${diff}%`;
                   }
                 }
               }
@@ -12232,13 +12310,18 @@ Action Plan
         window.chartInstances.pedThematicComp = chartObj;
       }
 
-      // Populate Thematic Cards below chart
+      // Populate Thematic Cards below chart (Showing BOTH CLSS & DO side-by-side)
       if (cardsContainer) {
-        const cardStyle = (accent) => `background: var(--bg-surface-1); border: 1px solid var(--border-hairline); border-top: 3px solid ${accent}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0;`;
-        const rowStyle = `display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--text-secondary);`;
-        const lblStyle = `display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`;
-        const valStyle = (color) => `font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; color: ${color}; flex-shrink: 0;`;
-        const avgStyle = (bg, color) => `font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 10.5px; font-weight: 700; color: ${color}; background: ${bg}; padding: 2px 6px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;`;
+        const cardStyle = (accent) => `background: var(--bg-surface-1); border: 1px solid var(--border-hairline); border-top: 3px solid ${accent}; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; min-width: 0;`;
+        const rowStyle = `display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 10.5px; color: var(--text-secondary);`;
+        const lblStyle = `display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`;
+        const scoresWrap = `display: flex; align-items: center; gap: 5px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; flex-shrink: 0;`;
+        const avgStyle = (bg, color) => `font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 9.5px; font-weight: 700; color: ${color}; background: ${bg}; padding: 2px 6px; border-radius: 6px; white-space: nowrap; flex-shrink: 0;`;
+        const renderPair = (clssVal, doVal) => {
+          const d = (doVal - clssVal).toFixed(1);
+          const dColor = d >= 0 ? '#059669' : '#dc2626';
+          return `<span style="${scoresWrap}"><strong style="color:var(--text-primary);">${clssVal}%</strong><span style="color:var(--text-muted); font-size:9.5px;">| DO ${doVal}%</span><span style="color:${dColor}; font-size:9.5px; font-weight:700;">(${d >= 0 ? '+' : ''}${d})</span></span>`;
+        };
 
         cardsContainer.innerHTML = `
           <!-- August Card -->
@@ -12248,20 +12331,20 @@ Action Plan
                 <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #d97706;">Aug 2026</div>
                 <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'अगस्त: जॉयफुल लर्निंग' : 'August: Joyful Learning'}</strong>
               </div>
-              <span style="${avgStyle('rgba(217, 119, 6, 0.12)', '#d97706')}">68.4% Avg</span>
+              <span style="${avgStyle('rgba(217, 119, 6, 0.12)', '#d97706')}">CLSS 68.4% · DO 48.0%</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 5px;">
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('95', 'Q95')} <span>${isHi ? 'सक्रिय सहभागिता' : 'Agency'}</span></span>
-                <strong style="${valStyle('#d97706')}">52.1%</strong>
+                <span style="${lblStyle}">${renderQBadge('95', 'Q95')} <span>${isHi ? 'सक्रियता' : 'Agency'}</span></span>
+                ${renderPair(52.1, 38.1)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('96', 'Q96')} <span>${isHi ? 'सुरक्षित वातावरण' : 'Safe Climate'}</span></span>
-                <strong style="${valStyle('#059669')}">78.4%</strong>
+                <span style="${lblStyle}">${renderQBadge('96', 'Q96')} <span>${isHi ? 'सुरक्षा' : 'Climate'}</span></span>
+                ${renderPair(78.4, 66.7)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('97', 'Q97')} <span>${isHi ? 'कक्षा में अपनत्व' : 'Belonging'}</span></span>
-                <strong style="${valStyle('#059669')}">74.6%</strong>
+                <span style="${lblStyle}">${renderQBadge('97', 'Q97')} <span>${isHi ? 'अपनत्व' : 'Belong'}</span></span>
+                ${renderPair(74.6, 39.3)}
               </div>
             </div>
           </div>
@@ -12273,20 +12356,20 @@ Action Plan
                 <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #008aab;">Sep 2026</div>
                 <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'सितंबर: TLM शिक्षणशास्त्र' : 'September: TLM Pedagogy'}</strong>
               </div>
-              <span style="${avgStyle('rgba(0, 138, 171, 0.12)', '#008aab')}">47.0% Avg</span>
+              <span style="${avgStyle('rgba(0, 138, 171, 0.12)', '#008aab')}">CLSS 47.0% · DO 53.5%</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 5px;">
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('177', 'Q177')} <span>${isHi ? 'टीएलएम चक्र' : 'TLM Cycle'}</span></span>
-                <strong style="${valStyle('#d97706')}">42.5%</strong>
+                <span style="${lblStyle}">${renderQBadge('177', 'Q177')} <span>${isHi ? 'TLM चक्र' : 'TLM Cycle'}</span></span>
+                ${renderPair(42.5, 52.3)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('178', 'Q178')} <span>${isHi ? 'चिंतनशील जांच' : 'Probing'}</span></span>
-                <strong style="${valStyle('#dc2626')}">22.3%</strong>
+                <span style="${lblStyle}">${renderQBadge('178', 'Q178')} <span>${isHi ? 'जांच' : 'Probing'}</span></span>
+                ${renderPair(22.3, 23.4)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('179', 'Q179')} <span>${isHi ? 'सीख समेकन' : 'Synthesis'}</span></span>
-                <strong style="${valStyle('#059669')}">76.3%</strong>
+                <span style="${lblStyle}">${renderQBadge('179', 'Q179')} <span>${isHi ? 'समेकन' : 'Synthesis'}</span></span>
+                ${renderPair(76.3, 84.7)}
               </div>
             </div>
           </div>
@@ -12298,20 +12381,20 @@ Action Plan
                 <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #7c3aed;">Nov 2026</div>
                 <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'नवंबर: AI व वीडियो शिक्षणशास्त्र' : 'November: AI & Video Pedagogy'}</strong>
               </div>
-              <span style="${avgStyle('rgba(124, 58, 237, 0.12)', '#7c3aed')}">50.1% Avg</span>
+              <span style="${avgStyle('rgba(124, 58, 237, 0.12)', '#7c3aed')}">CLSS 50.1% · DO 53.8%</span>
             </div>
             <div style="display: flex; flex-direction: column; gap: 5px;">
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('220', 'Q220')} <span>${isHi ? 'वीडियो शिक्षण' : 'Video Ped.'}</span></span>
-                <strong style="${valStyle('#d97706')}">48.4%</strong>
+                <span style="${lblStyle}">${renderQBadge('220', 'Q220')} <span>${isHi ? 'वीडियो' : 'Video'}</span></span>
+                ${renderPair(48.4, 52.7)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('219', 'Q219')} <span>${isHi ? 'प्रॉम्प्ट टास्क' : 'Prompt Task'}</span></span>
-                <strong style="${valStyle('#dc2626')}">27.9%</strong>
+                <span style="${lblStyle}">${renderQBadge('219', 'Q219')} <span>${isHi ? 'प्रॉम्प्ट' : 'Prompt'}</span></span>
+                ${renderPair(27.9, 31.7)}
               </div>
               <div style="${rowStyle}">
-                <span style="${lblStyle}">${renderQBadge('218', 'Q218')} <span>${isHi ? 'एआई सत्यापन' : 'AI Check'}</span></span>
-                <strong style="${valStyle('#059669')}">73.9%</strong>
+                <span style="${lblStyle}">${renderQBadge('218', 'Q218')} <span>${isHi ? 'सत्यापन' : 'AI Check'}</span></span>
+                ${renderPair(73.9, 76.9)}
               </div>
             </div>
           </div>
