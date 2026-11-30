@@ -11677,12 +11677,12 @@ Action Plan
           getSurveyQuestionScore(39) || 91.3
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. वीडियो शिक्षण (Q220/Q215)', '3. AI प्रॉम्प्ट टास्क (Q219/Q216)', '4. AI पाठ जांच (Q218/Q217)', '5. उपयोगिता व तैयारी (Q90/Q39)']
-          : ['1. Purpose (Q82/Q35)', '2. Video Pedagogy (Q220/Q215)', '3. AI Prompt Task (Q219/Q216)', '4. AI Plan Check (Q218/Q217)', '5. Utility & Readiness (Q90/Q39)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. वीडियो शिक्षण (Q220/Q215)', '3. AI प्रॉम्प्ट टास्क (Q219/Q216)', '4. AI पाठ जांच (Q218/Q217)', '5. कक्षा उपयोगिता (Q90/Q39)']
+          : ['1. Session Purpose (Q82/Q35)', '2. Using Videos (Q220/Q215)', '3. Writing AI Prompts (Q219/Q216)', '4. Checking AI Plans (Q218/Q217)', '5. Classroom Use (Q90/Q39)'];
         
         radarDatasets = [
           {
-            label: isHi ? '👨‍🏫 संकुल शिक्षक शुद्धता % (CLSS - नवंबर)' : '👨‍🏫 CLSS Teacher Accuracy % (Nov)',
+            label: isHi ? '👨‍🏫 शिक्षक शुद्धता % (CLSS - नवंबर)' : '👨‍🏫 Teachers % (CLSS - Nov)',
             data: clssRadar,
             borderColor: '#2563eb',
             backgroundColor: isDark ? 'rgba(37, 99, 235, 0.35)' : 'rgba(37, 99, 235, 0.22)',
@@ -11694,7 +11694,7 @@ Action Plan
             pointHoverRadius: 7
           },
           {
-            label: isHi ? '🤝 डीओ फैसिलिटेटर बेसलाइन % (DO Baseline)' : '🤝 DO Facilitator Baseline % (Nov)',
+            label: isHi ? '🤝 अधिकारी बेसलाइन % (DO - नवंबर)' : '🤝 Leaders % (DO - Nov)',
             data: doRadar,
             borderColor: '#ea580c',
             backgroundColor: isDark ? 'rgba(234, 88, 12, 0.30)' : 'rgba(245, 158, 11, 0.22)',
@@ -11723,12 +11723,12 @@ Action Plan
           getSurveyQuestionScore(40) || 71.0
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. TLM चक्र (Q177/Q174)', '3. चिंतनशील जांच (Q178/Q175)', '4. सीख समेकन (Q179/Q176)', '5. उपयोगिता व तैयारी (Q90/Q40)']
-          : ['1. Purpose (Q82/Q35)', '2. TLM Cycle (Q177/Q174)', '3. Probing Inquiry (Q178/Q175)', '4. TLM Synthesis (Q179/Q176)', '5. Utility & Readiness (Q90/Q40)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. TLM चक्र (Q177/Q174)', '3. चिंतनशील जांच (Q178/Q175)', '4. सीख समेकन (Q179/Q176)', '5. कक्षा उपयोगिता (Q90/Q40)']
+          : ['1. Session Purpose (Q82/Q35)', '2. Using TLMs (Q177/Q174)', '3. Follow-Up Questions (Q178/Q175)', '4. Lesson Wrap-Up (Q179/Q176)', '5. Classroom Use (Q90/Q40)'];
         
         radarDatasets = [
           {
-            label: isHi ? '👨‍🏫 संकुल शिक्षक शुद्धता % (CLSS - सितंबर)' : '👨‍🏫 CLSS Teacher Accuracy % (Sep)',
+            label: isHi ? '👨‍🏫 शिक्षक शुद्धता % (CLSS - सितंबर)' : '👨‍🏫 Teachers % (CLSS - Sep)',
             data: clssRadar,
             borderColor: '#059669',
             backgroundColor: isDark ? 'rgba(5, 150, 105, 0.35)' : 'rgba(16, 185, 129, 0.22)',
@@ -11740,7 +11740,7 @@ Action Plan
             pointHoverRadius: 7
           },
           {
-            label: isHi ? '🤝 डीओ फैसिलिटेटर बेसलाइन % (DO Baseline)' : '🤝 DO Facilitator Baseline % (Sep)',
+            label: isHi ? '🤝 अधिकारी बेसलाइन % (DO - सितंबर)' : '🤝 Leaders % (DO - Sep)',
             data: doRadar,
             borderColor: '#ea580c',
             backgroundColor: isDark ? 'rgba(234, 88, 12, 0.30)' : 'rgba(245, 158, 11, 0.22)',
@@ -11755,12 +11755,12 @@ Action Plan
       } else if (isConsolidated) {
         // True Longitudinal Multi-Cycle Comparison: August vs September vs November
         radarLabels = isHi
-          ? ['1. संवाद उद्देश्य (Purpose)', '2. मुख्य शिक्षण अभ्यास', '3. जांच व प्रॉम्प्टिंग', '4. समावेशन व समेकन', '5. उपयोगिता व तैयारी']
-          : ['1. Samwad Purpose', '2. Core Module Practice', '3. Inquiry & Prompting', '4. Inclusion & Synthesis', '5. Utility & Readiness'];
+          ? ['1. संवाद उद्देश्य', '2. मुख्य शिक्षण कौशल', '3. सवाल व प्रॉम्प्ट', '4. समावेशन व समेकन', '5. कक्षा उपयोगिता']
+          : ['1. Session Purpose', '2. Main Teaching Skill', '3. Questions & Prompts', '4. Inclusion & Wrap-Up', '5. Classroom Use'];
         
         radarDatasets = [
           {
-            label: isHi ? '📅 अगस्त 2026 चक्र (Q82, Q95, Q96, Q97, Q90)' : '📅 August 2026 Cycle (CLSS)',
+            label: isHi ? '📅 अगस्त 2026 (शिक्षक)' : '📅 August 2026 (Teachers)',
             data: [62.4, 35.9, 62.0, 33.9, 99.3],
             borderColor: '#2563eb',
             backgroundColor: 'rgba(37, 99, 235, 0.15)',
@@ -11769,7 +11769,7 @@ Action Plan
             pointRadius: 4
           },
           {
-            label: isHi ? '📅 सितंबर 2026 चक्र (Q82, Q177, Q178, Q179, Q90)' : '📅 September 2026 Cycle (CLSS)',
+            label: isHi ? '📅 सितंबर 2026 (शिक्षक)' : '📅 September 2026 (Teachers)',
             data: [64.9, 42.5, 22.3, 76.3, 99.2],
             borderColor: '#059669',
             backgroundColor: 'rgba(16, 185, 129, 0.15)',
@@ -11778,7 +11778,7 @@ Action Plan
             pointRadius: 4
           },
           {
-            label: isHi ? '📅 नवंबर 2026 चक्र (Q82, Q220, Q219, Q218, Q90)' : '📅 November 2026 Cycle (CLSS)',
+            label: isHi ? '📅 नवंबर 2026 (शिक्षक)' : '📅 November 2026 (Teachers)',
             data: [66.6, 48.4, 27.9, 74.5, 99.3],
             borderColor: '#7c3aed',
             backgroundColor: 'rgba(124, 58, 237, 0.20)',
@@ -11787,7 +11787,7 @@ Action Plan
             pointRadius: 5
           },
           {
-            label: isHi ? '🤝 राज्य डीओ बेसलाइन (औसत Aug/Sep/Nov)' : '🤝 State DO Baseline (3-Cycle Mean)',
+            label: isHi ? '🤝 अधिकारी 3-माह औसत (DO %)' : '🤝 Leaders 3-Month Avg (DO %)',
             data: [79.6, 47.7, 40.6, 67.2, 81.5],
             borderColor: '#ea580c',
             borderDash: [5, 5],
@@ -11814,12 +11814,12 @@ Action Plan
           getSurveyQuestionScore(39) || 82.1
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. सक्रिय सहभागिता (Q95/Q43)', '3. सुरक्षित वातावरण (Q96/Q44)', '4. कक्षा में अपनापन (Q97/Q45)', '5. उपयोगिता व तैयारी (Q90/Q39)']
-          : ['1. Purpose (Q82/Q35)', '2. Student Agency (Q95/Q43)', '3. Safe Climate (Q96/Q44)', '4. Belongingness (Q97/Q45)', '5. Utility & Readiness (Q90/Q39)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. सक्रिय सहभागिता (Q95/Q43)', '3. सुरक्षित वातावरण (Q96/Q44)', '4. कक्षा में अपनापन (Q97/Q45)', '5. कक्षा उपयोगिता (Q90/Q39)']
+          : ['1. Session Purpose (Q82/Q35)', '2. Active Students (Q95/Q43)', '3. Safe Classroom (Q96/Q44)', '4. Student Belonging (Q97/Q45)', '5. Classroom Use (Q90/Q39)'];
         
         radarDatasets = [
           {
-            label: isHi ? '👨‍🏫 संकुल शिक्षक शुद्धता % (CLSS - अगस्त)' : '👨‍🏫 CLSS Teacher Accuracy % (Aug)',
+            label: isHi ? '👨‍🏫 शिक्षक शुद्धता % (CLSS - अगस्त)' : '👨‍🏫 Teachers % (CLSS - Aug)',
             data: clssRadar,
             borderColor: '#2563eb',
             backgroundColor: isDark ? 'rgba(37, 99, 235, 0.35)' : 'rgba(37, 99, 235, 0.22)',
@@ -11831,7 +11831,7 @@ Action Plan
             pointHoverRadius: 7
           },
           {
-            label: isHi ? '🤝 डीओ फैसिलिटेटर बेसलाइन % (DO Baseline)' : '🤝 DO Facilitator Baseline % (Aug)',
+            label: isHi ? '🤝 अधिकारी बेसलाइन % (DO - अगस्त)' : '🤝 Leaders % (DO - Aug)',
             data: doRadar,
             borderColor: '#ea580c',
             backgroundColor: isDark ? 'rgba(234, 88, 12, 0.30)' : 'rgba(245, 158, 11, 0.22)',
@@ -11982,15 +11982,15 @@ Action Plan
       const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(15, 23, 42, 0.08)';
 
       const allItems = [
-        { cyc: 'AUG', labelEn: ['Aug: Agency', 'Q95 / Q43'], labelHi: ['अगस्त: सक्रियता', 'Q95 / Q43'], clss: 52.1, doVal: 38.1, qClss: '95', qDo: '43', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
-        { cyc: 'AUG', labelEn: ['Aug: Climate', 'Q96 / Q44'], labelHi: ['अगस्त: सुरक्षा', 'Q96 / Q44'], clss: 78.4, doVal: 66.7, qClss: '96', qDo: '44', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
-        { cyc: 'AUG', labelEn: ['Aug: Belong', 'Q97 / Q45'], labelHi: ['अगस्त: अपनत्व', 'Q97 / Q45'], clss: 74.6, doVal: 39.3, qClss: '97', qDo: '45', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
-        { cyc: 'SEP', labelEn: ['Sep: TLM Cycle', 'Q177 / Q174'], labelHi: ['सितं: TLM चक्र', 'Q177 / Q174'], clss: 42.5, doVal: 52.3, qClss: '177', qDo: '174', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
-        { cyc: 'SEP', labelEn: ['Sep: Probing', 'Q178 / Q175'], labelHi: ['सितं: जांच', 'Q178 / Q175'], clss: 22.3, doVal: 23.4, qClss: '178', qDo: '175', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
-        { cyc: 'SEP', labelEn: ['Sep: Synthesis', 'Q179 / Q176'], labelHi: ['सितं: समेकन', 'Q179 / Q176'], clss: 76.3, doVal: 84.7, qClss: '179', qDo: '176', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
-        { cyc: 'NOV', labelEn: ['Nov: Video', 'Q220 / Q215'], labelHi: ['नवं: वीडियो', 'Q220 / Q215'], clss: 48.4, doVal: 52.7, qClss: '220', qDo: '215', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
-        { cyc: 'NOV', labelEn: ['Nov: Prompt', 'Q219 / Q216'], labelHi: ['नवं: प्रॉम्प्ट', 'Q219 / Q216'], clss: 27.9, doVal: 31.7, qClss: '219', qDo: '216', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
-        { cyc: 'NOV', labelEn: ['Nov: AI Check', 'Q218 / Q217'], labelHi: ['नवं: AI जांच', 'Q218 / Q217'], clss: 73.9, doVal: 76.9, qClss: '218', qDo: '217', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' }
+        { cyc: 'AUG', labelEn: ['Aug: Active Students', 'Q95 / Q43'], labelHi: ['अगस्त: सक्रियता', 'Q95 / Q43'], clss: 52.1, doVal: 38.1, qClss: '95', qDo: '43', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'AUG', labelEn: ['Aug: Safe Classroom', 'Q96 / Q44'], labelHi: ['अगस्त: सुरक्षा', 'Q96 / Q44'], clss: 78.4, doVal: 66.7, qClss: '96', qDo: '44', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'AUG', labelEn: ['Aug: Belonging', 'Q97 / Q45'], labelHi: ['अगस्त: अपनत्व', 'Q97 / Q45'], clss: 74.6, doVal: 39.3, qClss: '97', qDo: '45', color: '#d97706', doFill: 'rgba(217, 119, 6, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: Using TLMs', 'Q177 / Q174'], labelHi: ['सितं: TLM चक्र', 'Q177 / Q174'], clss: 42.5, doVal: 52.3, qClss: '177', qDo: '174', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: Follow-Up Qs', 'Q178 / Q175'], labelHi: ['सितं: जांच', 'Q178 / Q175'], clss: 22.3, doVal: 23.4, qClss: '178', qDo: '175', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'SEP', labelEn: ['Sep: Wrap-Up', 'Q179 / Q176'], labelHi: ['सितं: समेकन', 'Q179 / Q176'], clss: 76.3, doVal: 84.7, qClss: '179', qDo: '176', color: '#008aab', doFill: 'rgba(0, 138, 171, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: Using Videos', 'Q220 / Q215'], labelHi: ['नवं: वीडियो', 'Q220 / Q215'], clss: 48.4, doVal: 52.7, qClss: '220', qDo: '215', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: AI Prompts', 'Q219 / Q216'], labelHi: ['नवं: प्रॉम्प्ट', 'Q219 / Q216'], clss: 27.9, doVal: 31.7, qClss: '219', qDo: '216', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' },
+        { cyc: 'NOV', labelEn: ['Nov: Check AI Plan', 'Q218 / Q217'], labelHi: ['नवं: AI जांच', 'Q218 / Q217'], clss: 73.9, doVal: 76.9, qClss: '218', qDo: '217', color: '#7c3aed', doFill: 'rgba(124, 58, 237, 0.35)' }
       ];
 
       const activeItems = cycFilter === 'ALL' ? allItems : allItems.filter(it => it.cyc === cycFilter);
