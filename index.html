@@ -11665,20 +11665,20 @@ Action Plan
         clssRadar = [
           getSurveyQuestionScore(82) || 66.6,
           getSurveyQuestionScore(220) || 48.4,
-          getSurveyQuestionScore(91) || 80.6,
+          getSurveyQuestionScore(219) || 27.9,
           getSurveyQuestionScore(218) || 74.5,
           getSurveyQuestionScore(90) || 99.3
         ];
         doRadar = [
-          getSurveyQuestionScore(34) || 90.8,
+          getSurveyQuestionScore(35) || 80.7,
           getSurveyQuestionScore(215) || 52.7,
-          88.5,
+          getSurveyQuestionScore(216) || 31.7,
           getSurveyQuestionScore(217) || 77.5,
-          getSurveyQuestionScore(42) || 98.9
+          getSurveyQuestionScore(39) || 91.3
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82)', '2. सक्रिय सहभागिता (Q220)', '3. मनोवैज्ञानिक सुरक्षा (Q91)', '4. कक्षा में अपनापन (Q218)', '5. कक्षा समाधान (Q90)']
-          : ['1. Purpose (Q82)', '2. Active Engagement (Q220)', '3. Psychological Safety (Q91)', '4. Deep Belongingness (Q218)', '5. Problem Solving (Q90)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. वीडियो शिक्षण (Q220/Q215)', '3. AI प्रॉम्प्ट टास्क (Q219/Q216)', '4. AI पाठ जांच (Q218/Q217)', '5. उपयोगिता व तैयारी (Q90/Q39)']
+          : ['1. Purpose (Q82/Q35)', '2. Video Pedagogy (Q220/Q215)', '3. AI Prompt Task (Q219/Q216)', '4. AI Plan Check (Q218/Q217)', '5. Utility & Readiness (Q90/Q39)'];
         
         radarDatasets = [
           {
@@ -11707,25 +11707,24 @@ Action Plan
           }
         ];
       } else if (isSep) {
-        // September: 5 Standardized Core Pedagogical Dimensions
-        // 1. Purpose (Q82): 64.9% | 2. Active Engagement (TLM Inquiry Q177): 42.5% | 3. Psychological Safety (Trust Q91): 88.5% | 4. Deep Belongingness (Consolidation Q179): 76.3% | 5. Classroom Utility (Q90): 99.2%
+        // September: TLM Pedagogy 5-Axis Mapping (CLSS & DO)
         clssRadar = [
           getSurveyQuestionScore(82) || 64.9,
           getSurveyQuestionScore(177) || 42.5,
-          getSurveyQuestionScore(91) || 88.5,
+          getSurveyQuestionScore(178) || 22.3,
           getSurveyQuestionScore(179) || 76.3,
           getSurveyQuestionScore(90) || 99.2
         ];
         doRadar = [
-          getSurveyQuestionScore(35) || 86.8,
-          getSurveyQuestionScore(174) || 62.1,
-          84.0,
-          getSurveyQuestionScore(176) || 78.0,
-          getSurveyQuestionScore(40) || 99.0
+          getSurveyQuestionScore(35) || 81.4,
+          getSurveyQuestionScore(174) || 52.3,
+          getSurveyQuestionScore(175) || 23.4,
+          getSurveyQuestionScore(176) || 84.7,
+          getSurveyQuestionScore(40) || 71.0
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82)', '2. सक्रिय सहभागिता (Q177)', '3. मनोवैज्ञानिक सुरक्षा (Q91)', '4. कक्षा में अपनापन (Q179)', '5. कक्षा समाधान (Q90)']
-          : ['1. Purpose (Q82)', '2. Active Engagement (Q177)', '3. Psychological Safety (Q91)', '4. Deep Belongingness (Q179)', '5. Problem Solving (Q90)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. TLM चक्र (Q177/Q174)', '3. चिंतनशील जांच (Q178/Q175)', '4. सीख समेकन (Q179/Q176)', '5. उपयोगिता व तैयारी (Q90/Q40)']
+          : ['1. Purpose (Q82/Q35)', '2. TLM Cycle (Q177/Q174)', '3. Probing Inquiry (Q178/Q175)', '4. TLM Synthesis (Q179/Q176)', '5. Utility & Readiness (Q90/Q40)'];
         
         radarDatasets = [
           {
@@ -11756,13 +11755,13 @@ Action Plan
       } else if (isConsolidated) {
         // True Longitudinal Multi-Cycle Comparison: August vs September vs November
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Purpose)', '2. सक्रिय सहभागिता (Active Engagement)', '3. मनोवैज्ञानिक सुरक्षा (Psychological Safety)', '4. कक्षा में अपनापन (Deep Belongingness)', '5. कक्षा समाधान (Problem Solving)']
-          : ['1. Purpose (Q82)', '2. Active Engagement', '3. Psychological Safety', '4. Deep Belongingness', '5. Problem Solving (Q90)'];
+          ? ['1. संवाद उद्देश्य (Purpose)', '2. मुख्य शिक्षण अभ्यास', '3. जांच व प्रॉम्प्टिंग', '4. समावेशन व समेकन', '5. उपयोगिता व तैयारी']
+          : ['1. Samwad Purpose', '2. Core Module Practice', '3. Inquiry & Prompting', '4. Inclusion & Synthesis', '5. Utility & Readiness'];
         
         radarDatasets = [
           {
             label: isHi ? '📅 अगस्त 2026 चक्र (Q82, Q95, Q96, Q97, Q90)' : '📅 August 2026 Cycle (CLSS)',
-            data: [62.4, 48.1, 62.0, 33.9, 99.3],
+            data: [62.4, 35.9, 62.0, 33.9, 99.3],
             borderColor: '#2563eb',
             backgroundColor: 'rgba(37, 99, 235, 0.15)',
             borderWidth: 2.5,
@@ -11770,8 +11769,8 @@ Action Plan
             pointRadius: 4
           },
           {
-            label: isHi ? '📅 सितंबर 2026 चक्र (Q82, Q177, Q91, Q179, Q90)' : '📅 September 2026 Cycle (CLSS)',
-            data: [64.9, 42.5, 88.5, 76.3, 99.2],
+            label: isHi ? '📅 सितंबर 2026 चक्र (Q82, Q177, Q178, Q179, Q90)' : '📅 September 2026 Cycle (CLSS)',
+            data: [64.9, 42.5, 22.3, 76.3, 99.2],
             borderColor: '#059669',
             backgroundColor: 'rgba(16, 185, 129, 0.15)',
             borderWidth: 2.5,
@@ -11779,8 +11778,8 @@ Action Plan
             pointRadius: 4
           },
           {
-            label: isHi ? '📅 नवंबर 2026 चक्र (Q82, Q220, Q91, Q218, Q90)' : '📅 November 2026 Cycle (CLSS)',
-            data: [66.6, 48.4, 80.6, 74.5, 99.3],
+            label: isHi ? '📅 नवंबर 2026 चक्र (Q82, Q220, Q219, Q218, Q90)' : '📅 November 2026 Cycle (CLSS)',
+            data: [66.6, 48.4, 27.9, 74.5, 99.3],
             borderColor: '#7c3aed',
             backgroundColor: 'rgba(124, 58, 237, 0.20)',
             borderWidth: 3,
@@ -11788,8 +11787,8 @@ Action Plan
             pointRadius: 5
           },
           {
-            label: isHi ? '🤝 राज्य डीओ बेसलाइन (DIET Orientation Benchmark)' : '🤝 State DO Baseline (DIET Benchmark)',
-            data: [88.5, 61.0, 85.0, 77.9, 98.8],
+            label: isHi ? '🤝 राज्य डीओ बेसलाइन (औसत Aug/Sep/Nov)' : '🤝 State DO Baseline (3-Cycle Mean)',
+            data: [79.6, 47.7, 40.6, 67.2, 81.5],
             borderColor: '#ea580c',
             borderDash: [5, 5],
             backgroundColor: 'transparent',
@@ -11799,25 +11798,24 @@ Action Plan
           }
         ];
       } else {
-        // August: 5 Standardized Core Pedagogical Dimensions
-        // 1. Purpose (Q82): 62.4% | 2. Active Engagement (Q95): 48.1% | 3. Psychological Safety (Q96): 62.0% | 4. Deep Belongingness (Q97): 33.9% | 5. Classroom Utility (Q90): 99.3%
+        // August: Joyful Learning 5-Axis Mapping (CLSS & DO)
         clssRadar = [
           getSurveyQuestionScore(82) || 62.4,
-          getSurveyQuestionScore(95) || 48.1,
+          getSurveyQuestionScore(95) || 35.9,
           getSurveyQuestionScore(96) || 62.0,
           getSurveyQuestionScore(97) || 33.9,
           getSurveyQuestionScore(90) || 99.3
         ];
         doRadar = [
-          getSurveyQuestionScore(26) || 88.0,
-          getSurveyQuestionScore(43) || 68.2,
-          getSurveyQuestionScore(44) || 82.5,
-          getSurveyQuestionScore(45) || 78.2,
-          getSurveyQuestionScore(42) || 98.5
+          getSurveyQuestionScore(35) || 76.8,
+          getSurveyQuestionScore(43) || 38.1,
+          getSurveyQuestionScore(44) || 66.7,
+          getSurveyQuestionScore(45) || 39.3,
+          getSurveyQuestionScore(39) || 82.1
         ];
         radarLabels = isHi
-          ? ['1. उद्देश्य बोध (Q82)', '2. सक्रिय सहभागिता (Q95)', '3. मनोवैज्ञानिक सुरक्षा (Q96)', '4. कक्षा में अपनापन (Q97)', '5. कक्षा समाधान (Q90)']
-          : ['1. Purpose (Q82)', '2. Active Engagement (Q95)', '3. Psychological Safety (Q96)', '4. Deep Belongingness (Q97)', '5. Problem Solving (Q90)'];
+          ? ['1. उद्देश्य बोध (Q82/Q35)', '2. सक्रिय सहभागिता (Q95/Q43)', '3. सुरक्षित वातावरण (Q96/Q44)', '4. कक्षा में अपनापन (Q97/Q45)', '5. उपयोगिता व तैयारी (Q90/Q39)']
+          : ['1. Purpose (Q82/Q35)', '2. Student Agency (Q95/Q43)', '3. Safe Climate (Q96/Q44)', '4. Belongingness (Q97/Q45)', '5. Utility & Readiness (Q90/Q39)'];
         
         radarDatasets = [
           {
