@@ -16,6 +16,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <script src="assets/three.min.js"></script>
   <script src="data/teacher_diagnostics_compact.js"></script>
+  <script src="data/cluster_summary_compact.js"></script>
   <script src="assets/teacher_diagnostics.js"></script>
 <style>
     :root {
@@ -3982,6 +3983,39 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 </div>
 </div>
 </div>
+<details class="panel-box" id="d360ClusterDetails" style="margin-top: 16px;">
+  <summary style="cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-weight: 800; font-size: 13.5px; color: var(--text-primary);">
+    <span>📍 Cluster-Wise Breakdown (Click to Expand) <span id="d360ClusterSummaryChip" class="status-chip" style="margin-left: 8px; background: rgba(0, 138, 171, 0.1); color: var(--peepul-teal); font-size: 11px;">0 Clusters</span></span>
+    <span style="font-size: 11px; color: var(--text-muted); font-family: var(--font-mono);">▼ Expand / Collapse</span>
+  </summary>
+  <div style="padding: 0 16px 16px 16px; border-top: 1px solid var(--border-hairline);">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0; flex-wrap: wrap;">
+      <select class="select-tactile" id="d360ClusterBlockSelect" onchange="renderD360ClusterBreakdown(window._lastD360District)" style="font-size: 12px; font-weight: 600; padding: 5px 10px;">
+        <option value="ALL">All Blocks</option>
+      </select>
+      <input class="search-input" id="d360ClusterSearch" oninput="renderD360ClusterBreakdown(window._lastD360District)" placeholder="🔍 Search cluster name or code..." style="width: 210px;" type="text"/>
+    </div>
+    <div class="table-viewport" style="max-height: 420px; overflow-y: auto;">
+      <table class="kowalski-table" id="d360ClusterTable">
+        <thead>
+          <tr>
+            <th style="width: 40px;">#</th>
+            <th>Cluster Code</th>
+            <th>Cluster Name</th>
+            <th>Block</th>
+            <th>Q72 Expected</th>
+            <th>CLSS Attendance (%)</th>
+            <th>Monitor Obs</th>
+            <th>3-Cycle Unique</th>
+            <th>Facilitators (DO)</th>
+          </tr>
+        </thead>
+        <tbody id="d360ClusterBody"></tbody>
+        <tfoot id="d360ClusterFoot" style="font-weight: 800; background: var(--bg-surface-2); border-top: 2px solid var(--border-subtle);"></tfoot>
+      </table>
+    </div>
+  </div>
+</details>
 </section>
 <!-- 3. DISTRICT LEAGUE -->
 <section class="tab-section" id="tab-league">
@@ -4025,14 +4059,29 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
             </div>
 </div>
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+<div style="display: inline-flex; gap: 4px; background: var(--bg-surface-2); padding: 3px; border-radius: 8px; border: 1px solid var(--border-hairline);">
+  <button class="slicer-btn active" id="btnTab4Blocks" onclick="setTab4ViewMode('BLOCKS')" style="padding: 5px 10px; font-size: 11.5px; font-weight: 700;">🏢 Block Summary</button>
+  <button class="slicer-btn" id="btnTab4Clusters" onclick="setTab4ViewMode('CLUSTERS')" style="padding: 5px 10px; font-size: 11.5px; font-weight: 700;">📍 Cluster Ledger (3,044 CRCs)</button>
+</div>
 <div style="display: flex; align-items: center; gap: 6px;">
 <label for="blockDistrictSelect" style="font-size: 11.5px; font-family: var(--font-mono); font-weight: 700; color: var(--peepul-teal); text-transform: uppercase;">Filter District:</label>
-<select class="select-tactile" id="blockDistrictSelect" onchange="filterBlockDirectory()" style="font-size: 12.5px; font-weight: 700; padding: 6px 12px;">
+<select class="select-tactile" id="blockDistrictSelect" onchange="onTab4DistrictChange()" style="font-size: 12.5px; font-weight: 700; padding: 6px 12px;">
 <option value="ALL">All 52 Districts (309 Blocks)</option>
 </select>
 </div>
+<div id="clusterControlsBar" style="display: none; align-items: center; gap: 8px; flex-wrap: wrap;">
+  <select class="select-tactile" id="clusterBlockFilter" onchange="renderClusterLedger()" style="font-size: 12px; font-weight: 600; padding: 5px 10px;">
+    <option value="ALL">All Blocks</option>
+  </select>
+  <select class="select-tactile" id="clusterObsFilter" onchange="renderClusterLedger()" style="font-size: 12px; font-weight: 600; padding: 5px 10px;">
+    <option value="ALL">All Clusters</option>
+    <option value="MONITORED">Monitored Only</option>
+    <option value="UNMONITORED">Unmonitored Only</option>
+  </select>
+  <button class="btn-tactile" onclick="exportClusterLedgerCSV()" style="font-size: 11px; padding: 5px 10px; background: rgba(0, 138, 171, 0.08); color: var(--peepul-teal); border: 1px solid rgba(0, 138, 171, 0.25);">⬇️ Export CSV</button>
+</div>
 <button class="btn-tactile" id="btnFilterDarkBlocks" onclick="toggleDarkBlocksFilter()" style="font-size: 11px; padding: 5px 10px; background: rgba(225, 29, 72, 0.08); color: var(--accent-rose); border: 1px solid rgba(225, 29, 72, 0.25);">🚨 Low Teacher Coverage Rate (&lt;40%)</button>
-<input class="search-input" id="blockFilter" oninput="filterBlockDirectory()" onkeyup="filterBlockDirectory()" placeholder="🔍 Search block name..." style="width: 180px;" type="text"/>
+<input class="search-input" id="blockFilter" oninput="onTab4SearchInput()" onkeyup="onTab4SearchInput()" placeholder="🔍 Search block or cluster..." style="width: 190px;" type="text"/>
 </div>
 </div>
 <!-- Dynamic Block Metric Summary Chips -->
@@ -4071,7 +4120,7 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <div id="blockNotice" style="display:none; padding: 12px 16px; margin-bottom: 12px; background: rgba(0, 138, 171, 0.08); border-left: 4px solid var(--peepul-teal); border-radius: 6px; font-size: 12.5px; color: var(--text-primary);">
 <strong>ℹ️ District Orientation (DO) Scope Note:</strong> District Orientation sessions are conducted centrally at the District DIET level across 50 functional DIET districts (Sehore &amp; Dewas vacant). The table below represents cluster-level teacher block mobilization.
         </div>
-<div class="table-viewport">
+<div class="table-viewport" id="blockGridViewport">
 <table class="kowalski-table" id="blockGrid">
 <thead>
 <tr>
@@ -4092,6 +4141,31 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <!-- Populated via JS -->
 </tfoot>
 </table>
+</div>
+<div class="table-viewport" id="clusterLedgerViewport" style="display: none;">
+<table class="kowalski-table" id="clusterGrid">
+<thead>
+<tr>
+<th style="width: 44px;">#</th>
+<th>Cluster Code</th>
+<th>Cluster Name</th>
+<th>District</th>
+<th>Block</th>
+<th>Q72 Expected</th>
+<th>CLSS Attendance (%)</th>
+<th>Monitor Obs</th>
+<th>3-Cycle Unique</th>
+<th>Facilitators (DO-Trained)</th>
+</tr>
+</thead>
+<tbody id="clusterGridBody">
+</tbody>
+<tfoot id="clusterGridFoot" style="font-weight: 800; background: var(--bg-surface-2); border-top: 2px solid var(--border-subtle);">
+</tfoot>
+</table>
+<div id="clusterShowAllWrap" style="display: none; text-align: center; padding: 10px;">
+  <button class="btn-tactile" onclick="renderClusterLedger(true)" style="font-size: 12px; padding: 6px 14px;">Show All Matching Clusters</button>
+</div>
 </div>
 </div>
 </section>
@@ -9689,6 +9763,10 @@ Action Plan
         }
       }
 
+      if (typeof renderD360ClusterBreakdown === 'function') {
+        renderD360ClusterBreakdown(dinfo.district);
+      }
+
       // 4. RENDER BLOCK COMPARISON CHART (#d360BlockCompChart)
       const blkChartCanvas = document.getElementById('d360BlockCompChart');
       if (blkChartCanvas) {
@@ -10449,6 +10527,11 @@ Action Plan
       }, 90);
     }
     function _runFilterBlockDirectory() {
+      if (typeof tab4ViewMode !== 'undefined' && tab4ViewMode === 'CLUSTERS') {
+        populateClusterBlockDropdown();
+        renderClusterLedger();
+        return;
+      }
       const distFilter = document.getElementById('blockDistrictSelect')?.value || 'ALL';
       const searchTxt = (document.getElementById('blockFilter')?.value || '').toLowerCase().trim();
       const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi');
@@ -10539,7 +10622,7 @@ Action Plan
       if (blkRef) {
         if (currentCycle === 'NOV') {
           blkRef.innerHTML = isHi
-            ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx [पत्रक: Participants]</em> | पत्रक: <strong>Block-wise Summary</strong> (22,154 शिक्षक • 4,616 सहजकर्ता • 465 पर्यवेक्षक)]'
+            ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx [पत्रक: Participants]</em> | पत्रक: <strong>Block-wise Summary</strong> (22,154 शिक्षक • 4,616 सहजकर्ता • 466 पर्यवेक्षक)]'
             : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx [Sheet: Participants]</em> | Sheet: <strong>Block-wise Summary</strong>, Cols: <strong>BlockName, Monitor, Facilitator, Participants</strong> (22,154 Teachers • 4,616 Facilitators • 466 Monitors)]';
         } else if (currentCycle === 'SEP') {
           blkRef.innerHTML = isHi
@@ -10625,6 +10708,276 @@ Action Plan
       filterBlockDirectory();
     }
     window.toggleDarkBlocksFilter = toggleDarkBlocksFilter;
+
+    let tab4ViewMode = 'BLOCKS';
+    function setTab4ViewMode(mode) {
+      tab4ViewMode = (mode === 'CLUSTERS') ? 'CLUSTERS' : 'BLOCKS';
+      const btnB = document.getElementById('btnTab4Blocks');
+      const btnC = document.getElementById('btnTab4Clusters');
+      const blkVp = document.getElementById('blockGridViewport');
+      const clVp = document.getElementById('clusterLedgerViewport');
+      const clBar = document.getElementById('clusterControlsBar');
+      const darkBtn = document.getElementById('btnFilterDarkBlocks');
+      if (btnB) btnB.classList.toggle('active', tab4ViewMode === 'BLOCKS');
+      if (btnC) btnC.classList.toggle('active', tab4ViewMode === 'CLUSTERS');
+      if (blkVp) blkVp.style.display = tab4ViewMode === 'BLOCKS' ? 'block' : 'none';
+      if (clVp) clVp.style.display = tab4ViewMode === 'CLUSTERS' ? 'block' : 'none';
+      if (clBar) clBar.style.display = tab4ViewMode === 'CLUSTERS' ? 'flex' : 'none';
+      if (darkBtn) darkBtn.style.display = tab4ViewMode === 'BLOCKS' ? 'inline-flex' : 'none';
+      if (tab4ViewMode === 'CLUSTERS') {
+        populateClusterBlockDropdown();
+        renderClusterLedger();
+      } else {
+        filterBlockDirectory(true);
+      }
+    }
+    window.setTab4ViewMode = setTab4ViewMode;
+
+    function onTab4DistrictChange() {
+      if (tab4ViewMode === 'CLUSTERS') {
+        populateClusterBlockDropdown();
+        renderClusterLedger();
+      } else {
+        filterBlockDirectory(true);
+      }
+    }
+    window.onTab4DistrictChange = onTab4DistrictChange;
+
+    function onTab4SearchInput() {
+      if (tab4ViewMode === 'CLUSTERS') {
+        renderClusterLedger();
+      } else {
+        filterBlockDirectory();
+      }
+    }
+    window.onTab4SearchInput = onTab4SearchInput;
+
+    function populateClusterBlockDropdown() {
+      const dd = document.getElementById('clusterBlockFilter');
+      if (!dd || !window.CLUSTER_SUMMARY_DATA || !window.CLUSTER_SUMMARY_DATA.rows) return;
+      const distFilter = document.getElementById('blockDistrictSelect')?.value || 'ALL';
+      const prev = dd.value || 'ALL';
+      const blocks = new Set();
+      window.CLUSTER_SUMMARY_DATA.rows.forEach(r => {
+        if (distFilter === 'ALL' || r[2] === distFilter) blocks.add(r[3]);
+      });
+      dd.innerHTML = '<option value="ALL">All Blocks (' + blocks.size + ')</option>';
+      [...blocks].sort().forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b;
+        opt.textContent = b;
+        dd.appendChild(opt);
+      });
+      if ([...dd.options].some(o => o.value === prev)) dd.value = prev;
+    }
+
+    function getFilteredClusterRows() {
+      const raw = (window.CLUSTER_SUMMARY_DATA && window.CLUSTER_SUMMARY_DATA.rows) ? window.CLUSTER_SUMMARY_DATA.rows : [];
+      const distFilter = document.getElementById('blockDistrictSelect')?.value || 'ALL';
+      const blkFilter = document.getElementById('clusterBlockFilter')?.value || 'ALL';
+      const obsFilter = document.getElementById('clusterObsFilter')?.value || 'ALL';
+      const searchTxt = (document.getElementById('blockFilter')?.value || '').toLowerCase().trim();
+      const cyc = (typeof currentCycle !== 'undefined') ? currentCycle : 'NOV';
+
+      return raw.map(r => {
+        const exp = cyc === 'AUG' ? r[4] : (cyc === 'SEP' ? r[7] : (cyc === 'NOV' ? r[10] : (r[4] + r[7] + r[10])));
+        const att = cyc === 'AUG' ? r[5] : (cyc === 'SEP' ? r[8] : (cyc === 'NOV' ? r[11] : (r[5] + r[8] + r[11])));
+        const mon = cyc === 'AUG' ? r[6] : (cyc === 'SEP' ? r[9] : (cyc === 'NOV' ? r[12] : (r[6] + r[9] + r[12])));
+        const fac = cyc === 'AUG' ? r[14] : (cyc === 'SEP' ? r[16] : (cyc === 'NOV' ? r[18] : (r[14] + r[16] + r[18])));
+        const doFac = cyc === 'AUG' ? r[15] : (cyc === 'SEP' ? r[17] : (cyc === 'NOV' ? r[19] : (r[15] + r[17] + r[19])));
+        return {
+          code: r[0], name: r[1], district: r[2], block: r[3],
+          exp, att, mon, netUnique: r[13], fac, doFac
+        };
+      }).filter(c => {
+        if (distFilter !== 'ALL' && c.district !== distFilter) return false;
+        if (blkFilter !== 'ALL' && c.block !== blkFilter) return false;
+        if (obsFilter === 'MONITORED' && c.mon <= 0) return false;
+        if (obsFilter === 'UNMONITORED' && c.mon > 0) return false;
+        if (searchTxt && !c.name.toLowerCase().includes(searchTxt) && !c.code.toLowerCase().includes(searchTxt) && !c.block.toLowerCase().includes(searchTxt) && !c.district.toLowerCase().includes(searchTxt)) return false;
+        return (c.att > 0 || c.fac > 0 || c.mon > 0);
+      });
+    }
+
+    function renderClusterLedger(showAll) {
+      const tbody = document.getElementById('clusterGridBody');
+      const tfoot = document.getElementById('clusterGridFoot');
+      const showAllWrap = document.getElementById('clusterShowAllWrap');
+      if (!tbody) return;
+
+      const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi');
+      const rows = getFilteredClusterRows();
+      const totExp = rows.reduce((a, r) => a + r.exp, 0);
+      const totAtt = rows.reduce((a, r) => a + r.att, 0);
+      const totMon = rows.reduce((a, r) => a + r.mon, 0);
+      const totUnq = rows.reduce((a, r) => a + r.netUnique, 0);
+      const totFac = rows.reduce((a, r) => a + r.fac, 0);
+      const totDoFac = rows.reduce((a, r) => a + r.doFac, 0);
+      const monitoredClusters = rows.filter(r => r.mon > 0).length;
+
+      const hEl = document.getElementById('blockTableHeading');
+      if (hEl) hEl.innerText = isHi
+        ? `📍 संकुलवार लेजर (${rows.length.toLocaleString()} संकुल)`
+        : `📍 Madhya Pradesh Cluster Ledger (${rows.length.toLocaleString()} CRCs)`;
+
+      const cEl = document.getElementById('blockScopeCount');
+      const cLbl = document.getElementById('blockScopeLabel');
+      const mEl = document.getElementById('blockTotalMonitors');
+      const fEl = document.getElementById('blockTotalFacilitators');
+      const tEl = document.getElementById('blockTotalTeachers');
+      const mobEl = document.getElementById('blockTotalMobilized');
+      if (cEl) cEl.innerText = rows.length.toLocaleString();
+      if (cLbl) cLbl.innerText = isHi ? 'संकुल केंद्र (CRCs)' : 'Clusters in View';
+      if (mEl) mEl.innerText = `${totMon.toLocaleString()} (${monitoredClusters})`;
+      if (fEl) fEl.innerText = totFac.toLocaleString();
+      if (tEl) tEl.innerText = totAtt.toLocaleString();
+      if (mobEl) mobEl.innerText = (totAtt + totFac + totMon).toLocaleString();
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--text-muted);">No clusters match the selected filters.</td></tr>`;
+        if (tfoot) tfoot.innerHTML = '';
+        if (showAllWrap) showAllWrap.style.display = 'none';
+        return;
+      }
+
+      const limit = (showAll || rows.length <= 250) ? rows.length : 250;
+      let html = '';
+      for (let i = 0; i < limit; i++) {
+        const c = rows[i];
+        const pct = c.exp > 0 ? ((c.att / c.exp) * 100).toFixed(1) : '0.0';
+        const monBadge = c.mon > 0
+          ? `<span class="status-chip" style="background:rgba(16,185,129,0.12);color:#059669;font-weight:700;font-size:11px;">✓ ${c.mon}</span>`
+          : `<span style="color:var(--text-muted);">—</span>`;
+        html += `
+          <tr>
+            <td class="font-mono">${i + 1}</td>
+            <td class="font-mono" style="font-size:11px;color:var(--text-muted);">${c.code}</td>
+            <td><strong style="color:var(--text-primary);">${c.name}</strong></td>
+            <td><span style="cursor:pointer;color:var(--peepul-teal);font-weight:600;" onclick="openDistrictIn360('${c.district}')">${isHi ? getDistName(c.district) : c.district}</span></td>
+            <td>${c.block}</td>
+            <td class="font-mono">${c.exp.toLocaleString()}</td>
+            <td class="font-mono" style="font-weight:700;color:#1d4ed8;">${c.att.toLocaleString()} <span style="font-size:10.5px;color:var(--text-muted);">(${pct}%)</span></td>
+            <td>${monBadge}</td>
+            <td class="font-mono" style="font-weight:700;color:var(--peepul-teal);">${c.netUnique.toLocaleString()}</td>
+            <td class="font-mono">${c.fac} <span style="font-size:10.5px;color:#7c3aed;">(${c.doFac} DO)</span></td>
+          </tr>`;
+      }
+      tbody.innerHTML = html;
+      if (showAllWrap) showAllWrap.style.display = (limit < rows.length) ? 'block' : 'none';
+
+      if (tfoot) {
+        const totPct = totExp > 0 ? ((totAtt / totExp) * 100).toFixed(1) : '0.0';
+        tfoot.innerHTML = `
+          <tr style="background:rgba(0,138,171,0.08);font-weight:800;">
+            <td colspan="5">Total (${rows.length.toLocaleString()} Clusters · ${monitoredClusters} Monitored)</td>
+            <td class="font-mono">${totExp.toLocaleString()}</td>
+            <td class="font-mono" style="color:#1d4ed8;">${totAtt.toLocaleString()} (${totPct}%)</td>
+            <td class="font-mono">${totMon.toLocaleString()}</td>
+            <td class="font-mono" style="color:var(--peepul-teal);">${totUnq.toLocaleString()}</td>
+            <td class="font-mono">${totFac.toLocaleString()} (${totDoFac.toLocaleString()} DO)</td>
+          </tr>`;
+      }
+    }
+    window.renderClusterLedger = renderClusterLedger;
+
+    function exportClusterLedgerCSV() {
+      const rows = getFilteredClusterRows();
+      const headers = ['ClusterCode','ClusterName','District','Block','Q72_Expected','CLSS_Attendance','Turnout_Pct','Monitors','3Cycle_Net_Unique','Facilitators','DO_Trained_Facilitators'];
+      const lines = [headers.join(',')];
+      rows.forEach(c => {
+        const pct = c.exp > 0 ? ((c.att / c.exp) * 100).toFixed(1) : '0.0';
+        lines.push([
+          `"${c.code}"`, `"${c.name.replace(/"/g,'""')}"`, `"${c.district}"`, `"${c.block}"`,
+          c.exp, c.att, pct, c.mon, c.netUnique, c.fac, c.doFac
+        ].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `RSK_Cluster_Ledger_${typeof currentCycle !== 'undefined' ? currentCycle : 'NOV'}.csv`;
+      a.click();
+    }
+    window.exportClusterLedgerCSV = exportClusterLedgerCSV;
+
+    function renderD360ClusterBreakdown(districtName) {
+      if (!districtName) return;
+      const distChanged = window._lastD360District !== districtName;
+      window._lastD360District = districtName;
+      const raw = (window.CLUSTER_SUMMARY_DATA && window.CLUSTER_SUMMARY_DATA.rows) ? window.CLUSTER_SUMMARY_DATA.rows : [];
+      const cyc = (typeof currentCycle !== 'undefined') ? currentCycle : 'NOV';
+      const isHi = (typeof currentLang !== 'undefined' && currentLang === 'hi');
+      const blkSel = document.getElementById('d360ClusterBlockSelect');
+      const searchTxt = (document.getElementById('d360ClusterSearch')?.value || '').toLowerCase().trim();
+
+      const distRows = raw.filter(r => r[2] && r[2].toLowerCase().trim() === districtName.toLowerCase().trim()).map(r => {
+        const exp = cyc === 'AUG' ? r[4] : (cyc === 'SEP' ? r[7] : (cyc === 'NOV' ? r[10] : (r[4] + r[7] + r[10])));
+        const att = cyc === 'AUG' ? r[5] : (cyc === 'SEP' ? r[8] : (cyc === 'NOV' ? r[11] : (r[5] + r[8] + r[11])));
+        const mon = cyc === 'AUG' ? r[6] : (cyc === 'SEP' ? r[9] : (cyc === 'NOV' ? r[12] : (r[6] + r[9] + r[12])));
+        const fac = cyc === 'AUG' ? r[14] : (cyc === 'SEP' ? r[16] : (cyc === 'NOV' ? r[18] : (r[14] + r[16] + r[18])));
+        const doFac = cyc === 'AUG' ? r[15] : (cyc === 'SEP' ? r[17] : (cyc === 'NOV' ? r[19] : (r[15] + r[17] + r[19])));
+        return { code: r[0], name: r[1], district: r[2], block: r[3], exp, att, mon, netUnique: r[13], fac, doFac };
+      }).filter(c => c.att > 0 || c.fac > 0 || c.mon > 0);
+
+      if (blkSel) {
+        const prev = distChanged ? 'ALL' : (blkSel.value || 'ALL');
+        const blks = [...new Set(distRows.map(c => c.block))].sort();
+        blkSel.innerHTML = `<option value="ALL">${isHi ? 'सभी ब्लॉक' : 'All Blocks'} (${blks.length})</option>` + blks.map(b => `<option value="${b}">${b}</option>`).join('');
+        if ([...blkSel.options].some(o => o.value === prev)) blkSel.value = prev;
+      }
+
+      const blkFilter = blkSel ? blkSel.value : 'ALL';
+      const filtered = distRows.filter(c => {
+        if (blkFilter !== 'ALL' && c.block !== blkFilter) return false;
+        if (searchTxt && !c.name.toLowerCase().includes(searchTxt) && !c.code.toLowerCase().includes(searchTxt) && !c.block.toLowerCase().includes(searchTxt)) return false;
+        return true;
+      });
+
+      const chip = document.getElementById('d360ClusterSummaryChip');
+      if (chip) chip.innerText = `${filtered.length} ${isHi ? 'संकुल' : 'Clusters'}`;
+
+      const tbody = document.getElementById('d360ClusterBody');
+      const tfoot = document.getElementById('d360ClusterFoot');
+      if (!tbody) return;
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:18px;color:var(--text-muted);">No clusters found.</td></tr>`;
+        if (tfoot) tfoot.innerHTML = '';
+        return;
+      }
+
+      let totExp = 0, totAtt = 0, totMon = 0, totUnq = 0, totFac = 0, totDoFac = 0, monCnt = 0;
+      tbody.innerHTML = filtered.map((c, idx) => {
+        totExp += c.exp; totAtt += c.att; totMon += c.mon; totUnq += c.netUnique; totFac += c.fac; totDoFac += c.doFac;
+        if (c.mon > 0) monCnt++;
+        const pct = c.exp > 0 ? ((c.att / c.exp) * 100).toFixed(1) : '0.0';
+        const monBadge = c.mon > 0 ? `<span class="status-chip" style="background:rgba(16,185,129,0.12);color:#059669;font-weight:700;font-size:11px;">✓ ${c.mon}</span>` : '—';
+        return `
+          <tr>
+            <td class="font-mono">${idx + 1}</td>
+            <td class="font-mono" style="font-size:11px;color:var(--text-muted);">${c.code}</td>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.block}</td>
+            <td class="font-mono">${c.exp.toLocaleString()}</td>
+            <td class="font-mono" style="font-weight:700;color:#1d4ed8;">${c.att.toLocaleString()} <span style="font-size:10.5px;color:var(--text-muted);">(${pct}%)</span></td>
+            <td>${monBadge}</td>
+            <td class="font-mono" style="font-weight:700;color:var(--peepul-teal);">${c.netUnique.toLocaleString()}</td>
+            <td class="font-mono">${c.fac} <span style="font-size:10.5px;color:#7c3aed;">(${c.doFac} DO)</span></td>
+          </tr>`;
+      }).join('');
+
+      if (tfoot) {
+        const totPct = totExp > 0 ? ((totAtt / totExp) * 100).toFixed(1) : '0.0';
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="4">${isHi ? 'कुल संकुल' : 'Total'} (${filtered.length} · ${monCnt} Monitored)</td>
+            <td class="font-mono">${totExp.toLocaleString()}</td>
+            <td class="font-mono" style="color:#1d4ed8;">${totAtt.toLocaleString()} (${totPct}%)</td>
+            <td class="font-mono">${totMon.toLocaleString()}</td>
+            <td class="font-mono" style="color:var(--peepul-teal);">${totUnq.toLocaleString()}</td>
+            <td class="font-mono">${totFac.toLocaleString()} (${totDoFac.toLocaleString()} DO)</td>
+          </tr>`;
+      }
+    }
+    window.renderD360ClusterBreakdown = renderD360ClusterBreakdown;
 
     // Helper to match survey items against program and role filters
     function matchesSurveyFilter(s, prog, role) {
