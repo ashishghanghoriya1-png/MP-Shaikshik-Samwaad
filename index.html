@@ -674,18 +674,15 @@
     /* Bento Grid System */
     .bento-kpi-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     @media (max-width: 1100px) {
-      .bento-kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .bento-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     }
-    @media (max-width: 768px) {
-      .bento-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    }
-    @media (max-width: 500px) {
+    @media (max-width: 560px) {
       .bento-kpi-grid { grid-template-columns: 1fr; gap: 8px; }
     }
 
@@ -694,48 +691,73 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border-hairline);
       border-radius: var(--radius-md);
-      padding: 9px 12px;
-      min-height: 94px;
+      padding: 8px 12px;
+      min-height: 76px;
       box-sizing: border-box;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px -3px rgba(0, 138, 171, 0.05);
-      transition: box-shadow 0.28s ease, border-color 0.28s ease, transform 0.2s ease;
+      transition: box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
       overflow: visible;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
+    .bento-kpi-grid .bento-card .kpi-micro-label {
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+    .bento-kpi-grid .bento-card .kpi-huge-val {
+      font-size: 22px;
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    .bento-kpi-grid .bento-card .kpi-sub-desc {
+      font-size: 11px;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
 
-    /* Distinct Multi-Color KPI Cards System */
+    /* Distinct Multi-Color KPI Cards System (8-Card 4x2 Compact Grid) */
     .bento-kpi-grid .bento-card:nth-child(1) {
       background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 75%);
       border-color: rgba(16, 185, 129, 0.28);
-      border-top: 4px solid #059669;
+      border-top: 3px solid #059669;
     }
     .bento-kpi-grid .bento-card:nth-child(2) {
       background: linear-gradient(145deg, #f0fdfa 0%, #ffffff 75%);
       border-color: rgba(0, 138, 171, 0.28);
-      border-top: 4px solid #008aab;
+      border-top: 3px solid #008aab;
     }
     .bento-kpi-grid .bento-card:nth-child(3) {
-      background: linear-gradient(145deg, #eff6ff 0%, #ffffff 75%);
-      border-color: rgba(37, 99, 235, 0.28);
-      border-top: 4px solid #2563eb;
+      background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 75%);
+      border-color: rgba(14, 165, 233, 0.28);
+      border-top: 3px solid #0ea5e9;
     }
     .bento-kpi-grid .bento-card:nth-child(4) {
-      background: linear-gradient(145deg, #eef2ff 0%, #ffffff 75%);
-      border-color: rgba(79, 70, 229, 0.28);
-      border-top: 4px solid #4f46e5;
+      background: linear-gradient(145deg, #eff6ff 0%, #ffffff 75%);
+      border-color: rgba(37, 99, 235, 0.28);
+      border-top: 3px solid #2563eb;
     }
     .bento-kpi-grid .bento-card:nth-child(5) {
       background: linear-gradient(145deg, #faf5ff 0%, #ffffff 75%);
       border-color: rgba(124, 58, 237, 0.28);
-      border-top: 4px solid #7c3aed;
+      border-top: 3px solid #7c3aed;
     }
     .bento-kpi-grid .bento-card:nth-child(6) {
+      background: linear-gradient(145deg, #eef2ff 0%, #ffffff 75%);
+      border-color: rgba(79, 70, 229, 0.28);
+      border-top: 3px solid #4f46e5;
+    }
+    .bento-kpi-grid .bento-card:nth-child(7) {
+      background: linear-gradient(145deg, #fffbeb 0%, #ffffff 75%);
+      border-color: rgba(217, 119, 6, 0.28);
+      border-top: 3px solid #d97706;
+    }
+    .bento-kpi-grid .bento-card:nth-child(8) {
       background: linear-gradient(145deg, #f0f9ff 0%, #ffffff 75%);
       border-color: rgba(2, 132, 199, 0.28);
-      border-top: 4px solid #0284c7;
+      border-top: 3px solid #0284c7;
     }
 
     html.dark .bento-kpi-grid .bento-card:nth-child(1) {
@@ -3248,91 +3270,71 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <div class="bento-kpi-grid lang-fade-target">
 <!-- 1. Coverage Rate -->
 <div class="bento-card">
-<div class="kpi-micro-label"><span><span class="pulse-dot"></span><span id="kpiCoverageLabel">COVERAGE RATE</span></span> <span id="kpiCoverageBadge" style="color: var(--accent-emerald); font-weight: 700;">96.2%</span></div>
-<div class="kpi-huge-val font-mono" id="kpiDistricts">50 <span style="font-size: 14px; color: var(--text-dim);">Active</span></div>
-<div class="kpi-sub-desc" id="kpiDistDesc">52 / 52 Active Reporting Districts</div>
-<div style="display: none; font-size: 10px; line-height: 1.35; color: var(--text-secondary); margin-top: 8px; background: rgba(0, 138, 171, 0.05); border: 1px solid rgba(0, 138, 171, 0.2); border-left: 3px solid var(--peepul-teal); border-radius: 6px; padding: 6px 8px;"></div>
-<div id="kpiCoverageRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-            [Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em>]
-          </div>
+  <div class="kpi-micro-label"><span><span class="pulse-dot"></span><span id="kpiCoverageLabel">COVERAGE RATE</span></span> <span id="kpiCoverageBadge" style="color: var(--accent-emerald); font-weight: 700;">100%</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiDistricts">55 <span style="font-size: 13px; color: var(--text-dim);">Active</span></div>
+  <div class="kpi-sub-desc" id="kpiDistDesc">55 / 55 Active Reporting Districts</div>
+  <div id="kpiCoverageRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>Both Workbooks</em>]</div>
 </div>
-<!-- 2. Program Reach & Cluster Density -->
+<!-- 2. Clusters -->
 <div class="bento-card">
-<div class="kpi-micro-label"><span><span class="pulse-dot" style="background: var(--accent-cyan); box-shadow: 0 0 0 0 rgba(99, 208, 223, 0.7);"></span><span id="kpiReachLabel">TRAINING CENTERS / VENUES</span></span> <span id="kpiReachBadge" style="color: var(--accent-cyan); font-weight: 700;">State Total</span></div>
-<div class="kpi-huge-val font-mono" id="kpiReach">2,872</div>
-<div class="kpi-sub-desc" id="kpiReachDesc">2,822 CRC Clusters + 50 DIET Venues (Sehore &amp; Dewas Vacant)</div>
-<div id="kpiReachRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-            [Ref: <em>Both Workbooks</em> (2,822 CRC Clusters + 50 DIET Venues = 2,872 Total Venues)]
-          </div>
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: var(--accent-cyan);"></span><span id="kpiClustersLabel">CLUSTERS</span></span> <span id="kpiClustersBadge" style="color: var(--accent-cyan); font-weight: 700;">CRC Centers</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiClustersContainer" style="color: var(--peepul-teal);"><span id="kpiClusters">2,913</span></div>
+  <div class="kpi-sub-desc" id="kpiClustersDesc">Active Cluster Dialogue Venues</div>
+  <div id="kpiClustersRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>CLSS Workbook</em>]</div>
 </div>
-<!-- 3. Teacher Participation (Actual vs Expected) -->
+<!-- 3. Blocks -->
 <div class="bento-card">
-<div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #1d4ed8; box-shadow: 0 0 0 0 rgba(29, 78, 216, 0.7);"></span><span id="kpiTeachersLabel">ATTENDING TEACHERS</span></span> <span id="kpiTeacherTurnoutBadge" style="color: var(--peepul-teal); font-weight: 700;">34.8% Turnout</span></div>
-<div class="kpi-huge-val font-mono" id="kpiTeachersContainer" style="color: var(--accent-cyan); display: flex; align-items: baseline; gap: 4px;">
-<span id="kpiTeachers">23,785</span>
-<span style="font-size: 14px; color: var(--text-muted); font-weight: 600;" id="kpiTeachersTargetSpan">/ 68,427</span>
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #0ea5e9;"></span><span id="kpiBlocksLabel">BLOCKS</span></span> <span id="kpiBlocksBadge" style="color: #0ea5e9; font-weight: 700;">Statewide</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiBlocksContainer" style="color: #0284c7;"><span id="kpiBlocks">321</span></div>
+  <div class="kpi-sub-desc" id="kpiBlocksDesc">Active Administrative Blocks</div>
+  <div id="kpiBlocksRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>CLSS Workbook</em>]</div>
 </div>
-<div class="kpi-sub-desc" id="kpiTeachersDesc">23,785 Actual / 68,427 Expected Teachers (34.8% Turnout)</div>
-<div id="kpiTeachersRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-            [Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx [Sheet: Participants]</em> | Summary]
-          </div>
-</div>
-<!-- 4. District Participants (DO Cascade Source) -->
-<div class="bento-card" style="border-left: 4px solid #6366f1;">
-<div class="kpi-micro-label"><span><span class="pulse-dot" style="background: var(--accent-indigo); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);"></span><span id="kpiDoLabel">DISTRICT ORIENTATION PARTICIPANTS</span></span> <span id="kpiDoBadge" style="color: var(--accent-indigo); font-weight: 700;">76.0% Deployed</span></div>
-<div class="kpi-huge-val font-mono" id="kpiDoOfficersContainer" style="color: var(--accent-indigo); display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap;">
-  <div style="display: flex; align-items: baseline; gap: 4px;">
-    <span id="kpiDoOfficers" style="font-size: 30px; font-weight: 800; color: var(--accent-indigo);">4,454</span>
-    <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">DO</span>
+<!-- 4. CLSS Participants -->
+<div class="bento-card">
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #1d4ed8;"></span><span id="kpiTeachersLabel">CLSS PARTICIPANTS</span></span> <span id="kpiTeacherTurnoutBadge" style="color: #2563eb; font-weight: 700;">35.1% Turnout</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiTeachersContainer" style="color: #1d4ed8; display: flex; align-items: baseline; gap: 4px;">
+    <span id="kpiTeachers">22,154</span>
+    <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="kpiTeachersTargetSpan">/ 63,144</span>
   </div>
-  <span style="font-size: 20px; color: var(--border-hairline); margin: 0 4px;">|</span>
-  <div style="display: flex; align-items: baseline; gap: 4px;">
-    <span id="kpiDeployedDoVal" style="font-size: 30px; font-weight: 800; color: #059669;">3,387</span>
-    <span style="font-size: 12px; color: #059669; font-weight: 800;" id="kpiDeployedDoSpan">Deployed</span>
+  <div class="kpi-sub-desc" id="kpiTeachersDesc">22,154 Actual / 63,144 Q72 Expected</div>
+  <div id="kpiTeachersRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>CLSS [Participants]</em>]</div>
+</div>
+<!-- 5. CLSS Facilitators -->
+<div class="bento-card">
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #7c3aed;"></span><span id="kpiClssFacLabel">CLSS FACILITATORS</span></span> <span id="kpiClssFacBadge" style="color: #7c3aed; font-weight: 700;">69.5% DO-Trained</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiClssFacContainer" style="color: #7c3aed; display: flex; align-items: baseline; gap: 4px;">
+    <span id="kpiClssFac">4,616</span>
+    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;" id="kpiClssFacTrained">· 3,208 DO</span>
   </div>
+  <div class="kpi-sub-desc" id="kpiClssFacDesc">3,208 DO-Trained · 1,408 Local Facilitators</div>
+  <div id="kpiClssFacRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>CLSS [Facilitator]</em>]</div>
 </div>
-<div class="kpi-sub-desc" id="kpiDoOfficersDesc" style="margin-top: 8px; padding: 8px 10px; background: rgba(5, 150, 105, 0.08); border: 1px solid rgba(5, 150, 105, 0.28); border-left: 4px solid #059669; border-radius: 6px; font-size: 12px; font-weight: 800; line-height: 1.4; color: var(--text-primary); display: block;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-    <span style="color:#059669;font-weight:900;font-size:12.5px;">⚡ 3,387 Deployed to CLSS (76.0% Cascade)</span>
-    <span style="color:#d97706;font-weight:800;font-size:11.5px;background:rgba(245,158,11,0.12);padding:2px 7px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">1,067 Non-Facilitating (Standby)</span>
+<!-- 6. DO Participants -->
+<div class="bento-card">
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: var(--accent-indigo);"></span><span id="kpiDoLabel">DO PARTICIPANTS</span></span> <span id="kpiDoBadge" style="color: var(--accent-indigo); font-weight: 700;">70.3% Deployed</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiDoOfficersContainer" style="color: var(--accent-indigo); display: flex; align-items: baseline; gap: 4px;">
+    <span id="kpiDoOfficers">4,565</span>
+    <span style="font-size: 11px; color: #059669; font-weight: 700;" id="kpiDeployedDoSpan">· <span id="kpiDeployedDoVal">3,208</span> Deployed</span>
   </div>
+  <div class="kpi-sub-desc" id="kpiDoOfficersDesc">3,208 Deployed to CLSS · 1,357 Standby</div>
+  <div id="kpiDoOfficersRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>DO [Participants]</em>]</div>
 </div>
-<div id="kpiDoOfficersRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-  [Ref: <em>SS_ResponseDetail_District Level_Grades 6-8_August.xlsx [Sheet: Participants]</em> • DIET Orientation • Same-Cycle Cascade]
-</div>
-</div>
-<!-- 5. Facilitators & Observers (Trainers & Monitors) -->
-<div class="bento-card" style="border-left: 4px solid #7c3aed;">
-<div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #7c3aed; box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.7);"></span><span id="kpiCadreLabel">TRAINERS &amp; OBSERVERS</span></span> <span id="kpiCadreBadge" style="color: var(--accent-purple); font-weight: 700;">70.4% DO-Trained</span></div>
-<div class="kpi-huge-val font-mono" id="kpiCadreContainer" style="color: var(--accent-purple); display: flex; align-items: baseline; gap: 4px; flex-wrap: wrap;">
-  <div style="display: flex; align-items: baseline; gap: 4px;">
-    <span id="kpiCadre" style="font-size: 30px; font-weight: 800; color: var(--accent-purple);">5,463</span>
-    <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">Facilitators</span>
+<!-- 7. Observers -->
+<div class="bento-card">
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #d97706;"></span><span id="kpiObserversLabel">OBSERVERS</span></span> <span id="kpiObserversBadge" style="color: #d97706; font-weight: 700;">16.0% Clusters</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiObserversContainer" style="color: #d97706; display: flex; align-items: baseline; gap: 4px;">
+    <span id="kpiObservers">466</span>
+    <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;" id="kpiObserversDo">+ 46 DO</span>
   </div>
-  <span style="font-size: 20px; color: var(--border-hairline); margin: 0 4px;">|</span>
-  <div style="display: flex; align-items: baseline; gap: 4px;">
-    <span id="kpiUniqueCadreVal" style="font-size: 30px; font-weight: 800; color: #7c3aed;">3,387</span>
-    <span style="font-size: 12px; color: #7c3aed; font-weight: 800;" id="kpiUniqueCadreSpan">DO-Trained</span>
-  </div>
+  <div class="kpi-sub-desc" id="kpiObserversDesc">466 CLSS Monitors · 46 DO Observers</div>
+  <div id="kpiObserversRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>CLSS &amp; DO [Monitor]</em>]</div>
 </div>
-<div class="kpi-sub-desc" id="kpiCadreDesc" style="margin-top: 8px; padding: 8px 10px; background: rgba(124, 58, 237, 0.08); border: 1px solid rgba(124, 58, 237, 0.28); border-left: 4px solid #7c3aed; border-radius: 6px; font-size: 12px; font-weight: 800; line-height: 1.4; color: var(--text-primary); display: block;">
-  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
-    <span style="color:#7c3aed;font-weight:900;font-size:12.5px;">👥 3,387 DO-Oriented (70.4%)</span>
-    <span style="color:#0284c7;font-weight:800;font-size:11.5px;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">1,427 Local Facilitators • 577 Monitors</span>
-  </div>
-</div>
-<div id="kpiCadreRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-  [Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx [Sheet: Facilitator]</em> &amp; Observers • Same-Cycle Breakdown]
-</div>
-</div>
-<!-- 6. Statewide Teacher Universe Mobilization Funnel -->
-<div class="bento-card" style="border-left: 3px solid #0284c7;">
-<div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #0284c7;"></span><span id="kpiVarg2Label">TOTAL TEACHER UNIVERSE</span></span> <span id="kpiVarg2Badge" style="color: #0284c7; font-weight: 700;">Varg-2 Base (All Teachers)</span></div>
-<div class="kpi-huge-val font-mono" id="kpiVarg2Total" style="color: #0284c7;">68,427</div>
-<div class="kpi-sub-desc" id="kpiVarg2Desc">Total Middle School Teachers (Varg-2) across MP — 23,785 Attended (34.8% Turnout) · 44,642 Yet to Attend</div>
-<div id="kpiUniverseRef" style="font-size: 9.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 6px; border-top: 1px dashed var(--border-hairline); padding-top: 4px;">
-            [Ref: <em>Varg Wise Teacher Count.xlsx</em> | Teacher Total Teachers (Col D)]
-          </div>
+<!-- 8. Total Teacher Universe -->
+<div class="bento-card">
+  <div class="kpi-micro-label"><span><span class="pulse-dot" style="background: #0284c7;"></span><span id="kpiVarg2Label">TOTAL TEACHER UNIVERSE</span></span> <span id="kpiVarg2Badge" style="color: #0284c7; font-weight: 700;">32.4% Reach</span></div>
+  <div class="kpi-huge-val font-mono" id="kpiUniverseContainer" style="color: #0284c7;"><span id="kpiVarg2Total">68,427</span></div>
+  <div class="kpi-sub-desc" id="kpiVarg2Desc">Varg-2 Base · 22,154 Attended (32.4%)</div>
+  <div id="kpiUniverseRef" style="font-size: 9px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 4px; border-top: 1px dashed var(--border-hairline); padding-top: 3px;">[Ref: <em>Varg Wise Teacher Count.xlsx</em>]</div>
 </div>
 </div>
         <!-- Stalled Districts Callout Alert (Visible only in August) -->
@@ -7468,7 +7470,7 @@ Action Plan
       const isAug = (currentCycle === 'AUG');
       const isCons = (currentCycle === 'CONSOLIDATED');
 
-      const doFile = isNov ? 'SS_ResponseDetail_District Level_Grades 6-8_November (1).xlsx' : (isSep ? 'SS_ResponseDetail_District Level_Grades 6-8_September.xlsx' : 'SS_ResponseDetail_District Level_Grades 6-8_August.xlsx');
+      const doFile = isNov ? 'SS_ResponseDetail_District Level_Grades 6-8_November.xlsx' : (isSep ? 'SS_ResponseDetail_District Level_Grades 6-8_September.xlsx' : 'SS_ResponseDetail_District Level_Grades 6-8_August.xlsx');
       const clssFile = isNov ? 'SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx' : (isSep ? 'SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx' : 'SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx');
       const bothFiles = isNov ? 'Both November Workbooks (Cluster & District Level)' : (isSep ? 'Both September Workbooks (Cluster & District Level)' : (isAug ? 'Both August Workbooks (Cluster & District Level)' : 'Consolidated (August + September + November Master Workbooks)'));
 
@@ -7476,26 +7478,40 @@ Action Plan
       const kDistDesc = document.getElementById('kpiDistDesc');
       const kDistBadge = document.getElementById('kpiCoverageBadge');
       const kDistLabel = document.getElementById('kpiCoverageLabel');
-      
-      const kReachContainer = document.getElementById('kpiReachContainer') || document.getElementById('kpiReach');
-      const kReachDesc = document.getElementById('kpiReachDesc');
-      const kReachBadge = document.getElementById('kpiReachBadge');
-      const kReachLabel = document.getElementById('kpiReachLabel');
+
+      const kClustersEl = document.getElementById('kpiClusters');
+      const kClustersDesc = document.getElementById('kpiClustersDesc');
+      const kClustersBadge = document.getElementById('kpiClustersBadge');
+      const kClustersLabel = document.getElementById('kpiClustersLabel');
+      const kClustersRef = document.getElementById('kpiClustersRef');
+
+      const kBlocksEl = document.getElementById('kpiBlocks');
+      const kBlocksDesc = document.getElementById('kpiBlocksDesc');
+      const kBlocksBadge = document.getElementById('kpiBlocksBadge');
+      const kBlocksLabel = document.getElementById('kpiBlocksLabel');
+      const kBlocksRef = document.getElementById('kpiBlocksRef');
 
       const kTeachContainer = document.getElementById('kpiTeachersContainer') || (document.getElementById('kpiTeachers') ? document.getElementById('kpiTeachers').parentElement : null);
       const kTeachDesc = document.getElementById('kpiTeachersDesc');
       const kTeachBadge = document.getElementById('kpiTeacherTurnoutBadge');
       const kTeachLabel = document.getElementById('kpiTeachersLabel');
-      
+
+      const kClssFacContainer = document.getElementById('kpiClssFacContainer');
+      const kClssFacDesc = document.getElementById('kpiClssFacDesc');
+      const kClssFacBadge = document.getElementById('kpiClssFacBadge');
+      const kClssFacLabel = document.getElementById('kpiClssFacLabel');
+      const kClssFacRef = document.getElementById('kpiClssFacRef');
+
       const kDoOffContainer = document.getElementById('kpiDoOfficersContainer') || document.getElementById('kpiDoOfficers');
       const kDoOffDesc = document.getElementById('kpiDoOfficersDesc');
       const kDoBadge = document.getElementById('kpiDoBadge');
       const kDoLabel = document.getElementById('kpiDoLabel');
 
-      const kCadreContainer = document.getElementById('kpiCadreContainer') || document.getElementById('kpiCadre');
-      const kCadreDesc = document.getElementById('kpiCadreDesc');
-      const kCadreBadge = document.getElementById('kpiCadreBadge');
-      const kCadreLabel = document.getElementById('kpiCadreLabel');
+      const kObsContainer = document.getElementById('kpiObserversContainer');
+      const kObsDesc = document.getElementById('kpiObserversDesc');
+      const kObsBadge = document.getElementById('kpiObserversBadge');
+      const kObsLabel = document.getElementById('kpiObserversLabel');
+      const kObsRef = document.getElementById('kpiObserversRef');
 
       const kUnivContainer = document.getElementById('kpiUniverseContainer') || document.getElementById('kpiUniverse');
       const kUnivDesc = document.getElementById('kpiUniverseDesc') || document.getElementById('kpiVarg2Desc');
@@ -7503,10 +7519,8 @@ Action Plan
       const kUnivLabel = document.getElementById('kpiUniverseLabel') || document.getElementById('kpiVarg2Label');
 
       const kDistRef = document.getElementById('kpiCoverageRef');
-      const kReachRef = document.getElementById('kpiReachRef');
       const kTeachRef = document.getElementById('kpiTeachersRef');
       const kDoOffRef = document.getElementById('kpiDoOfficersRef');
-      const kCadreRef = document.getElementById('kpiCadreRef');
       const kUnivRef = document.getElementById('kpiUniverseRef') || document.getElementById('kpiVarg2Ref');
       const ovTopChartRef = document.getElementById('overviewTopChartRef');
       const ovCadreRef = document.getElementById('ovCadreBreakdownRef');
@@ -7608,270 +7622,165 @@ Action Plan
         }
       }
 
-      // 2. CARD 2: VENUES / CRC CLUSTERS
-      if (kReachLabel) kReachLabel.innerText = (activeProgram === 'DO') ? (isHi ? 'जिला उन्मुखीकरण स्थल (DIET)' : 'DIET TRAINING VENUES') : ((activeProgram === 'CLSS') ? (isHi ? 'संकुल केंद्र (CRC CLUSTERS)' : 'CRC CLUSTERS') : (isHi ? 'प्रशिक्षण केंद्र / संकुल स्थल' : 'TRAINING CENTERS / VENUES'));
-      
-      if (activeProgram === 'DO') {
-        if (kDistRef) kDistRef.innerHTML = `[Ref: <em>${doFile}</em>]`;
-        if (kReachRef) kReachRef.innerHTML = `[Ref: <em>${doFile}</em> (${operationalDistCount} Functional DIETs${archCohortLabel})]`;
-        if (kReachBadge) kReachBadge.innerText = operationalDistCount + ' ' + (isHi ? 'डायट' : 'DIETs');
-        if (kReachContainer) kReachContainer.innerHTML = `<span id="kpiReach">${operationalDistCount}</span>`;
-        animateValue('kpiReach', 0, operationalDistCount);
-        if (kReachDesc) kReachDesc.innerText = isHi ? ('जिला संसाधन केंद्र (' + operationalDistCount + ' डायट स्थल' + archCohortLabel + ')') : ('District Resource Centers (' + operationalDistCount + ' DIET Venues' + archCohortLabel + ')');
-      } else if (activeProgram === 'CLSS') {
-        if (kDistRef) kDistRef.innerHTML = `[Ref: <em>${clssFile}</em>]`;
-        if (kReachRef) kReachRef.innerHTML = `[Ref: <em>${clssFile}</em> (${totalClusters.toLocaleString()} Active Clusters${archCohortLabel})]`;
-        if (isCons) {
-          if (kReachBadge) kReachBadge.innerText = isHi ? `${netUniqueClusters.toLocaleString()} विशिष्ट संकुल` : `${netUniqueClusters.toLocaleString()} Unique Clusters`;
-          if (kReachContainer) {
-            kReachContainer.innerHTML = `
-              <span id="kpiReach" style="font-size: 32px; font-weight: 800; color: var(--peepul-teal);">${totalClusters.toLocaleString()}</span>
-              <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-right: 4px;" id="kpiReachTargetSpan">${isHi ? 'सकल' : 'Gross'}</span>
-              <span style="font-size: 22px; color: var(--border-hairline); margin: 0 4px;">|</span>
-              <span id="kpiUniqueReachVal" style="font-size: 32px; font-weight: 800; color: #008aab;">${netUniqueClusters.toLocaleString()}</span>
-              <span style="font-size: 13px; color: #008aab; font-weight: 700;" id="kpiUniqueReachSpan">${isHi ? 'विशिष्ट संकुल' : 'Unique'}</span>
-            `;
-          }
-          if (kReachDesc) kReachDesc.innerText = isHi 
-            ? `${netUniqueClusters.toLocaleString()} विशिष्ट संकुल केंद्र • 3,014 तीनों चक्रों में सक्रिय (100%) • ${totalBlocks} ब्लॉक${archCohortLabel}`
-            : `${netUniqueClusters.toLocaleString()} Net Unique CRC Clusters • 3,014 Tri-Cycle Active (100%) • ${totalBlocks} Blocks${archCohortLabel}`;
-        } else {
-          if (kReachBadge) kReachBadge.innerText = totalClusters.toLocaleString() + ' ' + (isHi ? 'संकुल' : 'Clusters');
-          if (kReachContainer) kReachContainer.innerHTML = `<span id="kpiReach">${totalClusters.toLocaleString()}</span>`;
-          animateValue('kpiReach', 0, totalClusters);
-          if (kReachDesc) kReachDesc.innerText = isHi ? ('संकुल केंद्र (' + totalBlocks + ' ब्लॉक' + archCohortLabel + ')') : ('CRC Clusters (' + totalBlocks + ' Blocks' + archCohortLabel + ')');
-        }
-      } else {
-        // ALL (CLSS + DO)
-        if (kDistRef) kDistRef.innerHTML = `[Ref: <em>${bothFiles}</em>]`;
-        const totalVenues = totalClusters + operationalDistCount;
-        if (kReachRef) kReachRef.innerHTML = `[Ref: <em>${bothFiles}</em> (${totalClusters.toLocaleString()} CRC Clusters + ${operationalDistCount} DIET Venues = ${totalVenues.toLocaleString()} Total Venues${archCohortLabel})]`;
-        if (isCons) {
-          const uniqueVenues = netUniqueClusters + operationalDistCount;
-          if (kReachBadge) kReachBadge.innerText = isHi ? `${uniqueVenues.toLocaleString()} विशिष्ट स्थल` : `${uniqueVenues.toLocaleString()} Unique Venues`;
-          if (kReachContainer) {
-            kReachContainer.innerHTML = `
-              <span id="kpiReach" style="font-size: 32px; font-weight: 800; color: var(--peepul-teal);">${totalVenues.toLocaleString()}</span>
-              <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-right: 4px;" id="kpiReachTargetSpan">${isHi ? 'सकल' : 'Gross'}</span>
-              <span style="font-size: 22px; color: var(--border-hairline); margin: 0 4px;">|</span>
-              <span id="kpiUniqueReachVal" style="font-size: 32px; font-weight: 800; color: #008aab;">${uniqueVenues.toLocaleString()}</span>
-              <span style="font-size: 13px; color: #008aab; font-weight: 700;" id="kpiUniqueReachSpan">${isHi ? 'विशिष्ट स्थल' : 'Unique'}</span>
-            `;
-          }
-          if (kReachDesc) kReachDesc.innerText = isHi 
-            ? `${netUniqueClusters.toLocaleString()} संकुल केंद्र + ${operationalDistCount} डायट स्थल = ${uniqueVenues.toLocaleString()} विशिष्ट प्रशिक्षण स्थल${archCohortLabel}`
-            : `${netUniqueClusters.toLocaleString()} CRC Clusters + ${operationalDistCount} DIET Venues = ${uniqueVenues.toLocaleString()} Unique Venues${archCohortLabel}`;
-        } else {
-          if (kReachBadge) kReachBadge.innerText = (typeof activeArchetype !== 'undefined' && activeArchetype !== 'ALL') ? (isHi ? (totalVenues + ' स्थल') : (totalVenues + ' Venues')) : (isHi ? 'राज्य कुल' : 'State Total');
-          if (kReachContainer) kReachContainer.innerHTML = `<span id="kpiReach">${totalVenues.toLocaleString()}</span>`;
-          animateValue('kpiReach', 0, totalVenues);
-          if (kReachDesc) kReachDesc.innerText = isHi ? (totalClusters.toLocaleString() + ' संकुल केंद्र + ' + operationalDistCount + ' डायट स्थल' + archCohortLabel) : (totalClusters.toLocaleString() + ' CRC Clusters + ' + operationalDistCount + ' DIET Venues' + archCohortLabel);
-        }
+      if (kDistRef) {
+        if (activeProgram === 'DO') kDistRef.innerHTML = `[Ref: <em>${doFile}</em>]`;
+        else if (activeProgram === 'CLSS') kDistRef.innerHTML = `[Ref: <em>${clssFile}</em>]`;
+        else kDistRef.innerHTML = `[Ref: <em>${bothFiles}</em>]`;
       }
 
-      // 3. CARD 3: ATTENDING TEACHERS
-      if (kTeachLabel) kTeachLabel.innerText = isHi ? 'उपस्थित शिक्षक' : 'ATTENDING TEACHERS';
+      // 2. CARD 2: CLUSTERS (Separate KPI) & CARD 3: BLOCKS (Separate KPI)
+      const dispClusters = isCons ? netUniqueClusters : totalClusters;
+      if (kClustersLabel) kClustersLabel.innerText = isHi ? 'संकुल केंद्र (CLUSTERS)' : 'CLUSTERS';
+      if (kClustersBadge) kClustersBadge.innerText = isCons ? (isHi ? '3-चक्र विशिष्ट' : 'Unique CRCs') : (isHi ? 'सक्रिय संकुल' : 'CRC Centers');
+      if (kClustersEl) animateValue('kpiClusters', 0, dispClusters);
+      if (kClustersDesc) kClustersDesc.innerText = isCons
+        ? (isHi ? `${netUniqueClusters.toLocaleString()} विशिष्ट संकुल केंद्र (100% सक्रिय)${archCohortLabel}` : `${netUniqueClusters.toLocaleString()} Unique CRC Clusters (3-Cycle Active)${archCohortLabel}`)
+        : (isHi ? `${totalClusters.toLocaleString()} सक्रिय संकुल संवाद केंद्र${archCohortLabel}` : `${totalClusters.toLocaleString()} Active Cluster Dialogue Venues${archCohortLabel}`);
+      if (kClustersRef) kClustersRef.innerHTML = `[Ref: <em>${clssFile}</em>]`;
+
+      const dispBlocks = isCons ? Math.max(totalBlocks, 322) : totalBlocks;
+      if (kBlocksLabel) kBlocksLabel.innerText = isHi ? 'ब्लॉक (BLOCKS)' : 'BLOCKS';
+      if (kBlocksBadge) kBlocksBadge.innerText = isHi ? 'प्रशासनिक ब्लॉक' : 'Statewide';
+      if (kBlocksEl) animateValue('kpiBlocks', 0, dispBlocks);
+      if (kBlocksDesc) kBlocksDesc.innerText = isHi
+        ? `${dispBlocks.toLocaleString()} सक्रिय विकासखंड (${operationalDistCount} ज़िले)${archCohortLabel}`
+        : `${dispBlocks.toLocaleString()} Active Blocks (${operationalDistCount} Districts)${archCohortLabel}`;
+      if (kBlocksRef) kBlocksRef.innerHTML = `[Ref: <em>${clssFile}</em>]`;
+
+      // 4. CARD 4: CLSS PARTICIPANTS
+      if (kTeachLabel) kTeachLabel.innerText = isHi ? 'CLSS प्रतिभागी' : 'CLSS PARTICIPANTS';
       if (activeProgram === 'DO') {
-        if (kTeachRef) kTeachRef.innerHTML = `[Scope: <em>0 Classroom Teachers in DO</em> (District Orientation Scope Active)]`;
+        if (kTeachRef) kTeachRef.innerHTML = `[Scope: <em>CLSS Sliced Out</em>]`;
         if (kTeachContainer) kTeachContainer.innerHTML = `<span id="kpiTeachers">0</span>`;
         animateValue('kpiTeachers', 0, 0);
-        if (kTeachDesc) kTeachDesc.innerText = isHi ? 'डीओ में कोई कक्षा शिक्षक नहीं' : 'No Classroom Teachers in DO';
-        if (kTeachBadge) kTeachBadge.innerText = '0.0%';
+        if (kTeachDesc) kTeachDesc.innerText = isHi ? 'डीओ मोड सक्रिय' : 'CLSS Not in DO Scope';
+        if (kTeachBadge) kTeachBadge.innerText = '-';
       } else {
-        if (kTeachRef) kTeachRef.innerHTML = `[Ref: <em>${clssFile} [Sheet: Participants]</em> (${clssTeachers.toLocaleString()} Teachers)]`;
+        if (kTeachRef) kTeachRef.innerHTML = `[Ref: <em>${clssFile} [Participants]</em>]`;
         if (isCons) {
           if (kTeachContainer) {
             kTeachContainer.innerHTML = `
-              <span id="kpiTeachers" style="font-size: 32px; font-weight: 800; color: var(--accent-cyan);">${clssTeachers.toLocaleString()}</span>
-              <span style="font-size: 13px; color: var(--text-muted); font-weight: 600; margin-right: 4px;" id="kpiTeachersTargetSpan">${isHi ? 'सकल' : 'Gross'}</span>
-              <span style="font-size: 22px; color: var(--border-hairline); margin: 0 4px;">|</span>
-              <span id="kpiUniqueTeachersVal" style="font-size: 32px; font-weight: 800; color: #38bdf8;">${netUniqueTeachers.toLocaleString()}</span>
-              <span style="font-size: 13px; color: #38bdf8; font-weight: 700;" id="kpiUniqueTeachersSpan">${isHi ? 'विशिष्ट शिक्षक' : 'Net Unique'}</span>
+              <span id="kpiTeachers">${clssTeachers.toLocaleString()}</span>
+              <span style="font-size: 11px; color: #0284c7; font-weight: 700;" id="kpiUniqueTeachersSpan">· <span id="kpiUniqueTeachersVal">${netUniqueTeachers.toLocaleString()}</span> ${isHi ? 'विशिष्ट' : 'Unique'}</span>
             `;
           }
-          if (kTeachBadge) kTeachBadge.innerText = isHi ? `${netSatPct}% विशिष्ट (${grossSatPct}% सकल)` : `${netSatPct}% Net Unique (${grossSatPct}% Gross)`;
-          if (kTeachDesc) kTeachDesc.innerText = isHi 
-            ? `${netUniqueTeachers.toLocaleString()} विशिष्ट माध्यमिक शिक्षक (${netSatPct}% नेट पहुंच${archCohortLabel}) • ${clssTeachers.toLocaleString()} कुल सकल सहभागिता • ${multiCycleRepeat.toLocaleString()} बहु-चक्र प्रतिभागी (52.9%)`
-            : `${netUniqueTeachers.toLocaleString()} Net Unique Teachers (${netSatPct}% Saturation${archCohortLabel}) • ${clssTeachers.toLocaleString()} Gross Touchpoints • ${multiCycleRepeat.toLocaleString()} Repeat Champions (52.9%)`;
+          if (kTeachBadge) kTeachBadge.innerText = `${netSatPct}% ${isHi ? 'पहुंच' : 'Unique Reach'}`;
+          if (kTeachDesc) kTeachDesc.innerText = isHi
+            ? `${netUniqueTeachers.toLocaleString()} विशिष्ट (${netSatPct}%) · ${clssTeachers.toLocaleString()} सकल (${grossSatPct}%)`
+            : `${netUniqueTeachers.toLocaleString()} Unique (${netSatPct}%) · ${clssTeachers.toLocaleString()} Gross`;
         } else {
           if (kTeachContainer) {
             kTeachContainer.innerHTML = `
-              <span id="kpiTeachers" style="font-size: 32px; font-weight: 800; color: var(--accent-cyan);">${clssTeachers.toLocaleString()}</span>
-              <span style="font-size: 14px; color: var(--text-muted); font-weight: 600;" id="kpiTeachersTargetSpan">/ ${sumTarget.toLocaleString()}</span>
+              <span id="kpiTeachers">${clssTeachers.toLocaleString()}</span>
+              <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;" id="kpiTeachersTargetSpan">/ ${sumTarget.toLocaleString()}</span>
             `;
           }
           animateValue('kpiTeachers', 0, clssTeachers);
-          if (kTeachDesc) kTeachDesc.innerText = isHi ? (clssTeachers.toLocaleString() + ' वास्तविक / ' + sumTarget.toLocaleString() + ' अपेक्षित शिक्षक (' + teacherTurnoutPct + '% सहभागिता' + archCohortLabel + ')') : (clssTeachers.toLocaleString() + ' Actual / ' + sumTarget.toLocaleString() + ' Expected Teachers (' + teacherTurnoutPct + '% Turnout' + archCohortLabel + ')');
-          if (kTeachBadge) kTeachBadge.innerText = teacherTurnoutPct + '% Turnout';
+          if (kTeachDesc) kTeachDesc.innerText = isHi
+            ? `${clssTeachers.toLocaleString()} वास्तविक / ${sumTarget.toLocaleString()} Q72 अपेक्षित`
+            : `${clssTeachers.toLocaleString()} Actual / ${sumTarget.toLocaleString()} Q72 Expected`;
+          if (kTeachBadge) kTeachBadge.innerText = `${teacherTurnoutPct}% Turnout`;
         }
       }
 
-      // 4. CARD 4: DISTRICT ORIENTATION PARTICIPANTS (DO OFFICERS)
-      if (kDoLabel) kDoLabel.innerText = isHi ? 'जिला उन्मुखीकरण प्रतिभागी (DO)' : 'DISTRICT ORIENTATION PARTICIPANTS';
+      // 5. CARD 5: CLSS FACILITATORS
+      const cycleOriented = isNov ? 3208 : (isSep ? 3320 : (isCons ? 9915 : 3387));
+      const cycleLocal = isNov ? 1408 : (isSep ? 1420 : (isCons ? 4255 : 1427));
+      const cycleOrientPct = isNov ? '69.5%' : (isSep ? '70.0%' : (isCons ? '70.0%' : '70.4%'));
+      if (kClssFacLabel) kClssFacLabel.innerText = isHi ? 'CLSS सुगमकर्ता' : 'CLSS FACILITATORS';
+      if (activeProgram === 'DO') {
+        if (kClssFacContainer) kClssFacContainer.innerHTML = `<span id="kpiClssFac">0</span>`;
+        if (kClssFacBadge) kClssFacBadge.innerText = '-';
+        if (kClssFacDesc) kClssFacDesc.innerText = isHi ? 'डीओ मोड सक्रिय' : 'CLSS Not in DO Scope';
+        if (kClssFacRef) kClssFacRef.innerHTML = `[Scope: <em>CLSS Sliced Out</em>]`;
+      } else {
+        if (kClssFacBadge) kClssFacBadge.innerText = `${cycleOrientPct} ${isHi ? 'DO-प्रशिक्षित' : 'DO-Trained'}`;
+        if (kClssFacContainer) {
+          kClssFacContainer.innerHTML = `
+            <span id="kpiClssFac">${clssFacilitators.toLocaleString()}</span>
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;" id="kpiClssFacTrained">· ${cycleOriented.toLocaleString()} DO</span>
+          `;
+        }
+        animateValue('kpiClssFac', 0, clssFacilitators);
+        if (kClssFacDesc) kClssFacDesc.innerText = isHi
+          ? `${cycleOriented.toLocaleString()} DO-प्रशिक्षित · ${cycleLocal.toLocaleString()} स्थानीय सुगमकर्ता`
+          : `${cycleOriented.toLocaleString()} DO-Trained · ${cycleLocal.toLocaleString()} Local Facilitators`;
+        if (kClssFacRef) kClssFacRef.innerHTML = `[Ref: <em>${clssFile} [Facilitator]</em>]`;
+      }
+
+      // 6. CARD 6: DO PARTICIPANTS (WITH DEPLOYED)
+      if (kDoLabel) kDoLabel.innerText = isHi ? 'DO प्रतिभागी' : 'DO PARTICIPANTS';
       if (activeProgram === 'CLSS') {
-        if (kDoOffRef) kDoOffRef.innerHTML = `[Scope: <em>DO Officers Sliced Out</em> (CLSS Cluster Scope Active)]`;
+        if (kDoOffRef) kDoOffRef.innerHTML = `[Scope: <em>DO Sliced Out</em>]`;
         if (kDoOffContainer) kDoOffContainer.innerHTML = `<span id="kpiDoOfficers">0</span>`;
         animateValue('kpiDoOfficers', 0, 0);
-        if (kDoOffDesc) kDoOffDesc.innerText = isHi ? 'डीओ शैक्षिक संवाद में नहीं' : 'DO Not in CLSS Scope';
+        if (kDoOffDesc) kDoOffDesc.innerText = isHi ? 'सीएलएसएस मोड सक्रिय' : 'DO Not in CLSS Scope';
         if (kDoBadge) kDoBadge.innerText = '-';
       } else {
         const cycleDeployed = isNov ? 3208 : (isSep ? 3320 : (isCons ? 9915 : 3387));
         const cycleDeployPct = isNov ? '70.3%' : (isSep ? '74.9%' : (isCons ? '73.7%' : '76.0%'));
         const cycleNonFac = isNov ? 1357 : (isSep ? 1114 : (isCons ? 3538 : 1067));
-
-        if (kDoOffRef) {
-          if (isCons) kDoOffRef.innerHTML = `[Ref: <em>${bothFiles} [Sheet: Participants]</em> (${doParticipants.toLocaleString()} Gross DO Participants across Cycles)]`;
-          else kDoOffRef.innerHTML = `[Ref: <em>${doFile} [Sheet: Participants]</em> (${doParticipants.toLocaleString()} Participants • Same-Cycle Cascade)]`;
-        }
-        
-        if (kDoBadge) kDoBadge.innerText = `${cycleDeployPct} Deployed`;
+        if (kDoOffRef) kDoOffRef.innerHTML = `[Ref: <em>${doFile} [Participants]</em>]`;
+        if (kDoBadge) kDoBadge.innerText = `${cycleDeployPct} ${isHi ? 'तैनात' : 'Deployed'}`;
         if (kDoOffContainer) {
           kDoOffContainer.innerHTML = `
-            <div style="display: flex; align-items: baseline; gap: 4px;">
-              <span id="kpiDoOfficers" style="font-size: 30px; font-weight: 800; color: var(--accent-indigo);">${doParticipants.toLocaleString()}</span>
-              <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">${isHi ? 'डीओ' : 'DO'}</span>
-            </div>
-            <span style="font-size: 20px; color: var(--border-hairline); margin: 0 4px;">|</span>
-            <div style="display: flex; align-items: baseline; gap: 4px;">
-              <span id="kpiDeployedDoVal" style="font-size: 30px; font-weight: 800; color: #059669;">${cycleDeployed.toLocaleString()}</span>
-              <span style="font-size: 12px; color: #059669; font-weight: 800;" id="kpiDeployedDoSpan">${isHi ? 'तैनात' : 'Deployed'}</span>
-            </div>
+            <span id="kpiDoOfficers">${doParticipants.toLocaleString()}</span>
+            <span style="font-size: 11px; color: #059669; font-weight: 700;" id="kpiDeployedDoSpan">· <span id="kpiDeployedDoVal">${cycleDeployed.toLocaleString()}</span> ${isHi ? 'तैनात' : 'Deployed'}</span>
           `;
         }
         animateValue('kpiDoOfficers', 0, doParticipants);
-        animateValue('kpiDeployedDoVal', 0, cycleDeployed);
-
-        if (kDoOffDesc) {
-          kDoOffDesc.style.display = 'block';
-          kDoOffDesc.style.background = 'rgba(5, 150, 105, 0.08)';
-          kDoOffDesc.style.border = '1px solid rgba(5, 150, 105, 0.28)';
-          kDoOffDesc.style.borderLeft = '4px solid #059669';
-          kDoOffDesc.style.borderRadius = '6px';
-          kDoOffDesc.style.padding = '8px 10px';
-          kDoOffDesc.style.marginTop = '8px';
-          kDoOffDesc.style.fontSize = '12px';
-          kDoOffDesc.style.fontWeight = '800';
-          kDoOffDesc.style.lineHeight = '1.4';
-          kDoOffDesc.style.color = 'var(--text-primary)';
-
-          if (isCons) {
-            kDoOffDesc.innerHTML = isHi
-              ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#059669;font-weight:900;font-size:12.5px;">⚡ 9,915 शैक्षिक संवाद में तैनात (73.7% कैस्केड)</span><span style="color:#d97706;font-weight:800;font-size:11.5px;background:rgba(245,158,11,0.12);padding:2px 7px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">3,538 गैर-सुगमकर्ता (स्टैंडबाय)</span></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;font-weight:600;">अगस्त: 3,387 (76.0%) • सितंबर: 3,320 (74.9%) • नवंबर: 3,208 (70.3%)</div>`
-              : `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#059669;font-weight:900;font-size:12.5px;">⚡ 9,915 Deployed to CLSS (73.7% Cascade)</span><span style="color:#d97706;font-weight:800;font-size:11.5px;background:rgba(245,158,11,0.12);padding:2px 7px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">3,538 Non-Facilitating (Standby)</span></div><div style="font-size:10px;color:var(--text-muted);margin-top:3px;font-weight:600;">Aug: 3,387 (76.0%) • Sep: 3,320 (74.9%) • Nov: 3,208 (70.3%)</div>`;
-          } else {
-            kDoOffDesc.innerHTML = isHi 
-              ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#059669;font-weight:900;font-size:12.5px;">⚡ ${cycleDeployed.toLocaleString()} शैक्षिक संवाद में तैनात (${cycleDeployPct} कैस्केड${archCohortLabel})</span><span style="color:#d97706;font-weight:800;font-size:11.5px;background:rgba(245,158,11,0.12);padding:2px 7px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">${cycleNonFac.toLocaleString()} गैर-सुगमकर्ता (स्टैंडबाय)</span></div>`
-              : `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#059669;font-weight:900;font-size:12.5px;">⚡ ${cycleDeployed.toLocaleString()} Deployed to CLSS (${cycleDeployPct} Cascade${archCohortLabel})</span><span style="color:#d97706;font-weight:800;font-size:11.5px;background:rgba(245,158,11,0.12);padding:2px 7px;border-radius:4px;border:1px solid rgba(245,158,11,0.25);">${cycleNonFac.toLocaleString()} Non-Facilitating (Standby)</span></div>`;
-          }
-        }
+        if (kDoOffDesc) kDoOffDesc.innerText = isHi
+          ? `${cycleDeployed.toLocaleString()} CLSS में तैनात · ${cycleNonFac.toLocaleString()} स्टैंडबाय`
+          : `${cycleDeployed.toLocaleString()} Deployed to CLSS · ${cycleNonFac.toLocaleString()} Standby`;
       }
 
-      // 5. CARD 5: TRAINERS & OBSERVERS (LEADERSHIP ROLE)
-      if (kCadreLabel) kCadreLabel.innerText = isHi ? 'सुगमकर्ता एवं पर्यवेक्षक' : 'TRAINERS & OBSERVERS';
-
-      const card3El = document.querySelector('#tab-overview .bento-grid .bento-card:nth-child(3)') || document.getElementById('kpiTeachers')?.closest('.bento-card');
-      const card5El = document.querySelector('#tab-overview .bento-grid .bento-card:nth-child(5)') || document.getElementById('kpiCadre')?.closest('.bento-card');
-      
-      if (card3El) {
-        if (activeRole === 'Participant') {
-          card3El.style.borderColor = '#2563eb';
-          card3El.style.boxShadow = '0 0 0 2px rgba(37,99,235,0.25)';
+      // 7. CARD 7: OBSERVERS (Not Trainers)
+      const obsPrimary = (activeProgram === 'DO') ? doMonitors : clssMonitors;
+      const obsCovPct = dispClusters > 0 ? ((clssMonitors / dispClusters) * 100).toFixed(1) : '0.0';
+      if (kObsLabel) kObsLabel.innerText = isHi ? 'पर्यवेक्षक (OBSERVERS)' : 'OBSERVERS';
+      if (kObsBadge) kObsBadge.innerText = (activeProgram === 'DO')
+        ? (isHi ? 'DIET पर्यवेक्षक' : 'DIET Observers')
+        : `${obsCovPct}% ${isHi ? 'संकुल' : 'Clusters'}`;
+      if (kObsContainer) {
+        if (activeProgram === 'ALL') {
+          kObsContainer.innerHTML = `
+            <span id="kpiObservers">${clssMonitors.toLocaleString()}</span>
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;" id="kpiObserversDo">+ ${doMonitors.toLocaleString()} DO</span>
+          `;
         } else {
-          card3El.style.borderColor = '';
-          card3El.style.boxShadow = '';
+          kObsContainer.innerHTML = `<span id="kpiObservers">${obsPrimary.toLocaleString()}</span>`;
         }
       }
-      
-      if (card5El) {
-        if (activeRole === 'Facilitator' || activeRole === 'Observer') {
-          card5El.style.borderColor = activeRole === 'Facilitator' ? '#008aab' : '#4f46e5';
-          card5El.style.boxShadow = '0 0 0 2px rgba(0,138,171,0.25)';
+      animateValue('kpiObservers', 0, obsPrimary);
+      if (kObsDesc) {
+        if (activeProgram === 'DO') {
+          kObsDesc.innerText = isHi ? `${doMonitors.toLocaleString()} जिला उन्मुखीकरण पर्यवेक्षक` : `${doMonitors.toLocaleString()} DO Observers`;
+        } else if (activeProgram === 'CLSS') {
+          kObsDesc.innerText = isHi ? `${clssMonitors.toLocaleString()} संकुल मॉनिटर (${obsCovPct}% कवरेज)` : `${clssMonitors.toLocaleString()} CLSS Monitors (${obsCovPct}% coverage)`;
         } else {
-          card5El.style.borderColor = '';
-          card5El.style.boxShadow = '';
+          kObsDesc.innerText = isHi
+            ? `${clssMonitors.toLocaleString()} CLSS मॉनिटर · ${doMonitors.toLocaleString()} DO पर्यवेक्षक`
+            : `${clssMonitors.toLocaleString()} CLSS Monitors · ${doMonitors.toLocaleString()} DO Observers`;
         }
       }
-      const roleTot = (activeProgram === 'DO') ? (doFacilitators + doMonitors) : ((activeProgram === 'CLSS') ? (clssFacilitators + clssMonitors) : (clssFacilitators + doFacilitators + clssMonitors + doMonitors));
-      
-      if (kCadreRef) {
-        if (activeProgram === 'DO') kCadreRef.innerHTML = `[Ref: <em>${doFile} [Sheets: Facilitator & Monitor]</em> (${doFacilitators} Fac. + ${doMonitors} Observers)]`;
-        else if (activeProgram === 'CLSS') kCadreRef.innerHTML = `[Ref: <em>${clssFile} [Sheets: Facilitator & Monitor]</em> (${clssFacilitators.toLocaleString()} Fac. + ${clssMonitors.toLocaleString()} Observers • Same-Cycle Breakdown)]`;
-        else kCadreRef.innerHTML = `[Ref: <em>${bothFiles}</em> [Cluster & District Sheets: Facilitator & Monitor] (${(clssFacilitators + doFacilitators).toLocaleString()} Fac. + ${(clssMonitors + doMonitors).toLocaleString()} Mon.)]`;
-      }
+      if (kObsRef) kObsRef.innerHTML = `[Ref: <em>${activeProgram === 'DO' ? doFile : (activeProgram === 'CLSS' ? clssFile : 'CLSS & DO')} [Monitor]</em>]`;
 
-      const cycleOriented = isNov ? 3208 : (isSep ? 3320 : (isCons ? 9915 : 3387));
-      const cycleLocal = isNov ? 1408 : (isSep ? 1420 : (isCons ? 4255 : 1427));
-      const cycleOrientPct = isNov ? '69.5%' : (isSep ? '70.0%' : (isCons ? '70.0%' : '70.4%'));
-      const cycleMon = isNov ? 466 : (isSep ? 414 : (isCons ? 1457 : 577));
-
-      if (kCadreBadge) kCadreBadge.innerText = `${cycleOrientPct} DO-Trained`;
-      if (kCadreContainer) {
-        kCadreContainer.innerHTML = `
-          <div style="display: flex; align-items: baseline; gap: 4px;">
-            <span id="kpiCadre" style="font-size: 30px; font-weight: 800; color: var(--accent-purple);">${roleTot.toLocaleString()}</span>
-            <span style="font-size: 12px; color: var(--text-muted); font-weight: 700;">${isHi ? 'प्रशिक्षक व पर्यवेक्षक' : 'Facilitators & Monitors'}</span>
-          </div>
-          <span style="font-size: 20px; color: var(--border-hairline); margin: 0 4px;">|</span>
-          <div style="display: flex; align-items: baseline; gap: 4px;">
-            <span id="kpiUniqueCadreVal" style="font-size: 30px; font-weight: 800; color: #7c3aed;">${cycleOriented.toLocaleString()}</span>
-            <span style="font-size: 12px; color: #7c3aed; font-weight: 800;" id="kpiUniqueCadreSpan">${isHi ? 'डीओ-उन्मुख' : 'DO-Trained'}</span>
-          </div>
-        `;
-      }
-      animateValue('kpiCadre', 0, roleTot);
-      animateValue('kpiUniqueCadreVal', 0, cycleOriented);
-
-      if (kCadreDesc) {
-        kCadreDesc.style.display = 'block';
-        kCadreDesc.style.background = 'rgba(124, 58, 237, 0.08)';
-        kCadreDesc.style.border = '1px solid rgba(124, 58, 237, 0.28)';
-        kCadreDesc.style.borderLeft = '4px solid #7c3aed';
-        kCadreDesc.style.borderRadius = '6px';
-        kCadreDesc.style.padding = '8px 10px';
-        kCadreDesc.style.marginTop = '8px';
-        kCadreDesc.style.fontSize = '12px';
-        kCadreDesc.style.fontWeight = '800';
-        kCadreDesc.style.lineHeight = '1.4';
-        kCadreDesc.style.color = 'var(--text-primary)';
-
-        if (isCons) {
-          kCadreDesc.innerHTML = isHi 
-            ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#7c3aed;font-weight:900;font-size:12.5px;">👥 9,915 डीओ-उन्मुख (${cycleOrientPct})</span><span style="color:#0284c7;font-weight:800;font-size:11.5px;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">4,255 स्थानीय सुगमकर्ता • 1,457 पर्यवेक्षक</span></div>`
-            : `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#7c3aed;font-weight:900;font-size:12.5px;">👥 9,915 DO-Oriented (${cycleOrientPct})</span><span style="color:#0284c7;font-weight:800;font-size:11.5px;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">4,255 Local Facilitators • 1,457 Monitors</span></div>`;
-        } else {
-          kCadreDesc.innerHTML = isHi 
-            ? `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#7c3aed;font-weight:900;font-size:12.5px;">👥 ${cycleOriented.toLocaleString()} डीओ-उन्मुख (${cycleOrientPct})</span><span style="color:#0284c7;font-weight:800;font-size:11.5px;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">${cycleLocal.toLocaleString()} स्थानीय सुगमकर्ता • ${cycleMon.toLocaleString()} पर्यवेक्षक</span></div>`
-            : `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span style="color:#7c3aed;font-weight:900;font-size:12.5px;">👥 ${cycleOriented.toLocaleString()} DO-Oriented (${cycleOrientPct})</span><span style="color:#0284c7;font-weight:800;font-size:11.5px;background:rgba(2,132,199,0.1);padding:2px 7px;border-radius:4px;border:1px solid rgba(2,132,199,0.25);">${cycleLocal.toLocaleString()} Local Facilitators • ${cycleMon.toLocaleString()} Monitors</span></div>`;
-        }
-      }
-
-      // 6. CARD 6: TOTAL TEACHER UNIVERSE & SATURATION FUNNEL
+      // 8. CARD 8: TOTAL TEACHER UNIVERSE & SATURATION
       if (kUnivLabel) kUnivLabel.innerText = isHi ? ('कुल शिक्षक संख्या' + archCohortLabel) : ('TOTAL TEACHER UNIVERSE' + archCohortLabel.toUpperCase());
-      if (kUnivRef) kUnivRef.innerHTML = `[Ref: <em>Varg Wise Teacher Count.xlsx</em> | Teacher Total Teachers (Col D)]`;
-      
+      if (kUnivRef) kUnivRef.innerHTML = `[Ref: <em>Varg Wise Teacher Count.xlsx</em>]`;
       if (isCons) {
-        if (kUnivBadge) kUnivBadge.innerText = isHi ? `${netSatPct}% विशिष्ट शिक्षक कवरेज दर` : `${netSatPct}% Net Unique Saturation`;
-        if (kUnivContainer) {
-          kUnivContainer.innerHTML = `
-            <span id="kpiUniverse" style="font-size: 32px; font-weight: 800; color: var(--accent-amber);">${sumUniverse.toLocaleString()}</span>
-          `;
-        }
-        if (kUnivDesc) {
-          kUnivDesc.innerText = isHi 
-            ? `${netUniqueTeachers.toLocaleString()} विशिष्ट शिक्षक (${netSatPct}% पहुंच) • ${multiCycleRepeat.toLocaleString()} बहु-चक्र (52.9% प्रतिधारण) • ${freshIntake.toLocaleString()} नए शिक्षक • ${clssTeachers.toLocaleString()} कुल सकल (${grossSatPct}%)${archCohortLabel}`
-            : `${netUniqueTeachers.toLocaleString()} Net Unique Teachers (${netSatPct}% Reach) • ${multiCycleRepeat.toLocaleString()} Repeat (52.9% Retention) • ${freshIntake.toLocaleString()} Fresh Intake • ${clssTeachers.toLocaleString()} Gross Touchpoints (${grossSatPct}%)${archCohortLabel}`;
-        }
+        if (kUnivBadge) kUnivBadge.innerText = isHi ? `${netSatPct}% विशिष्ट पहुंच` : `${netSatPct}% Net Reach`;
+        if (kUnivContainer) kUnivContainer.innerHTML = `<span id="kpiUniverse">${sumUniverse.toLocaleString()}</span>`;
+        if (kUnivDesc) kUnivDesc.innerText = isHi
+          ? `${netUniqueTeachers.toLocaleString()} विशिष्ट (${netSatPct}%) · ${multiCycleRepeat.toLocaleString()} बहु-चक्र (52.9%)`
+          : `Varg-2 Base · ${netUniqueTeachers.toLocaleString()} Unique (${netSatPct}%)`;
       } else {
-        if (kUnivBadge) kUnivBadge.innerText = satPct + '% ' + (isHi ? 'शिक्षक कवरेज दर' : 'Teacher Coverage Rate');
-        if (kUnivContainer) {
-          kUnivContainer.innerHTML = `
-            <span id="kpiUniverse" style="font-size: 32px; font-weight: 800; color: var(--accent-amber);">${sumUniverse.toLocaleString()}</span>
-          `;
-        }
+        if (kUnivBadge) kUnivBadge.innerText = `${satPct}% ${isHi ? 'पहुंच' : 'Reach'}`;
+        if (kUnivContainer) kUnivContainer.innerHTML = `<span id="kpiUniverse">${sumUniverse.toLocaleString()}</span>`;
         animateValue('kpiUniverse', 0, sumUniverse);
-        if (kUnivDesc) {
-          kUnivDesc.innerText = isHi ? (sumUniverse.toLocaleString() + ' कुल कुल शिक्षक संख्या → ' + sumTarget.toLocaleString() + ' लक्षित (' + targetCovPct + '%) → ' + clssTeachers.toLocaleString() + ' उपस्थित (' + satPct + '% यूनिवर्स' + archCohortLabel + ')') : (sumUniverse.toLocaleString() + ' Total Middle School Teachers → ' + sumTarget.toLocaleString() + ' Target (' + targetCovPct + '%) → ' + clssTeachers.toLocaleString() + ' Attended (' + satPct + '% Universe' + archCohortLabel + ')');
-        }
+        if (kUnivDesc) kUnivDesc.innerText = isHi
+          ? `वर्ग-2 आधार · ${clssTeachers.toLocaleString()} उपस्थित (${satPct}%)`
+          : `Varg-2 Base · ${clssTeachers.toLocaleString()} Attended (${satPct}%)`;
       }
 
       if (typeof updateAllCitations === 'function') {
