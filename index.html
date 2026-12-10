@@ -3766,9 +3766,15 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <!-- Populated via JS based on selected district -->
 </select>
 </div>
-<div style="padding-top: 14px;">
+<div style="padding-top: 14px; display: flex; gap: 8px; flex-wrap: wrap;">
+<button class="btn-tactile" onclick="downloadDistrictClusterPDF()" style="font-size: 11.5px; padding: 7px 12px; background: #134791; color: #fff; border: 1px solid #134791; font-weight: 700;">
+                📄 Download District Briefing (PDF)
+              </button>
+<button class="btn-tactile" onclick="downloadDistrictClusterCSV()" style="font-size: 11.5px; padding: 7px 12px; background: rgba(5, 150, 105, 0.1); color: #047857; border: 1px solid rgba(5, 150, 105, 0.3); font-weight: 700;">
+                📊 Download Excel/CSV
+              </button>
 <button class="btn-tactile" onclick="document.getElementById('comparatorHeading')?.scrollIntoView({behavior: 'smooth'})" style="font-size: 11.5px; padding: 7px 12px; background: rgba(0, 138, 171, 0.08); color: var(--peepul-teal); border: 1px solid rgba(0, 138, 171, 0.3); font-weight: 700;">
-                ⚖️ Jump to Peer Comparator &amp; Chart ↓
+                ⚖️ Peer Comparator ↓
               </button>
 </div>
 </div>
@@ -11072,6 +11078,211 @@ Action Plan
       }
     }
     window.renderD360ClusterBreakdown = renderD360ClusterBreakdown;
+
+    function buildDistrictClusterDataset(distName) {
+      const raw = (window.CLUSTER_SUMMARY_DATA && window.CLUSTER_SUMMARY_DATA.rows) ? window.CLUSTER_SUMMARY_DATA.rows : [];
+      const rows = raw.filter(r => r[2] && r[2].toLowerCase().trim() === distName.toLowerCase().trim()).map(r => {
+        const augN = r[21] || 0, sepN = r[23] || 0, novN = r[25] || 0;
+        return {
+          code: r[0], name: r[1], district: r[2], block: r[3],
+          augExp: r[4], augAtt: r[5], augMon: r[6],
+          sepExp: r[7], sepAtt: r[8], sepMon: r[9],
+          novExp: r[10], novAtt: r[11], novMon: r[12],
+          unique: r[13],
+          augFac: r[14], augDoFac: r[15],
+          sepFac: r[16], sepDoFac: r[17],
+          novFac: r[18], novDoFac: r[19],
+          augPedOk: r[20] || 0, augN,
+          sepPedOk: r[22] || 0, sepN,
+          novPedOk: r[24] || 0, novN,
+          q220Ok: r[26] || 0, q219Ok: r[27] || 0, q218Ok: r[28] || 0,
+          augPed: augN > 0 ? Number(((r[20] || 0) / (3 * augN) * 100).toFixed(1)) : null,
+          sepPed: sepN > 0 ? Number(((r[22] || 0) / (3 * sepN) * 100).toFixed(1)) : null,
+          novPed: novN > 0 ? Number(((r[24] || 0) / (3 * novN) * 100).toFixed(1)) : null,
+          q220Pct: novN > 0 ? Number(((r[26] || 0) / novN * 100).toFixed(1)) : null,
+          q219Pct: novN > 0 ? Number(((r[27] || 0) / novN * 100).toFixed(1)) : null,
+          q218Pct: novN > 0 ? Number(((r[28] || 0) / novN * 100).toFixed(1)) : null
+        };
+      }).sort((a, b) => a.block.localeCompare(b.block) || a.name.localeCompare(b.name));
+      return rows;
+    }
+
+    function downloadDistrictClusterCSV() {
+      const distName = document.getElementById('d360Dropdown')?.value || window._lastD360District || 'Betul';
+      const rows = buildDistrictClusterDataset(distName);
+      if (!rows.length) { alert('No cluster data available for ' + distName); return; }
+      const p = (a, e) => e > 0 ? (a / e * 100).toFixed(1) : '0.0';
+      const headers = [
+        'Block','Cluster Code','Cluster Name',
+        'Aug Q72','Aug Att','Aug %','Aug Mon','Aug Pedagogy Avg % (Q95-97)','Aug Facilitators Who Attended DO',
+        'Sep Q72','Sep Att','Sep %','Sep Mon','Sep Pedagogy Avg % (Q177-179)','Sep Facilitators Who Attended DO',
+        'Nov Q72','Nov Att','Nov %','Nov Mon','Nov Pedagogy Avg % (Q218-220)','Nov Facilitators Who Attended DO',
+        'Nov vs Sep Delta','3-Cycle Unique','Nov Q220 Video (%)','Nov Q219 AI Prompt (%)','Nov Q218 AI Check (%)'
+      ];
+      const lines = [headers.join(',')];
+      const blocks = [...new Set(rows.map(r => r.block))].sort();
+      blocks.forEach(blk => {
+        const br = rows.filter(r => r.block === blk);
+        br.forEach(r => {
+          lines.push([
+            `"${r.block}"`, `"${r.code}"`, `"${r.name.replace(/"/g,'""')}"`,
+            r.augExp, r.augAtt, p(r.augAtt, r.augExp), r.augMon, r.augPed !== null ? r.augPed : '-', `${r.augDoFac}/${r.augFac}`,
+            r.sepExp, r.sepAtt, p(r.sepAtt, r.sepExp), r.sepMon, r.sepPed !== null ? r.sepPed : '-', `${r.sepDoFac}/${r.sepFac}`,
+            r.novExp, r.novAtt, p(r.novAtt, r.novExp), r.novMon, r.novPed !== null ? r.novPed : '-', `${r.novDoFac}/${r.novFac}`,
+            r.novAtt - r.sepAtt, r.unique,
+            r.q220Pct !== null ? r.q220Pct : '-', r.q219Pct !== null ? r.q219Pct : '-', r.q218Pct !== null ? r.q218Pct : '-'
+          ].join(','));
+        });
+        const sum = fn => br.reduce((acc, x) => acc + fn(x), 0);
+        const bAe = sum(x=>x.augExp), bAa = sum(x=>x.augAtt), bAm = sum(x=>x.augMon), bAn = sum(x=>x.augN), bAo = sum(x=>x.augPedOk);
+        const bSe = sum(x=>x.sepExp), bSa = sum(x=>x.sepAtt), bSm = sum(x=>x.sepMon), bSn = sum(x=>x.sepN), bSo = sum(x=>x.sepPedOk);
+        const bNe = sum(x=>x.novExp), bNa = sum(x=>x.novAtt), bNm = sum(x=>x.novMon), bNn = sum(x=>x.novN), bNo = sum(x=>x.novPedOk);
+        lines.push([
+          `"SUBTOTAL: ${blk}"`, `"${br.length} CRCs"`, '""',
+          bAe, bAa, p(bAa,bAe), bAm, bAn ? (bAo/(3*bAn)*100).toFixed(1) : '-', `${sum(x=>x.augDoFac)}/${sum(x=>x.augFac)}`,
+          bSe, bSa, p(bSa,bSe), bSm, bSn ? (bSo/(3*bSn)*100).toFixed(1) : '-', `${sum(x=>x.sepDoFac)}/${sum(x=>x.sepFac)}`,
+          bNe, bNa, p(bNa,bNe), bNm, bNn ? (bNo/(3*bNn)*100).toFixed(1) : '-', `${sum(x=>x.novDoFac)}/${sum(x=>x.novFac)}`,
+          bNa - bSa, sum(x=>x.unique),
+          bNn ? (sum(x=>x.q220Ok)/bNn*100).toFixed(1) : '-', bNn ? (sum(x=>x.q219Ok)/bNn*100).toFixed(1) : '-', bNn ? (sum(x=>x.q218Ok)/bNn*100).toFixed(1) : '-'
+        ].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${distName.replace(/\s+/g,'_')}_Cluster_Wise_Report_Aug_Sep_Nov_2026.csv`;
+      a.click();
+    }
+    window.downloadDistrictClusterCSV = downloadDistrictClusterCSV;
+
+    function downloadDistrictClusterPDF() {
+      const distName = document.getElementById('d360Dropdown')?.value || window._lastD360District || 'Betul';
+      const rows = buildDistrictClusterDataset(distName);
+      if (!rows.length) { alert('No cluster data available for ' + distName); return; }
+
+      const pct = (a, e) => e > 0 ? `${(a / e * 100).toFixed(1)}%` : '0.0%';
+      const sum = fn => rows.reduce((acc, x) => acc + fn(x), 0);
+      const tAe = sum(x=>x.augExp), tAa = sum(x=>x.augAtt), tAm = sum(x=>x.augMon), tAf = sum(x=>x.augFac), tAd = sum(x=>x.augDoFac), tAn = sum(x=>x.augN), tAo = sum(x=>x.augPedOk);
+      const tSe = sum(x=>x.sepExp), tSa = sum(x=>x.sepAtt), tSm = sum(x=>x.sepMon), tSf = sum(x=>x.sepFac), tSd = sum(x=>x.sepDoFac), tSn = sum(x=>x.sepN), tSo = sum(x=>x.sepPedOk);
+      const tNe = sum(x=>x.novExp), tNa = sum(x=>x.novAtt), tNm = sum(x=>x.novMon), tNf = sum(x=>x.novFac), tNd = sum(x=>x.novDoFac), tNn = sum(x=>x.novN), tNo = sum(x=>x.novPedOk);
+      const tAugPed = tAn ? (tAo/(3*tAn)*100).toFixed(1) : '0.0';
+      const tSepPed = tSn ? (tSo/(3*tSn)*100).toFixed(1) : '0.0';
+      const tNovPed = tNn ? (tNo/(3*tNn)*100).toFixed(1) : '0.0';
+      const cRow = (typeof cohortDistrictData !== 'undefined') ? cohortDistrictData.find(c => c.district.toLowerCase().trim() === distName.toLowerCase().trim()) : null;
+      const distUnique = cRow ? cRow.cumulative_unique : sum(x => x.unique);
+
+      const blocks = [...new Set(rows.map(r => r.block))].sort();
+      let bodyHtml = '';
+      let recRowsHtml = '';
+      blocks.forEach(blk => {
+        const br = rows.filter(r => r.block === blk);
+        const bsum = fn => br.reduce((acc, x) => acc + fn(x), 0);
+        bodyHtml += `<tr class="blk-hdr"><td colspan="20">विकासखंड: ${blk} (${br.length} संकुल)</td></tr>`;
+        br.forEach((r, idx) => {
+          const dAtt = r.novAtt - r.sepAtt;
+          const dCol = dAtt > 0 ? '#059669' : (dAtt < 0 ? '#dc2626' : '#475569');
+          bodyHtml += `<tr>
+            <td>${idx+1}</td><td class="mono">${r.code}</td><td class="left"><strong>${r.name}</strong></td>
+            <td>${r.augExp}</td><td>${r.augAtt} (${pct(r.augAtt,r.augExp)})</td><td>${r.augMon ? '✓ '+r.augMon : '—'}</td><td class="ped-col">${r.augPed !== null ? r.augPed+'%' : '—'}</td><td class="do-col">${r.augDoFac}/${r.augFac}</td>
+            <td>${r.sepExp}</td><td>${r.sepAtt} (${pct(r.sepAtt,r.sepExp)})</td><td>${r.sepMon ? '✓ '+r.sepMon : '—'}</td><td class="ped-col">${r.sepPed !== null ? r.sepPed+'%' : '—'}</td><td class="do-col">${r.sepDoFac}/${r.sepFac}</td>
+            <td>${r.novExp}</td><td><strong>${r.novAtt}</strong> (${pct(r.novAtt,r.novExp)})</td><td>${r.novMon ? '✓ '+r.novMon : '—'}</td><td class="ped-col ped-ok">${r.novPed !== null ? r.novPed+'%' : '—'}</td><td class="do-col">${r.novDoFac}/${r.novFac}</td>
+            <td style="color:${dCol};font-weight:700;">${dAtt>0?'+':''}${dAtt}</td><td><strong>${r.unique}</strong></td>
+          </tr>`;
+        });
+        const bAe=bsum(x=>x.augExp), bAa=bsum(x=>x.augAtt), bAm=bsum(x=>x.augMon), bAn=bsum(x=>x.augN), bAo=bsum(x=>x.augPedOk), bAf=bsum(x=>x.augFac), bAd=bsum(x=>x.augDoFac);
+        const bSe=bsum(x=>x.sepExp), bSa=bsum(x=>x.sepAtt), bSm=bsum(x=>x.sepMon), bSn=bsum(x=>x.sepN), bSo=bsum(x=>x.sepPedOk), bSf=bsum(x=>x.sepFac), bSd=bsum(x=>x.sepDoFac);
+        const bNe=bsum(x=>x.novExp), bNa=bsum(x=>x.novAtt), bNm=bsum(x=>x.novMon), bNn=bsum(x=>x.novN), bNo=bsum(x=>x.novPedOk), bNf=bsum(x=>x.novFac), bNd=bsum(x=>x.novDoFac);
+        const bAp = bAn ? (bAo/(3*bAn)*100).toFixed(1)+'%' : '—', bSp = bSn ? (bSo/(3*bSn)*100).toFixed(1)+'%' : '—', bNp = bNn ? (bNo/(3*bNn)*100).toFixed(1)+'%' : '—';
+        const bNovPct = bNe > 0 ? (bNa/bNe*100) : 0;
+        const bQ220 = bNn ? (bsum(x=>x.q220Ok)/bNn*100) : 0;
+        const bQ219 = bNn ? (bsum(x=>x.q219Ok)/bNn*100) : 0;
+        const bQ218 = bNn ? (bsum(x=>x.q218Ok)/bNn*100) : 0;
+        const bD = bNa - bSa;
+        bodyHtml += `<tr class="blk-sub">
+          <td colspan="3" class="left">उप-योग: ${blk} (${br.length} संकुल)</td>
+          <td>${bAe}</td><td>${bAa} (${pct(bAa,bAe)})</td><td>${bAm}</td><td>${bAp}</td><td>${bAd}/${bAf}</td>
+          <td>${bSe}</td><td>${bSa} (${pct(bSa,bSe)})</td><td>${bSm}</td><td>${bSp}</td><td>${bSd}/${bSf}</td>
+          <td>${bNe}</td><td>${bNa} (${pct(bNa,bNe)})</td><td>${bNm}</td><td>${bNp}</td><td>${bNd}/${bNf}</td>
+          <td>${bD>0?'+':''}${bD}</td><td>${bsum(x=>x.unique)}</td>
+        </tr>`;
+
+        const acts = [];
+        if (bNm === 0) acts.push('Send observers to 2+ clusters (0 monitoring forms in Nov)');
+        if (bNovPct < 35) acts.push(`Raise teacher attendance from ${bNovPct.toFixed(1)}% by sharing rosters 3 days prior`);
+        if (bNf > 0 && (bNd / bNf) < 0.75) acts.push(`Bring remaining ${bNf - bNd} facilitators into December DO`);
+        if (bQ220 < 50) acts.push(`Practice video pausing (${bQ220.toFixed(1)}%)`);
+        if (bQ219 < 50) acts.push(`Practice AI prompt writing (${bQ219.toFixed(1)}%)`);
+        if (bQ218 < 75) acts.push(`Review textbook verification (${bQ218.toFixed(1)}%)`);
+        if (!acts.length) acts.push('Maintain attendance, continue monitoring, and share strong cluster practices.');
+        recRowsHtml += `<tr>
+          <td class="left"><strong>${blk} (${br.length})</strong></td>
+          <td class="left">Nov Attendance: <strong>${bNa}/${bNe} (${bNovPct.toFixed(1)}%)</strong> · Pedagogy: <strong>${bNp}</strong> · DO Fac: <strong>${bNd}/${bNf}</strong> · Monitoring: <strong>${bNm}</strong></td>
+          <td class="left">${acts.join('; ')}.</td>
+        </tr>`;
+      });
+
+      const win = window.open('', '_blank', 'width=1200,height=820');
+      if (!win) { alert('Please allow pop-ups to open the printable PDF report.'); return; }
+      win.document.write(`<!DOCTYPE html><html lang="hi"><head><meta charset="utf-8"/><title>${distName} — Cluster-Wise Briefing</title>
+      <style>
+        @page { size: A4 landscape; margin: 8mm 6mm; }
+        body { font-family: "Nirmala UI","Segoe UI",sans-serif; color:#0f172a; font-size:9px; margin:0; }
+        .hdr { background:#134791; color:#fff; padding:9px 14px; border-radius:6px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+        .hdr h1 { font-size:14px; margin:0 0 2px 0; } .hdr p { font-size:9px; margin:0; opacity:0.9; }
+        .kpis { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-bottom:8px; }
+        .kpi { background:#f8fafc; border:1px solid #cbd5e1; border-top:3px solid #134791; border-radius:4px; padding:5px 8px; }
+        .kpi .lbl { font-size:8px; color:#475569; font-weight:700; text-transform:uppercase; }
+        .kpi .val { font-size:11.5px; font-weight:800; color:#0f172a; margin-top:2px; }
+        table { width:100%; border-collapse:collapse; font-size:7.4px; }
+        th, td { border:1px solid #cbd5e1; padding:2.5px 3px; text-align:center; }
+        thead th { background:#1e3a8a; color:#fff; font-weight:700; font-size:7.3px; }
+        .blk-hdr td { background:#e0f2fe; color:#0c4a6e; font-weight:800; text-align:left; padding:4px 6px; }
+        .blk-sub td { background:#f1f5f9; font-weight:800; }
+        .dist-tot td { background:#dbeafe; font-weight:900; font-size:8px; }
+        .left { text-align:left; } .mono { font-family:Consolas,monospace; font-size:7.2px; color:#475569; }
+        .ped-col { background:#f8fafc; font-weight:700; } .ped-ok { color:#047857; }
+        .do-col { background:#faf5ff; color:#6d28d9; font-weight:700; }
+      </style></head><body>
+      <div class="hdr">
+        <div><h1>जिलावार आंकड़े शैक्षिक संवाद : उपस्थिति, फीडबैक, अवलोकन एवं शिक्षण गुणवत्ता — ${distName.toUpperCase()}</h1>
+        <p>त्रि-चक्र संकुलवार रिपोर्ट: अगस्त, सितंबर एवं नवंबर 2026 • ${rows.length} संकुल • ${blocks.length} विकासखंड</p></div>
+        <div style="text-align:right;font-size:9px;"><strong>स्रोत:</strong> RSKMP पोर्टल (CLSS &amp; DO)<br/>अगस्त + सितंबर + नवंबर 2026</div>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="lbl">अगस्त (चक्र 1)</div><div class="val">${tAa.toLocaleString()} / ${tAe.toLocaleString()} (${pct(tAa,tAe)})</div></div>
+        <div class="kpi"><div class="lbl">सितंबर (चक्र 2)</div><div class="val">${tSa.toLocaleString()} / ${tSe.toLocaleString()} (${pct(tSa,tSe)})</div></div>
+        <div class="kpi"><div class="lbl">नवंबर (चक्र 3)</div><div class="val">${tNa.toLocaleString()} / ${tNe.toLocaleString()} (${pct(tNa,tNe)})</div></div>
+        <div class="kpi"><div class="lbl">3-चक्र कुल यूनिक शिक्षक</div><div class="val">${distUnique.toLocaleString()} शिक्षक</div></div>
+        <div class="kpi"><div class="lbl">नवंबर सहजकर्ता व अवलोकन</div><div class="val">${tNf} Fac (${tNd} DO) · ${tNm} Mon</div></div>
+        <div class="kpi"><div class="lbl">शिक्षण औसत (AUG / SEP / NOV)</div><div class="val">${tAugPed}% / ${tSepPed}% / ${tNovPed}%</div></div>
+      </div>
+      <table><thead>
+        <tr>
+          <th rowspan="2">#</th><th rowspan="2">संकुल कोड</th><th rowspan="2">संकुल का नाम</th>
+          <th colspan="5">अगस्त 2026</th><th colspan="5">सितंबर 2026</th><th colspan="5">नवंबर 2026</th>
+          <th rowspan="2">नवं-सित Δ</th><th rowspan="2">3-चक्र यूनिक</th>
+        </tr>
+        <tr>
+          <th>लक्ष्य</th><th>उपस्थिति (%)</th><th>अवलोकन</th><th>शिक्षण स्कोर (%)</th><th>Facilitators Who Attended DO</th>
+          <th>लक्ष्य</th><th>उपस्थिति (%)</th><th>अवलोकन</th><th>शिक्षण स्कोर (%)</th><th>Facilitators Who Attended DO</th>
+          <th>लक्ष्य</th><th>उपस्थिति (%)</th><th>अवलोकन</th><th>शिक्षण स्कोर (%)</th><th>Facilitators Who Attended DO</th>
+        </tr>
+      </thead><tbody>${bodyHtml}</tbody>
+      <tfoot><tr class="dist-tot">
+        <td colspan="3" class="left">${distName} जिला कुल योग (${rows.length} संकुल • ${blocks.length} ब्लॉक)</td>
+        <td>${tAe.toLocaleString()}</td><td>${tAa.toLocaleString()} (${pct(tAa,tAe)})</td><td>${tAm}</td><td>${tAugPed}%</td><td>${tAd}/${tAf}</td>
+        <td>${tSe.toLocaleString()}</td><td>${tSa.toLocaleString()} (${pct(tSa,tSe)})</td><td>${tSm}</td><td>${tSepPed}%</td><td>${tSd}/${tSf}</td>
+        <td>${tNe.toLocaleString()}</td><td>${tNa.toLocaleString()} (${pct(tNa,tNe)})</td><td>${tNm}</td><td>${tNovPed}%</td><td>${tNd}/${tNf}</td>
+        <td>${tNa-tSa>0?'+':''}${tNa-tSa}</td><td>${distUnique.toLocaleString()}</td>
+      </tr></tfoot></table>
+      <div style="page-break-before:always;">
+        <div class="hdr"><div><h1>${distName} District — Block-by-Block Recommendations</h1><p>Recommendations based on August, September, and November 2026 data (${rows.length} Clusters • ${blocks.length} Blocks)</p></div></div>
+        <table style="font-size:8.4px;"><thead><tr><th style="width:15%;">Block (Clusters)</th><th style="width:37%;">What the Numbers Show</th><th style="width:48%;">What to Do in December</th></tr></thead><tbody>${recRowsHtml}</tbody></table>
+      </div></body></html>`);
+      win.document.close();
+      win.focus();
+      setTimeout(() => win.print(), 350);
+    }
+    window.downloadDistrictClusterPDF = downloadDistrictClusterPDF;
 
     // Helper to match survey items against program and role filters
     function matchesSurveyFilter(s, prog, role) {

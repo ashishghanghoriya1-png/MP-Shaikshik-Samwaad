@@ -89,6 +89,11 @@ def main():
         }
         for cyc in ["AUG", "SEP", "NOV"]
     }
+    ped = {
+        "aug_n": defaultdict(int), "q95": defaultdict(int), "q96": defaultdict(int), "q97": defaultdict(int),
+        "sep_n": defaultdict(int), "q177": defaultdict(int), "q178": defaultdict(int), "q179": defaultdict(int),
+        "nov_n": defaultdict(int), "q220": defaultdict(int), "q219": defaultdict(int), "q218": defaultdict(int),
+    }
     cluster_unique_emp = defaultdict(set)
 
     for cyc in ["AUG", "SEP", "NOV"]:
@@ -105,6 +110,15 @@ def main():
         d_idx = hp.index("DistrictName")
         b_idx = hp.index("BlockName")
         e_idx = hp.index("EmployeeCode")
+        q95_i = hp.index("95") if cyc == "AUG" and "95" in hp else None
+        q96_i = hp.index("96") if cyc == "AUG" and "96" in hp else None
+        q97_i = hp.index("97") if cyc == "AUG" and "97" in hp else None
+        q177_i = hp.index("177") if cyc == "SEP" and "177" in hp else None
+        q178_i = hp.index("178") if cyc == "SEP" and "178" in hp else None
+        q179_i = hp.index("179") if cyc == "SEP" and "179" in hp else None
+        q220_i = hp.index("220") if cyc == "NOV" and "220" in hp else None
+        q219_i = hp.index("219") if cyc == "NOV" and "219" in hp else None
+        q218_i = hp.index("218") if cyc == "NOV" and "218" in hp else None
         for r in rows_p:
             cc = norm_code(r[c_idx])
             if not cc:
@@ -118,6 +132,21 @@ def main():
                     "block": str(r[b_idx] or "").strip().upper(),
                     "district": str(r[d_idx] or "").strip(),
                 }
+            if cyc == "AUG":
+                ped["aug_n"][cc] += 1
+                if q95_i is not None and "बच्चों को अधिक से अधिक गत" in str(r[q95_i] or ""): ped["q95"][cc] += 1
+                if q96_i is not None and "उसकी गलतियों को सीखने का" in str(r[q96_i] or ""): ped["q96"][cc] += 1
+                if q97_i is not None and "बच्चों को कक्षा की वास्तव" in str(r[q97_i] or ""): ped["q97"][cc] += 1
+            elif cyc == "SEP":
+                ped["sep_n"][cc] += 1
+                if q177_i is not None and "अनुभव कराना → चिंतन/प्रश्" in str(r[q177_i] or ""): ped["q177"][cc] += 1
+                if q178_i is not None and "विद्यार्थियों के अनुभवों" in str(r[q178_i] or ""): ped["q178"][cc] += 1
+                if q179_i is not None and "विद्यार्थियों के अनुभव और" in str(r[q179_i] or ""): ped["q179"][cc] += 1
+            elif cyc == "NOV":
+                ped["nov_n"][cc] += 1
+                if q220_i is not None and "वीडियो से पहले पूर्व अनुभ" in str(r[q220_i] or ""): ped["q220"][cc] += 1
+                if q219_i is not None and "शिक्षण योजना के घटक अनुसा" in str(r[q219_i] or ""): ped["q219"][cc] += 1
+                if q218_i is not None and "पाठयोजना मे लिखी जानकारी" in str(r[q218_i] or ""): ped["q218"][cc] += 1
 
         # Facilitator (Q72 expected + DO-trained match)
         ws_f = wb["Facilitator"]
@@ -191,6 +220,15 @@ def main():
             cyc_data["SEP"]["do_fac"][cc],
             cyc_data["NOV"]["fac"][cc],
             cyc_data["NOV"]["do_fac"][cc],
+            ped["q95"][cc] + ped["q96"][cc] + ped["q97"][cc],
+            ped["aug_n"][cc],
+            ped["q177"][cc] + ped["q178"][cc] + ped["q179"][cc],
+            ped["sep_n"][cc],
+            ped["q220"][cc] + ped["q219"][cc] + ped["q218"][cc],
+            ped["nov_n"][cc],
+            ped["q220"][cc],
+            ped["q219"][cc],
+            ped["q218"][cc],
         ])
 
     rows_out.sort(key=lambda r: (r[2].lower(), r[3].lower(), r[1].lower()))
@@ -205,6 +243,8 @@ def main():
             "augFac", "augDoFac",
             "sepFac", "sepDoFac",
             "novFac", "novDoFac",
+            "augPedOk", "augN", "sepPedOk", "sepN",
+            "novPedOk", "novN", "q220Ok", "q219Ok", "q218Ok",
         ],
         "count": len(rows_out),
         "rows": rows_out,
