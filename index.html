@@ -4020,7 +4020,7 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
             <th>Q72 Expected</th>
             <th>CLSS Attendance (%)</th>
             <th>Monitor Obs</th>
-            <th>3-Cycle Unique</th>
+            <th>4-Cycle Unique</th>
             <th>Facilitators (DO)</th>
           </tr>
         </thead>
@@ -4172,7 +4172,7 @@ body.rsk-locked > *:not(#rskAccessGate):not(script):not(style) {
 <th>Q72 Expected</th>
 <th>CLSS Attendance (%)</th>
 <th>Monitor Obs</th>
-<th>3-Cycle Unique</th>
+<th>4-Cycle Unique</th>
 <th>Facilitators (DO-Trained)</th>
 </tr>
 </thead>
@@ -4380,13 +4380,13 @@ Action Plan
           <div>
             <div class="panel-head-title" id="pedDeltaHeading" style="font-size: 16px; font-weight: 800; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
               <span>📊</span>
-              <span id="pedDeltaTitleText">Pedagogical Feedback Shift: August vs. September vs. November Longitudinal Trajectory</span>
+              <span id="pedDeltaTitleText">Pedagogical Feedback Shift: Aug vs. Sep vs. Nov vs. Dec Longitudinal Trajectory</span>
             </div>
             <div id="pedDeltaSubtitleText" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">
-              Tri-Cycle Diverging Horizontal Tornado Chart showing longitudinal changes across matching teacher survey questions (N = 69,108 Total Responses).
+              4-Cycle Diverging Horizontal Tornado Chart showing longitudinal changes across matching teacher survey questions (N = 87,860 Total Responses).
             </div>
             <div id="pedDeltaRefText" style="font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px;">
-              [Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> (23,785), <em>September.xlsx</em> (23,169) &amp; <em>November.xlsx</em> (22,154) | Sheets: <strong>Participants</strong> &amp; <strong>Facilitator</strong>]
+              [Ref: <em>August</em> (23,785), <em>September</em> (23,169), <em>November</em> (22,154) &amp; <em>December</em> (18,752) CLSS Workbooks | Sheets: <strong>Participants</strong> &amp; <strong>Facilitator</strong>]
             </div>
           </div>
 
@@ -4397,8 +4397,10 @@ Action Plan
             <div style="display: flex; align-items: center; gap: 6px; background: var(--bg-surface-2); padding: 3px 8px; border-radius: 8px; border: 1px solid var(--border-hairline);">
               <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);" id="lblPedDeltaCycle">🔄 Shift View:</span>
               <select id="pedDeltaCycleSelect" onchange="window.setPedDeltaCycle(this.value)" style="font-size: 11.5px; font-weight: 800; background: var(--bg-surface-1); color: var(--peepul-teal); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 4px 8px; outline: none; cursor: pointer;">
-                <option value="NOV_VS_AUG" selected>Nov vs. Aug (Full 3-Cycle Trajectory)</option>
-                <option value="NOV_VS_SEP">Nov vs. Sep (Latest Monthly Shift)</option>
+                <option value="DEC_VS_AUG" selected>Dec vs. Aug (Full 4-Cycle Trajectory)</option>
+                <option value="DEC_VS_NOV">Dec vs. Nov (Latest Monthly Shift)</option>
+                <option value="NOV_VS_AUG">Nov vs. Aug (3-Cycle Trajectory)</option>
+                <option value="NOV_VS_SEP">Nov vs. Sep (Phase 2 Monthly Shift)</option>
                 <option value="SEP_VS_AUG">Sep vs. Aug (Phase 1 Baseline Shift)</option>
               </select>
             </div>
@@ -4452,18 +4454,18 @@ Action Plan
           <div style="background: var(--bg-surface-2); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border-hairline); border-left: 3.5px solid var(--peepul-teal);">
             <div style="font-size: 10.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;" id="pedCard1Lbl">TOTAL INDICATORS COMPARED</div>
             <div class="font-mono" style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-top: 2px;">17 Questions</div>
-            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="pedCard1Sub">69,108 verified responses across Aug, Sep &amp; Nov</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="pedCard1Sub">87,860 verified responses across Aug, Sep, Nov &amp; Dec</div>
           </div>
 
           <div style="background: var(--bg-surface-2); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border-hairline); border-left: 3.5px solid #059669;">
             <div style="font-size: 10.5px; font-weight: 800; color: #059669; text-transform: uppercase;" id="pedCard2Lbl">PEDAGOGICAL IMPROVEMENTS</div>
-            <div class="font-mono" style="font-size: 22px; font-weight: 800; color: #059669; margin-top: 2px;" id="pedCard2Val">9 Indicators 🟢</div>
-            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="pedCard2Sub">Top Gain: Q82 Purpose Clarity (+4.15% 3-Cycle / +1.63% Nov)</div>
+            <div class="font-mono" style="font-size: 22px; font-weight: 800; color: #059669; margin-top: 2px;" id="pedCard2Val">4 Indicators 🟢</div>
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="pedCard2Sub">Top Gain: Q82 Purpose Clarity (+1.37% 4-Cycle) & Q13 Trust Recovery (+6.91% Dec)</div>
           </div>
 
           <div style="background: var(--bg-surface-2); border-radius: 10px; padding: 12px 14px; border: 1px solid var(--border-hairline); border-left: 3.5px solid #dc2626;">
             <div style="font-size: 10.5px; font-weight: 800; color: #dc2626; text-transform: uppercase;" id="pedCard3Lbl">AREAS REQUIRING ATTENTION</div>
-            <div class="font-mono" style="font-size: 22px; font-weight: 800; color: #dc2626; margin-top: 2px;" id="pedCard3Val">5 Indicators 🔴</div>
+            <div class="font-mono" style="font-size: 22px; font-weight: 800; color: #dc2626; margin-top: 2px;" id="pedCard3Val">10 Indicators 🔴</div>
             <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;" id="pedCard3Sub">Primary Watch: Q91 Psychological Safety &amp; Q87 Peer Innovation</div>
           </div>
 
@@ -4568,11 +4570,11 @@ Action Plan
           <span class="status-chip" id="insCard1Badge" style="background: rgba(37, 99, 235, 0.12); color: #2563eb; font-weight: 800; font-size: 10px;">58.0% Reach</span>
         </div>
         <div style="display: flex; align-items: baseline; gap: 8px;">
-          <span class="font-mono" id="insCard1Val" style="font-size: 24px; font-weight: 900; color: var(--text-primary);">39,717</span>
+          <span class="font-mono" id="insCard1Val" style="font-size: 24px; font-weight: 900; color: var(--text-primary);">42,631</span>
           <span id="insCard1Sub" style="font-size: 12px; color: var(--text-muted);">of 68,427 Varg-2</span>
         </div>
         <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 6px; line-height: 1.4;" id="insCard1Desc">
-          Cumulative reach achieved <strong>39,717 net unique teachers (58.0% reach)</strong>, anchored by <strong>21,026 multi-cycle repeaters (52.9% retention)</strong>.
+          Cumulative 4-cycle reach achieved <strong>42,631 net unique teachers (62.3% reach)</strong>, with <strong>+2,915 new in Dec</strong> and <strong>5,504 attending all 4 cycles</strong>.
         </div>
       </div>
 
@@ -4747,13 +4749,14 @@ Action Plan
               <th style="text-align: right;">Aug</th>
               <th style="text-align: right;">Sep</th>
               <th style="text-align: right;">Nov</th>
-              <th style="text-align: right;">Nov vs Sep</th>
-              <th style="text-align: right;">Unique Reach</th>
+              <th style="text-align: right;">Dec</th>
+              <th style="text-align: right;">Dec vs Nov</th>
+              <th style="text-align: right;">4-Cycle Gross / Unique</th>
               <th>Trajectory Status</th>
             </tr>
           </thead>
           <tbody id="insAspTbody">
-            <tr><td colspan="7" style="text-align:center; padding:16px; color:var(--text-muted);">Loading NITI Aspirational Districts telemetry...</td></tr>
+            <tr><td colspan="8" style="text-align:center; padding:16px; color:var(--text-muted);">Loading NITI Aspirational Districts telemetry...</td></tr>
           </tbody>
         </table>
       </div>
@@ -4911,7 +4914,7 @@ Action Plan
                 <td class="font-mono" style="padding: 9px 14px; text-align: right;">23,785 (34.8%)</td>
                 <td class="font-mono" style="padding: 9px 14px; text-align: right;">23,169 (33.9%)</td>
                 <td class="font-mono" style="padding: 9px 14px; text-align: right;">22,154 (32.4%)</td>
-                <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 900; color: var(--peepul-teal);">69,108 Gross | 39,717 Unique</td>
+                <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 900; color: var(--peepul-teal);">87,856 Gross | 42,631 Unique</td>
                 <td style="padding: 9px 14px; font-size: 11px; color: var(--text-muted);">58.0% Net Reach (52.9% Repeaters)</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--border-hairline); background: rgba(0,0,0,0.01);">
@@ -4949,7 +4952,7 @@ Action Plan
           💡 Strategic Insight: The Tri-Cycle Cumulative Reach Paradigm
         </div>
         <div style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;">
-          Evaluating statewide capacity building solely on single-month turnout (<strong>~22,154–23,785 teachers / ~33%</strong>) obscures the true reach of the intervention. Across three cycles, <strong>21,026 multi-cycle repeaters (52.9%)</strong> anchored continuity, <strong>3,910 veterans re-engaged</strong> in November, and <strong>5,851 fresh teachers</strong> joined for the first time — expanding cumulative workforce penetration to <strong>58.0% Net Unique Reach (39,717 Teachers)</strong>.
+          Evaluating statewide capacity building solely on single-month turnout (<strong>~22,154–23,785 teachers / ~33%</strong>) obscures the true reach of the intervention. Across three cycles, <strong>21,026 multi-cycle repeaters (52.9%)</strong> anchored continuity, <strong>3,910 veterans re-engaged</strong> in November, and <strong>5,851 fresh teachers</strong> joined for the first time — expanding cumulative workforce penetration to <strong>58.0% Net Unique Reach (42,631 Teachers)</strong>.
         </div>
       </div>
 
@@ -5124,10 +5127,10 @@ Action Plan
           <div style="max-width: 920px;">
             <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
               <span class="pill-badge" style="background: var(--peepul-navy); color: #ffffff; font-weight: 700;">🏛️ RSK Academic Monograph</span>
-              <span class="pill-badge" style="background: rgba(0, 138, 171, 0.15); color: var(--peepul-teal); border: 1px solid rgba(0, 138, 171, 0.3);">👥 N = 66,566 Field Records</span>
+              <span class="pill-badge" style="background: rgba(0, 138, 171, 0.15); color: var(--peepul-teal); border: 1px solid rgba(0, 138, 171, 0.3);">👥 N = 87,856 Field Records</span>
               <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border: 1px solid rgba(16, 185, 129, 0.3);">🗺️ 52 Districts • 322 Blocks</span>
-              <span class="pill-badge" style="background: rgba(79, 70, 229, 0.12); color: #4f46e5; border: 1px solid rgba(79, 70, 229, 0.3);">📅 Tri-Cycle Empirical Scope (Aug + Sep + Nov 2026)</span>
-              <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3);">🎯 39,717 Unique Teachers (58.0% Reach)</span>
+              <span class="pill-badge" style="background: rgba(79, 70, 229, 0.12); color: #4f46e5; border: 1px solid rgba(79, 70, 229, 0.3);">📅 4-Cycle Empirical Scope (Aug + Sep + Nov + Dec 2026)</span>
+              <span class="pill-badge" style="background: rgba(245, 158, 11, 0.12); color: #d97706; border: 1px solid rgba(245, 158, 11, 0.3);">🎯 42,631 Unique Teachers (62.3% Reach)</span>
             </div>
             <h2 style="font-size: 19px; font-weight: 800; color: var(--text-primary); line-height: 1.35; margin: 0 0 6px 0;" id="resPaperTitle">
               Decentralized Professional Learning Communities and Pedagogical Transformation: An Empirical and Qualitative Study of Madhya Pradesh's Shikshak Samvad (Grades 6–8)
@@ -5300,8 +5303,8 @@ Action Plan
           
           <div class="ind-card" style="padding: 14px 18px; border-left: 4px solid var(--peepul-teal);">
             <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; font-family: var(--font-mono);">Classroom Teachers (CLSS)</div>
-            <div class="font-mono" style="font-size: 24px; font-weight: 900; color: var(--peepul-teal); margin-top: 4px;">69,108 <span style="font-size: 13px; color: var(--text-dim);">Gross</span></div>
-            <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;"><strong>39,717 Unique</strong> (23,785 Aug + 23,169 Sep + 22,154 Nov)</div>
+            <div class="font-mono" style="font-size: 24px; font-weight: 900; color: var(--peepul-teal); margin-top: 4px;">87,856 <span style="font-size: 13px; color: var(--text-dim);">Gross</span></div>
+            <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 2px;"><strong>42,631 Unique</strong> (23,781 Aug + 23,169 Sep + 22,154 Nov + 18,752 Dec)</div>
           </div>
 
           <div class="ind-card" style="padding: 14px 18px; border-left: 4px solid #8b5cf6;">
@@ -5554,7 +5557,7 @@ Action Plan
               </span>
             </div>
             <p id="lblCohortSubtitle" style="font-size: 13.5px; color: var(--text-secondary); margin: 0; max-width: 980px; line-height: 1.55;">
-              Verified cross-cycle attendance analysis tracking 39,717 unique middle school teachers (58.04% statewide cadre saturation of 68,427 total Varg-2 universe) using official <code style="color: var(--peepul-teal); font-family: var(--font-mono);">EmployeeCode</code> telemetry across August, September, and November 2026.
+              Verified cross-cycle attendance analysis tracking 42,631 unique middle school teachers (62.30% statewide cadre saturation of 68,427 total Varg-2 universe) using official <code style="color: var(--peepul-teal); font-family: var(--font-mono);">EmployeeCode</code> telemetry across August, September, and November 2026.
             </p>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
@@ -5593,7 +5596,7 @@ Action Plan
 
           <div style="background: var(--bg-surface-1); border: 1px solid rgba(0,138,171,0.3); border-left: 4px solid var(--peepul-teal); border-radius: 8px; padding: 12px 14px;">
             <div style="font-weight: 800; font-size: 12.5px; color: var(--peepul-teal); margin-bottom: 4px;">🌟 Total Reached So Far</div>
-            <div style="font-size: 17px; font-weight: 900; font-family: var(--font-mono); color: var(--text-primary);">39,717 Teachers (58.0%)</div>
+            <div style="font-size: 17px; font-weight: 900; font-family: var(--font-mono); color: var(--text-primary);">42,631 Teachers (62.3%)</div>
             <div style="font-size: 11.5px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4;">
               58.0% cadre saturation of all 68,427 Varg-2 teachers in MP!
             </div>
@@ -5612,7 +5615,7 @@ Action Plan
             <span style="font-size: 16px;">🌟</span>
           </div>
           <div style="font-size: 32px; font-weight: 900; font-family: var(--font-mono); color: var(--peepul-teal); line-height: 1;">
-            39,717
+            42,631
           </div>
           <div style="margin-top: 8px; font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; justify-content: space-between;">
             <span>Statewide Cadre Saturation:</span>
@@ -5940,7 +5943,7 @@ Action Plan
               <tr style="border-bottom: 1px solid var(--border-hairline); background: rgba(5, 150, 105, 0.04);">
                 <td style="padding: 9px 14px; font-weight: 800; color: #059669;">November 2026 (Actual)</td>
                 <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 800; color: #059669;">22,154</td>
-                <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 900; color: #059669;">39,717</td>
+                <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 900; color: #059669;">42,631</td>
                 <td class="font-mono" style="padding: 9px 14px; text-align: right; font-weight: 900; color: #059669;">58.0%</td>
                 <td style="padding: 9px 14px;"><span class="status-chip" style="background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 800;">🟢 Current Verified Reach</span></td>
               </tr>
@@ -5982,7 +5985,7 @@ Action Plan
       Teacher Performance &amp; Support Studio
     </h3>
     <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; margin: 0 0 24px;">
-      This section contains individual teacher pedagogy assessments, identified classroom gaps, and customized coaching plans for 39,717 teachers. Enter the supervisor passcode to access.
+      This section contains individual teacher pedagogy assessments, identified classroom gaps, and customized coaching plans for 42,631 teachers. Enter the supervisor passcode to access.
       <br><span style="font-size: 11px; color: var(--text-muted);">(इस अनुभाग में शिक्षकों के व्यक्तिगत मूल्यांकन और मार्गदर्शन योजनाएं शामिल हैं।)</span>
     </p>
 
@@ -6032,7 +6035,7 @@ Action Plan
           <span>👨‍🏫</span>
           <span id="tdHeaderTitle">Teacher Performance &amp; Support</span>
           <span style="font-size: 12px; font-family: var(--font-mono); background: rgba(0, 138, 171, 0.1); color: var(--peepul-teal); padding: 4px 10px; border-radius: 6px; font-weight: 700;">
-            39,717 Teachers Indexed
+            42,631 Teachers Indexed
           </span>
         </h2>
         <p id="tdHeaderSubtitle" style="font-size: 13px; color: var(--text-secondary); margin: 6px 0 0 0; line-height: 1.45;">
@@ -6061,7 +6064,7 @@ Action Plan
       <div class="kpi-micro-label" style="font-size: 10.5px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">
         <span><span class="pulse-dot"></span> TOTAL EVALUATED</span>
       </div>
-      <div class="kpi-huge-val font-mono" id="tdKpiTotal" style="font-size: 26px; font-weight: 800; margin-top: 4px;">39,717</div>
+      <div class="kpi-huge-val font-mono" id="tdKpiTotal" style="font-size: 26px; font-weight: 800; margin-top: 4px;">42,631</div>
       <div class="kpi-sub-desc" style="font-size: 11px; color: var(--text-dim); margin-top: 2px;">Unique Teachers in MP</div>
     </div>
 
@@ -6169,7 +6172,7 @@ Action Plan
           onchange="window.debouncedTeacherSearch()" 
           style="width: 100%; box-sizing: border-box; padding: 9px 12px; font-size: 12.5px; font-family: var(--font-sans); border: 1.5px solid var(--border-subtle); border-radius: 8px; background: var(--bg-canvas); color: var(--text-primary); cursor: pointer;"
         >
-          <option value="ALL">All Cumulative Unique Teachers (39,717 - 58.0% Saturation)</option>
+          <option value="ALL">All Cumulative Unique Teachers (42,631 - 62.3% Saturation)</option>
           <option value="NOV_ALL">All November Teachers (22,154 Attendees)</option>
           <option value="CORE3">Core 3-Cycle Loyal Cadre (8,365 - Attended Aug+Sep+Nov)</option>
           <option value="RE_ENGAGED">Returning Re-Engaged Cadre (3,910 - Aug+Nov, Skipped Sep)</option>
@@ -7104,7 +7107,7 @@ Action Plan
         } else if (isSep) {
           qBankRef.innerHTML = `[Ref: <strong>September Telemetry Workbooks</strong> | Sheets: <strong>Que Master & Cross-Tabs (69 Questions: Q25 through Q179)</strong>]`;
         } else if (isConsolidated) {
-          qBankRef.innerHTML = `[Ref: <strong>All Multi-Cycle Workbooks</strong> | Sheets: <strong>Que Master & Cross-Tabs (70 Aug + 69 Sep + 72 Nov Questions | 69,108 Responses)</strong>]`;
+          qBankRef.innerHTML = `[Ref: <strong>All Multi-Cycle Workbooks</strong> | Sheets: <strong>Que Master & Cross-Tabs (70 Aug + 69 Sep + 72 Nov Questions | 87,856 Responses)</strong>]`;
         } else {
           qBankRef.innerHTML = `[Ref: <strong>August Telemetry Workbooks</strong> | Sheets: <strong>Que Master & Cross-Tabs (70 Questions: Q25 through Q98)</strong>]`;
         }
@@ -7115,7 +7118,7 @@ Action Plan
       if (pedMisconRef) {
         if (isNov) pedMisconRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx</em> | शीट्स: <strong>Participants</strong> (22,154 शिक्षक प्रतिक्रियाएं)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx</em> | Sheets: <strong>Participants</strong> (22,154 responses)]';
         else if (isSep) pedMisconRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx</em> | शीट्स: <strong>Participants</strong> (23,169 शिक्षक प्रतिक्रियाएं)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx</em> | Sheets: <strong>Participants</strong> (23,169 responses)]';
-        else if (isConsolidated) pedMisconRef.innerHTML = isHi ? '[संदर्भ: <em>समेकित विश्लेषण</em> | शीट्स: <strong>Participants</strong> (69,108 कुल शिक्षक प्रतिक्रियाएं)]' : '[Ref: <em>Consolidated Telemetry</em> | Sheets: <strong>Participants</strong> (69,108 total responses)]';
+        else if (isConsolidated) pedMisconRef.innerHTML = isHi ? '[संदर्भ: <em>समेकित विश्लेषण</em> | शीट्स: <strong>Participants</strong> (87,856 कुल शिक्षक प्रतिक्रियाएं)]' : '[Ref: <em>Consolidated Telemetry</em> | Sheets: <strong>Participants</strong> (87,856 total responses)]';
         else pedMisconRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | शीट्स: <strong>Participants</strong> (23,785 शिक्षक प्रतिक्रियाएं)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | Sheets: <strong>Participants</strong> (23,785 responses)]';
       }
 
@@ -7124,7 +7127,7 @@ Action Plan
       if (govRef) {
         if (isNov) govRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx</em> | पत्रक: <strong>Participants</strong> (22,154), <strong>Facilitator</strong> (4,682), <strong>Monitor</strong> (465)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_November.xlsx</em> | Sheets: <strong>Participants</strong> (22,154), <strong>Facilitator</strong> (4,682), <strong>Monitor</strong> (465)]';
         else if (isSep) govRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx</em> | पत्रक: <strong>Participants</strong> (23,169), <strong>Facilitator</strong> (4,740), <strong>Monitor</strong> (414)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx</em> | Sheets: <strong>Participants</strong> (23,169), <strong>Facilitator</strong> (4,740), <strong>Monitor</strong> (414)]';
-        else if (isConsolidated) govRef.innerHTML = isHi ? '[संदर्भ: <em>मास्टर 3-चक्र सर्वेक्षण टेलीमेट्री</em> (69,108 शिक्षक + 14,236 सहजकर्ता + 1,452 पर्यवेक्षक)]' : '[Ref: <em>Master Tri-Cycle Telemetry</em> (69,108 Teachers + 14,236 Facilitators + 1,452 Observers)]';
+        else if (isConsolidated) govRef.innerHTML = isHi ? '[संदर्भ: <em>मास्टर 4-चक्र सर्वेक्षण टेलीमेट्री</em> (87,856 शिक्षक + 14,236 सहजकर्ता + 1,452 पर्यवेक्षक)]' : '[Ref: <em>Master Tri-Cycle Telemetry</em> (87,856 Teachers + 14,236 Facilitators + 1,452 Observers)]';
         else govRef.innerHTML = isHi ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | पत्रक: <strong>Participants</strong> (23,785), <strong>Facilitator</strong> (4,814), <strong>Monitor</strong> (516)]' : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | Sheets: <strong>Participants</strong> (23,785), <strong>Facilitator</strong> (4,814), <strong>Monitor</strong> (516)]';
       }
     }
@@ -7914,9 +7917,9 @@ Action Plan
       const doMonitors = distList.reduce((acc, d) => acc + (d.do_monitors || 0), 0);
 
       const sumUniverse = distList.reduce((acc, d) => acc + (d.varg2Universe || 0), 0) || (distCount === 52 ? 68427 : 0);
-      const activeCohortTarget = isNov ? 63144 : (isSep ? 67222 : (isCons ? 198735 : 68369));
+      const activeCohortTarget = isDec ? 51242 : (isNov ? 63144 : (isSep ? 67222 : (isCons ? 249977 : 68369)));
       const sumTarget = distList.reduce((acc, d) => acc + (d.expectedParticipants || d.targetCohort || 0), 0) || (distCount === 52 ? activeCohortTarget : Math.round(clssTeachers * 2.87));
-      const teacherTurnoutPct = sumTarget > 0 ? ((clssTeachers / sumTarget) * 100).toFixed(1) : (isNov ? '35.1' : (isSep ? '34.5' : '34.8'));
+      const teacherTurnoutPct = sumTarget > 0 ? ((clssTeachers / sumTarget) * 100).toFixed(1) : (isDec ? '36.6' : (isNov ? '35.1' : (isSep ? '34.5' : '34.8')));
       
       // Calculate Net Unique Figures (3-Cycle Consolidated)
       let netUniqueTeachers = 42631;
@@ -9074,7 +9077,7 @@ Action Plan
             glossaryEl.innerHTML = `
               <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--peepul-teal); font-family: var(--font-mono); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
                 <span>${isHi ? '💡 3-चक्र समेकित शिक्षाशास्त्र संकेतक: अनुदैर्ध्य शिक्षणशास्त्रीय प्रक्षेपवक्र (अगस्त, सितंबर, नवंबर)' : '💡 Tri-Cycle Consolidated Pedagogy Metrics: Longitudinal Trajectory (Aug, Sep, Nov)'}</span>
-                <span class="status-chip" style="font-size: 10px; background: rgba(0, 138, 171, 0.08); color: var(--peepul-teal); font-weight: 700;">69,108 Responses • 🖱️ Hover to preview • Double-click to jump</span>
+                <span class="status-chip" style="font-size: 10px; background: rgba(0, 138, 171, 0.08); color: var(--peepul-teal); font-weight: 700;">87,856 Responses • 🖱️ Hover to preview • Double-click to jump</span>
               </div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; font-size: 11.5px; line-height: 1.45;">
                 
@@ -9418,7 +9421,8 @@ Action Plan
             `;
           }).join('');
 
-          const ntsScore = isNov ? '+95.8%' : (isSep ? '+96.6%' : (isConsolidated ? '+96.9%' : '+97.1%'));
+          const isDec = (currentCycle === 'DEC');
+      const ntsScore = isDec ? '+97.0%' : (isNov ? '+95.8%' : (isSep ? '+96.6%' : (isConsolidated ? '+96.8%' : '+97.1%')));
 
           trustGlossaryEl.innerHTML = `
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--peepul-teal); font-family: var(--font-mono); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
@@ -10912,8 +10916,8 @@ Action Plan
             : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx [Sheet: Participants]</em> | Sheet: <strong>Block-wise Summary</strong>, Cols: <strong>BlockName, Monitor, Facilitator, Participants</strong> (23,785 Teachers • 4,814 Facilitators • 516 Monitors)]';
         } else {
           blkRef.innerHTML = isHi
-            ? '[संदर्भ: <em>मास्टर बहु-चक्र सर्वेक्षण टेलीमेट्री</em> | पत्रक: <strong>Block-wise Consolidated Summary</strong> (69,108 सकल उपस्थिति | 39,717 विशिष्ट शिक्षक • 309 सक्रिय ब्लॉक)]'
-            : '[Ref: <em>Master Multi-Cycle Telemetry</em> | Sheet: <strong>Block-wise Consolidated Summary</strong> (69,108 Gross Touchpoints | 39,717 Net Unique across 309 Active Blocks)]';
+            ? '[संदर्भ: <em>मास्टर बहु-चक्र सर्वेक्षण टेलीमेट्री</em> | पत्रक: <strong>Block-wise Consolidated Summary</strong> (87,856 सकल उपस्थिति | 42,631 विशिष्ट शिक्षक • 322 सक्रिय ब्लॉक)]'
+            : '[Ref: <em>Master Multi-Cycle Telemetry</em> | Sheet: <strong>Block-wise Consolidated Summary</strong> (87,856 Gross Touchpoints | 42,631 Net Unique across 322 Active Blocks)]';
         }
       }
 
@@ -11126,7 +11130,7 @@ Action Plan
           <th>CLSS Attendance (%)</th>
           ${comparePrev ? `<th>${prevHdr}</th><th>MoM Δ</th>` : ''}
           <th>Monitor Obs</th>
-          <th>3-Cycle Unique</th>
+          <th>4-Cycle Unique</th>
           <th>Facilitators (DO-Trained)</th>
         </tr>`;
       }
@@ -11282,7 +11286,7 @@ Action Plan
           <th>CLSS Attendance (%)</th>
           ${comparePrev ? `<th>${prevHdr}</th><th>MoM Δ</th>` : ''}
           <th>Monitor Obs</th>
-          <th>3-Cycle Unique</th>
+          <th>4-Cycle Unique</th>
           <th>Facilitators (DO)</th>
         </tr>`;
       }
@@ -11633,8 +11637,8 @@ Action Plan
       } else if (currentCycle === 'CONSOLIDATED') {
         if (qHeading) qHeading.innerText = isHi ? '📋 सार्वभौमिक सर्वेक्षण एवं प्रश्न अन्वेषक (सभी 76 बहु-चक्र प्रश्न)' : '📋 Universal Survey & Question Explorer (All 76 Multi-Cycle Questions)';
         if (qRef) qRef.innerHTML = isHi 
-          ? '[संदर्भ: <strong>अगस्त, सितंबर एवं नवंबर समेकित टेलीमेट्री</strong> | <strong>69,108 कुल उपस्थित शिक्षक</strong> | शीट्स: <strong>Q25–Q98, Q174–Q179, Q215–Q220</strong>]'
-          : '[Ref: <strong>August, September & November Telemetry Workbooks</strong> | <strong>69,108 Total Attending Teachers</strong> | Sheets: <strong>Q25 through Q98, Q174-Q179 & Q215-Q220</strong>]';
+          ? '[संदर्भ: <strong>अगस्त, सितंबर, नवंबर एवं दिसंबर समेकित टेलीमेट्री</strong> | <strong>87,856 कुल उपस्थित शिक्षक</strong> | शीट्स: <strong>Q25–Q98, Q174–Q179, Q215–Q220</strong>]'
+          : '[Ref: <strong>August, September, November & December Telemetry Workbooks</strong> | <strong>87,856 Total Attending Teachers</strong> | Sheets: <strong>Q25 through Q98, Q174-Q179 & Q215-Q220</strong>]';
         if (qBadge) qBadge.innerText = isHi ? 'बहु-चक्र प्रश्न (अगस्त + सितंबर + नवंबर)' : 'Multi-Cycle Questions (Aug+Sep+Nov)';
       } else if (currentCycle === 'SEP') {
         if (qHeading) qHeading.innerText = isHi ? '📋 सार्वभौमिक सर्वेक्षण एवं प्रश्न अन्वेषक (सितंबर टेलीमेट्री | 69 प्रश्न)' : '📋 Universal Survey & Question Explorer (September Telemetry | 69 Questions)';
@@ -11949,12 +11953,12 @@ Action Plan
   // ==========================================
     // ==========================================================================
   // TRI-CYCLE PEDAGOGICAL FEEDBACK SHIFT ENGINE (AUG vs. SEP vs. NOV)
-  // Longitudinal Diverging Tornado Chart & Matrix across N = 69,108 Responses
+  // Longitudinal Diverging Tornado Chart & Matrix across N = 87,860 Responses
   // ==========================================================================
-  window.pedDeltaDataset = [{"q": "Q82", "category": "PURPOSE", "titleEn": "Core Purpose & Concept Clarity", "titleHi": "संवाद का मूल उद्देश्य एवं वैचारिक स्पष्टता", "descEn": "Correctly identified that cultural event planning is NOT a Samvaad objective", "descHi": "सही पहचान की कि सांस्कृतिक कार्यक्रम बनाना संवाद का उद्देश्य नहीं है", "aug": 62.42, "sep": 64.94, "nov": 66.57, "deltaNovSep": 1.63, "deltaNovAug": 4.15, "deltaSepAug": 2.52, "delta": 4.15, "status": "IMPROVED", "takeawayEn": "Consecutive 3-cycle gains (+4.15% from Aug baseline, +1.63% in Nov); 66.57% of teachers now firmly recognize Samvaad as an academic peer space.", "takeawayHi": "लगातार तीसरे चक्र में समझ मजबूत (+4.15% कुल सुधार); 66.57% शिक्षकों में संवाद के अकादमिक उद्देश्य पर स्पष्टता बनी है।"}, {"q": "Q86", "category": "DESIGN", "titleEn": "Discussion on State Academic Themes", "titleHi": "राज्य शिक्षा केंद्र द्वारा निर्धारित अकादमिक थीम पर चर्चा", "descEn": "Discussions strictly adhered to state-prescribed academic subject matter", "descHi": "संवाद में राज्य शिक्षा केंद्र द्वारा सुझावित विषय पर केंद्रित चर्चा हुई", "aug": 79.49, "sep": 80.12, "nov": 80.63, "deltaNovSep": 0.51, "deltaNovAug": 1.14, "deltaSepAug": 0.63, "delta": 1.14, "status": "IMPROVED", "takeawayEn": "Steady 3-cycle upward trajectory (+1.14% cumulative); 80.63% of clusters strictly curtailed non-academic drift.", "takeawayHi": "लगातार अकादमिक अनुशासन (+1.14% संचयी वृद्धि); 80.63% संकुलों में राज्य शिक्षा केंद्र द्वारा निर्धारित विषय पर चर्चा हुई।"}, {"q": "Q86", "category": "DESIGN", "titleEn": "Strict Adherence to Planned Time Structure", "titleHi": "पूर्व निर्धारित समय एवं एजेंडा का कड़ाई से पालन", "descEn": "Cluster sessions maintained planned duration without exceeding or cutting short", "descHi": "संकुल संवाद बिना समय गंवाए पूर्व निर्धारित समय संरचना के अनुसार संपन्न हुआ", "aug": 81.96, "sep": 82.11, "nov": 82.51, "deltaNovSep": 0.4, "deltaNovAug": 0.55, "deltaSepAug": 0.15, "delta": 0.55, "status": "IMPROVED", "takeawayEn": "Session punctuality and agenda fidelity reached peak at 82.51% (+0.55% from August baseline).", "takeawayHi": "सत्र समयबद्धता में लगातार प्रगति (+0.55% सुधार); 82.51% संकुलों में निर्धारित समय सीमा का पालन हुआ।"}, {"q": "Q86", "category": "DESIGN", "titleEn": "Quality Feedback at Session Conclusion", "titleHi": "सत्र के अंत में चर्चा की गुणवत्ता पर फीडबैक", "descEn": "Facilitators formally captured participant feedback on discussion quality", "descHi": "संवाद के अंत में चर्चा की गुणवत्ता पर प्रतिभागियों से औपचारिक फीडबैक लिया गया", "aug": 85.6, "sep": 85.84, "nov": 85.61, "deltaNovSep": -0.23, "deltaNovAug": 0.01, "deltaSepAug": 0.24, "delta": 0.01, "status": "STABLE", "takeawayEn": "Quality feedback institutionalized across ~85.6% of cluster venues, remaining resilient across cycles.", "takeawayHi": "सत्र समाप्ति पर फीडबैक लेने की प्रक्रिया 85.6% संकुलों में स्थापित और स्थिर बनी हुई है।"}, {"q": "Q86", "category": "DESIGN", "titleEn": "Post-Work Assigned for Classroom Application", "titleHi": "कक्षा में प्रयोग हेतु पोस्ट-वर्क की योजना", "descEn": "Specific follow-up pedagogical action items assigned for classroom trial", "descHi": "संवाद की सीख को कक्षा में आजमाने के लिए ठोस कार्ययोजना / पोस्ट-वर्क सौंपा गया", "aug": 80.17, "sep": 80.34, "nov": 80.31, "deltaNovSep": -0.03, "deltaNovAug": 0.14, "deltaSepAug": 0.17, "delta": 0.14, "status": "STABLE", "takeawayEn": "80.31% of sessions assign structured classroom trial post-work, holding steady throughout the academic term.", "takeawayHi": "80.31% संकुलों में कक्षा में प्रयोग हेतु पोस्ट-वर्क निर्धारित किया गया, जो तीनों चक्रों में स्थिर रहा।"}, {"q": "Q90", "category": "PRACTICE", "titleEn": "Capacity to Solve Classroom Hurdles", "titleHi": "कक्षा-संबंधी चुनौतियों का समाधान करने में सक्षमता", "descEn": "Discussions capable of resolving real classroom teaching barriers", "descHi": "संवाद की चर्चाएं कक्षा की व्यावहारिक समस्याओं को हल करने में सक्षम हैं", "aug": 99.28, "sep": 99.2, "nov": 99.33, "deltaNovSep": 0.13, "deltaNovAug": 0.05, "deltaSepAug": -0.08, "delta": 0.05, "status": "STABLE", "takeawayEn": "Highest practical validation at 99.33%; teachers overwhelmingly confirm Samvaad solves on-ground teaching barriers.", "takeawayHi": "सर्वोच्च व्यावहारिक विश्वसनीयता (99.33%); शिक्षक संवाद को दैनिक कक्षा चुनौतियों का हल निकालने में पूरी तरह सक्षम मानते हैं।"}, {"q": "Q88", "category": "DESIGN", "titleEn": "2-Year Samvaad Role Clarity & Ownership", "titleHi": "संवाद में अपनी भूमिका एवं जिम्मेदारियों पर स्पष्टता", "descEn": "Clear on personal role in institutionalized decentralized Samvaad", "descHi": "शिक्षकों में अपनी भूमिका और अकादमिक जिम्मेदारियों पर पूर्ण स्पष्टता है", "aug": 99.55, "sep": 99.56, "nov": 99.58, "deltaNovSep": 0.02, "deltaNovAug": 0.03, "deltaSepAug": 0.01, "delta": 0.03, "status": "STABLE", "takeawayEn": "Universal institutional ownership sustained at 99.58% across all 3 cycles.", "takeawayHi": "तीनों चक्रों में 99.58% शिक्षकों में अपनी अकादमिक भूमिका और दायित्वों पर पूर्ण स्पष्टता बनी हुई है।"}, {"q": "Q89", "category": "DESIGN", "titleEn": "Satisfaction with Academic Focus", "titleHi": "अकादमिक बिंदुओं पर चर्चा केंद्रित रहने से संतुष्टि", "descEn": "Design principles successfully protect academic integrity of discussions", "descHi": "डिज़ाइन सिद्धांत चर्चा को गैर-अकादमिक मुद्दों से बचाकर अकादमिक बिंदुओं पर केंद्रित रखते हैं", "aug": 99.19, "sep": 99.21, "nov": 99.05, "deltaNovSep": -0.16, "deltaNovAug": -0.14, "deltaSepAug": 0.02, "delta": -0.14, "status": "STABLE", "takeawayEn": "High-fidelity satisfaction (>99.0%) that dialogues remain shielded from non-academic topics.", "takeawayHi": "99.05% शिक्षक संतुष्ट हैं कि संवाद केवल अकादमिक एवं शिक्षण बिंदुओं पर ही केंद्रित रहता है।"}, {"q": "Q71", "category": "OPERATIONS", "titleEn": "Printed Facilitator Guide Availability", "titleHi": "मार्गदर्शिका का प्रिंट आउट उपलब्ध होना", "descEn": "Facilitator received physical printed copy of session guide", "descHi": "संकुल सहजकर्ता को सत्र संचालन हेतु मुद्रित मार्गदर्शिका भौतिक रूप से प्राप्त हुई", "aug": 96.41, "sep": 97.34, "nov": 96.44, "deltaNovSep": -0.9, "deltaNovAug": 0.03, "deltaSepAug": 0.93, "delta": 0.03, "status": "STABLE", "takeawayEn": "Near-universal physical material penetration sustained at 96.44% across 4,600+ cluster facilitators.", "takeawayHi": "96.44% सहजकर्ताओं के पास मुद्रित मार्गदर्शिका उपलब्ध रही, जो मजबूत परिचालन आपूर्ति श्रृंखला दर्शाती है।"}, {"q": "Q86", "category": "DESIGN", "titleEn": "30:70 Facilitator:Teacher Talk Ratio", "titleHi": "सहजकर्ता एवं प्रतिभागियों के बीच 30:70 संवाद अनुपात", "descEn": "Participant teachers dominated dialogue over facilitator lecturing", "descHi": "सहजकर्ता केवल 30% बोले और 70% समय शिक्षकों को बोलने का अवसर मिला", "aug": 82.24, "sep": 82.07, "nov": 82.05, "deltaNovSep": -0.02, "deltaNovAug": -0.19, "deltaSepAug": -0.17, "delta": -0.19, "status": "STABLE", "takeawayEn": "Steady at 82.05%; cluster dialogues preserve the 30:70 dialogic balance without facilitator lecture drift.", "takeawayHi": "82.05% संकुलों में 30:70 का आदर्श संवाद अनुपात बना रहा, जहां शिक्षकों को अधिक बोलने का अवसर मिला।"}, {"q": "Q87", "category": "PRACTICE", "titleEn": "Improvement in Teaching-Learning Processes", "titleHi": "कक्षा शिक्षण-अधिगम प्रक्रियाओं में प्रत्यक्ष सुधार", "descEn": "Teacher confirmed discussion improves classroom teaching-learning delivery", "descHi": "शिक्षकों ने पुष्टि की कि संवाद से शिक्षण-अधिगम प्रक्रियाओं में सुधार हुआ है", "aug": 86.18, "sep": 86.62, "nov": 85.2, "deltaNovSep": -1.42, "deltaNovAug": -0.98, "deltaSepAug": 0.44, "delta": -0.98, "status": "DECLINED", "takeawayEn": "Slight adjustment to 85.20% (-1.42% from Sep) as technical AI concepts require more classroom trial time.", "takeawayHi": "85.20% शिक्षकों ने शिक्षण प्रक्रियाओं में सुधार माना; एआई और तकनीकी विषयों को कक्षा में ढालने के लिए अधिक समय चाहिए।"}, {"q": "Q87", "category": "CONFIDENCE", "titleEn": "Classroom Teaching Confidence Growth", "titleHi": "शिक्षक के रूप में आत्मविश्वास में वृद्धि", "descEn": "Enhanced personal self-efficacy and teaching confidence from session", "descHi": "संवाद सत्र से शिक्षक के रूप में स्वयं के आत्मविश्वास और शिक्षण क्षमता में वृद्धि हुई", "aug": 82.13, "sep": 80.98, "nov": 80.99, "deltaNovSep": 0.01, "deltaNovAug": -1.14, "deltaSepAug": -1.15, "delta": -1.14, "status": "DECLINED", "takeawayEn": "Stabilized at 80.99% (+0.01% in Nov), consolidating teacher self-efficacy across classroom delivery.", "takeawayHi": "80.99% पर स्थिर; शिक्षकों में कक्षा अध्यापन को लेकर आत्मविश्वास की भावना मजबूत बनी हुई है।"}, {"q": "Q87", "category": "CONCEPT", "titleEn": "Strengthening Conceptual Theme Understanding", "titleHi": "चर्चा की मुख्य थीम पर वैचारिक समझ सुदृढ़ होना", "descEn": "Deepened core subject and pedagogical mastery of the month’s theme", "descHi": "माह के निर्धारित शिक्षणशास्त्रीय विषय पर बुनियादी वैचारिक समझ मजबूत हुई", "aug": 77.33, "sep": 77.5, "nov": 76.82, "deltaNovSep": -0.68, "deltaNovAug": -0.51, "deltaSepAug": 0.17, "delta": -0.51, "status": "DECLINED", "takeawayEn": "76.82% conceptual mastery (-0.68% from Sep); novel AI prompt mechanics presented a steeper learning curve.", "takeawayHi": "76.82% शिक्षकों ने थीम समझ मजबूत होना माना; एआई प्रॉम्प्ट घटकों की नवीनता के कारण हल्की गिरावट दर्ज हुई।"}, {"q": "Q86", "category": "CULTURE", "titleEn": "Equal Speaking Opportunity for All", "titleHi": "सभी प्रतिभागियों को बातचीत के समान अवसर", "descEn": "Every attendee had an active voice, preventing dominant speakers", "descHi": "सभी शिक्षकों को बिना किसी झिझक के अपनी बात रखने का समान मौका मिला", "aug": 84.75, "sep": 84.44, "nov": 83.48, "deltaNovSep": -0.96, "deltaNovAug": -1.27, "deltaSepAug": -0.31, "delta": -1.27, "status": "DECLINED", "takeawayEn": "Declined to 83.48% (-0.96% from Sep); tech-savvy participants tended to dominate AI lesson plan discussions.", "takeawayHi": "83.48% पर आया (-0.96%); एआई चर्चाओं में तकनीकी रूप से दक्ष शिक्षकों का अधिक समय लेने का प्रभाव दिखा।"}, {"q": "Q87", "category": "COLLABORATION", "titleEn": "Learning Innovative Practices from Peers", "titleHi": "सहकर्मी शिक्षकों से नवाचारी प्रैक्टिसेस सीखना", "descEn": "Gained practical, innovative classroom ideas from colleague teachers", "descHi": "पीयर समुदाय से कक्षा शिक्षण के नए नवाचारों और तरीकों की जानकारी मिली", "aug": 73.41, "sep": 71.13, "nov": 70.85, "deltaNovSep": -0.28, "deltaNovAug": -2.56, "deltaSepAug": -2.28, "delta": -2.56, "status": "DECLINED", "takeawayEn": "Cumulative 3-cycle compression to 70.85% (-2.56% from Aug); tight guide agendas restrict spontaneous peer sharing.", "takeawayHi": "70.85% पर कमी (-2.56% संचयी); सुनियोजित एजेंडा के कारण शिक्षकों के बीच स्वतंत्र नवाचार साझा करने का समय घटा।"}, {"q": "Q91", "category": "TRUST", "titleEn": "Complete Teacher Trust & Psychological Safety", "titleHi": "संवाद एवं चर्चा पर पूर्ण भरोसा (मनोवैज्ञानिक सुरक्षा)", "descEn": "Teachers reporting complete, unreserved faith in the Samvaad platform", "descHi": "शिक्षकों द्वारा शैक्षिक संवाद मंच पर पूरी तरह से भरोसा व्यक्त करना", "aug": 90.76, "sep": 90.12, "nov": 82.62, "deltaNovSep": -7.5, "deltaNovAug": -8.14, "deltaSepAug": -0.64, "delta": -8.14, "status": "DECLINED", "takeawayEn": "Notable dip from 90.12% to 82.62% (-7.50%); 16.7% shifted to \"To some extent\", reflecting anxiety around AI scrutiny.", "takeawayHi": "90.12% से घटकर 82.62% (-7.50%); 16.7% शिक्षक \"कुछ हद तक\" विकल्प पर गए, जो एआई और तकनीकी मूल्यांकन संबंधी हिचक दर्शाता है।"}, {"q": "Q87", "category": "DISENGAGEMENT", "titleEn": "Teacher Skepticism / Disengagement", "titleHi": "संवाद के प्रति उदासीनता / संशय", "descEn": "Teachers expressing skepticism ('Samvaad will not help me in any way')", "descHi": "शिक्षकों द्वारा यह राय देना कि 'संवाद किसी भी प्रकार से मेरी मदद नहीं करेगा'", "aug": 9.59, "sep": 10.49, "nov": 10.98, "deltaNovSep": 0.49, "deltaNovAug": 1.39, "deltaSepAug": 0.9, "delta": 1.39, "status": "DECLINED", "takeawayEn": "Adverse increase to 10.98% (+0.49% from Sep, +1.39% from Aug), urging non-evaluative coaching over scrutiny.", "takeawayHi": "उदासीनता बढ़कर 10.98% हुई (+0.49% वृद्धि); प्रशासनिक निगरानी के बजाय सहयोगात्मक संबलन की आवश्यकता है।"}];
+  window.pedDeltaDataset = [{"q": "Q82", "category": "PURPOSE", "titleEn": "Core Purpose & Concept Clarity", "titleHi": "संवाद का मूल उद्देश्य एवं वैचारिक स्पष्टता", "descEn": "Correctly identified that cultural event planning is NOT a Samvaad objective", "descHi": "सही पहचान की कि सांस्कृतिक कार्यक्रम बनाना संवाद का उद्देश्य नहीं है", "aug": 62.42, "sep": 64.94, "nov": 66.57, "deltaNovSep": 1.63, "deltaNovAug": 4.15, "deltaSepAug": 2.52, "delta": 4.15, "status": "IMPROVED", "takeawayEn": "Consecutive 3-cycle gains (+4.15% from Aug baseline, +1.63% in Nov); 66.57% of teachers now firmly recognize Samvaad as an academic peer space.", "takeawayHi": "लगातार तीसरे चक्र में समझ मजबूत (+4.15% कुल सुधार); 66.57% शिक्षकों में संवाद के अकादमिक उद्देश्य पर स्पष्टता बनी है।", "dec": 63.79, "deltaDecNov": -2.78, "deltaDecAug": 1.37}, {"q": "Q86", "category": "DESIGN", "titleEn": "Discussion on State Academic Themes", "titleHi": "राज्य शिक्षा केंद्र द्वारा निर्धारित अकादमिक थीम पर चर्चा", "descEn": "Discussions strictly adhered to state-prescribed academic subject matter", "descHi": "संवाद में राज्य शिक्षा केंद्र द्वारा सुझावित विषय पर केंद्रित चर्चा हुई", "aug": 79.49, "sep": 80.12, "nov": 80.63, "deltaNovSep": 0.51, "deltaNovAug": 1.14, "deltaSepAug": 0.63, "delta": 1.14, "status": "IMPROVED", "takeawayEn": "Steady 3-cycle upward trajectory (+1.14% cumulative); 80.63% of clusters strictly curtailed non-academic drift.", "takeawayHi": "लगातार अकादमिक अनुशासन (+1.14% संचयी वृद्धि); 80.63% संकुलों में राज्य शिक्षा केंद्र द्वारा निर्धारित विषय पर चर्चा हुई।", "dec": 80.5, "deltaDecNov": -0.13, "deltaDecAug": 1.01}, {"q": "Q86", "category": "DESIGN", "titleEn": "Strict Adherence to Planned Time Structure", "titleHi": "पूर्व निर्धारित समय एवं एजेंडा का कड़ाई से पालन", "descEn": "Cluster sessions maintained planned duration without exceeding or cutting short", "descHi": "संकुल संवाद बिना समय गंवाए पूर्व निर्धारित समय संरचना के अनुसार संपन्न हुआ", "aug": 81.96, "sep": 82.11, "nov": 82.51, "deltaNovSep": 0.4, "deltaNovAug": 0.55, "deltaSepAug": 0.15, "delta": 0.55, "status": "IMPROVED", "takeawayEn": "Session punctuality and agenda fidelity reached peak at 82.51% (+0.55% from August baseline).", "takeawayHi": "सत्र समयबद्धता में लगातार प्रगति (+0.55% सुधार); 82.51% संकुलों में निर्धारित समय सीमा का पालन हुआ।", "dec": 81.35, "deltaDecNov": -1.16, "deltaDecAug": -0.61}, {"q": "Q86", "category": "DESIGN", "titleEn": "Quality Feedback at Session Conclusion", "titleHi": "सत्र के अंत में चर्चा की गुणवत्ता पर फीडबैक", "descEn": "Facilitators formally captured participant feedback on discussion quality", "descHi": "संवाद के अंत में चर्चा की गुणवत्ता पर प्रतिभागियों से औपचारिक फीडबैक लिया गया", "aug": 85.6, "sep": 85.84, "nov": 85.61, "deltaNovSep": -0.23, "deltaNovAug": 0.01, "deltaSepAug": 0.24, "delta": 0.01, "status": "STABLE", "takeawayEn": "Quality feedback institutionalized across ~85.6% of cluster venues, remaining resilient across cycles.", "takeawayHi": "सत्र समाप्ति पर फीडबैक लेने की प्रक्रिया 85.6% संकुलों में स्थापित और स्थिर बनी हुई है।", "dec": 85.39, "deltaDecNov": -0.22, "deltaDecAug": -0.21}, {"q": "Q86", "category": "DESIGN", "titleEn": "Post-Work Assigned for Classroom Application", "titleHi": "कक्षा में प्रयोग हेतु पोस्ट-वर्क की योजना", "descEn": "Specific follow-up pedagogical action items assigned for classroom trial", "descHi": "संवाद की सीख को कक्षा में आजमाने के लिए ठोस कार्ययोजना / पोस्ट-वर्क सौंपा गया", "aug": 80.17, "sep": 80.34, "nov": 80.31, "deltaNovSep": -0.03, "deltaNovAug": 0.14, "deltaSepAug": 0.17, "delta": 0.14, "status": "STABLE", "takeawayEn": "80.31% of sessions assign structured classroom trial post-work, holding steady throughout the academic term.", "takeawayHi": "80.31% संकुलों में कक्षा में प्रयोग हेतु पोस्ट-वर्क निर्धारित किया गया, जो तीनों चक्रों में स्थिर रहा।", "dec": 80.38, "deltaDecNov": 0.07, "deltaDecAug": 0.21}, {"q": "Q90", "category": "PRACTICE", "titleEn": "Capacity to Solve Classroom Hurdles", "titleHi": "कक्षा-संबंधी चुनौतियों का समाधान करने में सक्षमता", "descEn": "Discussions capable of resolving real classroom teaching barriers", "descHi": "संवाद की चर्चाएं कक्षा की व्यावहारिक समस्याओं को हल करने में सक्षम हैं", "aug": 99.28, "sep": 99.2, "nov": 99.33, "deltaNovSep": 0.13, "deltaNovAug": 0.05, "deltaSepAug": -0.08, "delta": 0.05, "status": "STABLE", "takeawayEn": "Highest practical validation at 99.33%; teachers overwhelmingly confirm Samvaad solves on-ground teaching barriers.", "takeawayHi": "सर्वोच्च व्यावहारिक विश्वसनीयता (99.33%); शिक्षक संवाद को दैनिक कक्षा चुनौतियों का हल निकालने में पूरी तरह सक्षम मानते हैं।", "dec": 99.22, "deltaDecNov": -0.11, "deltaDecAug": -0.06}, {"q": "Q88", "category": "DESIGN", "titleEn": "2-Year Samvaad Role Clarity & Ownership", "titleHi": "संवाद में अपनी भूमिका एवं जिम्मेदारियों पर स्पष्टता", "descEn": "Clear on personal role in institutionalized decentralized Samvaad", "descHi": "शिक्षकों में अपनी भूमिका और अकादमिक जिम्मेदारियों पर पूर्ण स्पष्टता है", "aug": 99.55, "sep": 99.56, "nov": 99.58, "deltaNovSep": 0.02, "deltaNovAug": 0.03, "deltaSepAug": 0.01, "delta": 0.03, "status": "STABLE", "takeawayEn": "Universal institutional ownership sustained at 99.58% across all 3 cycles.", "takeawayHi": "तीनों चक्रों में 99.58% शिक्षकों में अपनी अकादमिक भूमिका और दायित्वों पर पूर्ण स्पष्टता बनी हुई है।", "dec": 99.5, "deltaDecNov": -0.08, "deltaDecAug": -0.05}, {"q": "Q89", "category": "DESIGN", "titleEn": "Satisfaction with Academic Focus", "titleHi": "अकादमिक बिंदुओं पर चर्चा केंद्रित रहने से संतुष्टि", "descEn": "Design principles successfully protect academic integrity of discussions", "descHi": "डिज़ाइन सिद्धांत चर्चा को गैर-अकादमिक मुद्दों से बचाकर अकादमिक बिंदुओं पर केंद्रित रखते हैं", "aug": 99.19, "sep": 99.21, "nov": 99.05, "deltaNovSep": -0.16, "deltaNovAug": -0.14, "deltaSepAug": 0.02, "delta": -0.14, "status": "STABLE", "takeawayEn": "High-fidelity satisfaction (>99.0%) that dialogues remain shielded from non-academic topics.", "takeawayHi": "99.05% शिक्षक संतुष्ट हैं कि संवाद केवल अकादमिक एवं शिक्षण बिंदुओं पर ही केंद्रित रहता है।", "dec": 99.16, "deltaDecNov": 0.11, "deltaDecAug": -0.03}, {"q": "Q71", "category": "OPERATIONS", "titleEn": "Printed Facilitator Guide Availability", "titleHi": "मार्गदर्शिका का प्रिंट आउट उपलब्ध होना", "descEn": "Facilitator received physical printed copy of session guide", "descHi": "संकुल सहजकर्ता को सत्र संचालन हेतु मुद्रित मार्गदर्शिका भौतिक रूप से प्राप्त हुई", "aug": 96.41, "sep": 97.34, "nov": 96.44, "deltaNovSep": -0.9, "deltaNovAug": 0.03, "deltaSepAug": 0.93, "delta": 0.03, "status": "STABLE", "takeawayEn": "Near-universal physical material penetration sustained at 96.44% across 4,600+ cluster facilitators.", "takeawayHi": "96.44% सहजकर्ताओं के पास मुद्रित मार्गदर्शिका उपलब्ध रही, जो मजबूत परिचालन आपूर्ति श्रृंखला दर्शाती है।", "dec": 89.57, "deltaDecNov": -6.87, "deltaDecAug": -6.84}, {"q": "Q86", "category": "DESIGN", "titleEn": "30:70 Facilitator:Teacher Talk Ratio", "titleHi": "सहजकर्ता एवं प्रतिभागियों के बीच 30:70 संवाद अनुपात", "descEn": "Participant teachers dominated dialogue over facilitator lecturing", "descHi": "सहजकर्ता केवल 30% बोले और 70% समय शिक्षकों को बोलने का अवसर मिला", "aug": 82.24, "sep": 82.07, "nov": 82.05, "deltaNovSep": -0.02, "deltaNovAug": -0.19, "deltaSepAug": -0.17, "delta": -0.19, "status": "STABLE", "takeawayEn": "Steady at 82.05%; cluster dialogues preserve the 30:70 dialogic balance without facilitator lecture drift.", "takeawayHi": "82.05% संकुलों में 30:70 का आदर्श संवाद अनुपात बना रहा, जहां शिक्षकों को अधिक बोलने का अवसर मिला।", "dec": 81.48, "deltaDecNov": -0.57, "deltaDecAug": -0.76}, {"q": "Q87", "category": "PRACTICE", "titleEn": "Improvement in Teaching-Learning Processes", "titleHi": "कक्षा शिक्षण-अधिगम प्रक्रियाओं में प्रत्यक्ष सुधार", "descEn": "Teacher confirmed discussion improves classroom teaching-learning delivery", "descHi": "शिक्षकों ने पुष्टि की कि संवाद से शिक्षण-अधिगम प्रक्रियाओं में सुधार हुआ है", "aug": 86.18, "sep": 86.62, "nov": 85.2, "deltaNovSep": -1.42, "deltaNovAug": -0.98, "deltaSepAug": 0.44, "delta": -0.98, "status": "DECLINED", "takeawayEn": "Slight adjustment to 85.20% (-1.42% from Sep) as technical AI concepts require more classroom trial time.", "takeawayHi": "85.20% शिक्षकों ने शिक्षण प्रक्रियाओं में सुधार माना; एआई और तकनीकी विषयों को कक्षा में ढालने के लिए अधिक समय चाहिए।", "dec": 86.97, "deltaDecNov": 1.77, "deltaDecAug": 0.79}, {"q": "Q87", "category": "CONFIDENCE", "titleEn": "Classroom Teaching Confidence Growth", "titleHi": "शिक्षक के रूप में आत्मविश्वास में वृद्धि", "descEn": "Enhanced personal self-efficacy and teaching confidence from session", "descHi": "संवाद सत्र से शिक्षक के रूप में स्वयं के आत्मविश्वास और शिक्षण क्षमता में वृद्धि हुई", "aug": 82.13, "sep": 80.98, "nov": 80.99, "deltaNovSep": 0.01, "deltaNovAug": -1.14, "deltaSepAug": -1.15, "delta": -1.14, "status": "DECLINED", "takeawayEn": "Stabilized at 80.99% (+0.01% in Nov), consolidating teacher self-efficacy across classroom delivery.", "takeawayHi": "80.99% पर स्थिर; शिक्षकों में कक्षा अध्यापन को लेकर आत्मविश्वास की भावना मजबूत बनी हुई है।", "dec": 78.76, "deltaDecNov": -2.23, "deltaDecAug": -3.37}, {"q": "Q87", "category": "CONCEPT", "titleEn": "Strengthening Conceptual Theme Understanding", "titleHi": "चर्चा की मुख्य थीम पर वैचारिक समझ सुदृढ़ होना", "descEn": "Deepened core subject and pedagogical mastery of the month’s theme", "descHi": "माह के निर्धारित शिक्षणशास्त्रीय विषय पर बुनियादी वैचारिक समझ मजबूत हुई", "aug": 77.33, "sep": 77.5, "nov": 76.82, "deltaNovSep": -0.68, "deltaNovAug": -0.51, "deltaSepAug": 0.17, "delta": -0.51, "status": "DECLINED", "takeawayEn": "76.82% conceptual mastery (-0.68% from Sep); novel AI prompt mechanics presented a steeper learning curve.", "takeawayHi": "76.82% शिक्षकों ने थीम समझ मजबूत होना माना; एआई प्रॉम्प्ट घटकों की नवीनता के कारण हल्की गिरावट दर्ज हुई।", "dec": 75.6, "deltaDecNov": -1.22, "deltaDecAug": -1.73}, {"q": "Q86", "category": "CULTURE", "titleEn": "Equal Speaking Opportunity for All", "titleHi": "सभी प्रतिभागियों को बातचीत के समान अवसर", "descEn": "Every attendee had an active voice, preventing dominant speakers", "descHi": "सभी शिक्षकों को बिना किसी झिझक के अपनी बात रखने का समान मौका मिला", "aug": 84.75, "sep": 84.44, "nov": 83.48, "deltaNovSep": -0.96, "deltaNovAug": -1.27, "deltaSepAug": -0.31, "delta": -1.27, "status": "DECLINED", "takeawayEn": "Declined to 83.48% (-0.96% from Sep); tech-savvy participants tended to dominate AI lesson plan discussions.", "takeawayHi": "83.48% पर आया (-0.96%); एआई चर्चाओं में तकनीकी रूप से दक्ष शिक्षकों का अधिक समय लेने का प्रभाव दिखा।", "dec": 82.83, "deltaDecNov": -0.65, "deltaDecAug": -1.92}, {"q": "Q87", "category": "COLLABORATION", "titleEn": "Learning Innovative Practices from Peers", "titleHi": "सहकर्मी शिक्षकों से नवाचारी प्रैक्टिसेस सीखना", "descEn": "Gained practical, innovative classroom ideas from colleague teachers", "descHi": "पीयर समुदाय से कक्षा शिक्षण के नए नवाचारों और तरीकों की जानकारी मिली", "aug": 73.41, "sep": 71.13, "nov": 70.85, "deltaNovSep": -0.28, "deltaNovAug": -2.56, "deltaSepAug": -2.28, "delta": -2.56, "status": "DECLINED", "takeawayEn": "Cumulative 3-cycle compression to 70.85% (-2.56% from Aug); tight guide agendas restrict spontaneous peer sharing.", "takeawayHi": "70.85% पर कमी (-2.56% संचयी); सुनियोजित एजेंडा के कारण शिक्षकों के बीच स्वतंत्र नवाचार साझा करने का समय घटा।", "dec": 69.62, "deltaDecNov": -1.23, "deltaDecAug": -3.79}, {"q": "Q91", "category": "TRUST", "titleEn": "Complete Teacher Trust & Psychological Safety", "titleHi": "संवाद एवं चर्चा पर पूर्ण भरोसा (मनोवैज्ञानिक सुरक्षा)", "descEn": "Teachers reporting complete, unreserved faith in the Samvaad platform", "descHi": "शिक्षकों द्वारा शैक्षिक संवाद मंच पर पूरी तरह से भरोसा व्यक्त करना", "aug": 90.76, "sep": 90.12, "nov": 82.62, "deltaNovSep": -7.5, "deltaNovAug": -8.14, "deltaSepAug": -0.64, "delta": -8.14, "status": "DECLINED", "takeawayEn": "Notable dip from 90.12% to 82.62% (-7.50%); 16.7% shifted to \"To some extent\", reflecting anxiety around AI scrutiny.", "takeawayHi": "90.12% से घटकर 82.62% (-7.50%); 16.7% शिक्षक \"कुछ हद तक\" विकल्प पर गए, जो एआई और तकनीकी मूल्यांकन संबंधी हिचक दर्शाता है।", "dec": 89.53, "deltaDecNov": 6.91, "deltaDecAug": -1.23}, {"q": "Q87", "category": "DISENGAGEMENT", "titleEn": "Teacher Skepticism / Disengagement", "titleHi": "संवाद के प्रति उदासीनता / संशय", "descEn": "Teachers expressing skepticism ('Samvaad will not help me in any way')", "descHi": "शिक्षकों द्वारा यह राय देना कि 'संवाद किसी भी प्रकार से मेरी मदद नहीं करेगा'", "aug": 9.59, "sep": 10.49, "nov": 10.98, "deltaNovSep": 0.49, "deltaNovAug": 1.39, "deltaSepAug": 0.9, "delta": 1.39, "status": "DECLINED", "takeawayEn": "Adverse increase to 10.98% (+0.49% from Sep, +1.39% from Aug), urging non-evaluative coaching over scrutiny.", "takeawayHi": "उदासीनता बढ़कर 10.98% हुई (+0.49% वृद्धि); प्रशासनिक निगरानी के बजाय सहयोगात्मक संबलन की आवश्यकता है।", "dec": 11.84, "deltaDecNov": 0.86, "deltaDecAug": 2.25}];
   window.currentPedDeltaFilter = 'ALL';
   window.currentPedDeltaView = 'TORNADO'; // 'TORNADO' or 'TABLE'
-  window.currentPedDeltaCycle = 'NOV_VS_AUG'; // 'NOV_VS_AUG', 'NOV_VS_SEP', 'SEP_VS_AUG'
+  window.currentPedDeltaCycle = 'DEC_VS_AUG'; // 'DEC_VS_AUG', 'DEC_VS_NOV', 'NOV_VS_AUG', 'NOV_VS_SEP', 'SEP_VS_AUG'
 
   window.setPedDeltaCycle = function(cycleMode) {
     window.currentPedDeltaCycle = cycleMode;
@@ -12037,10 +12041,12 @@ Action Plan
   };
 
   window.getActivePedDelta = function(item) {
-    const mode = window.currentPedDeltaCycle || 'NOV_VS_AUG';
+    const mode = window.currentPedDeltaCycle || 'DEC_VS_AUG';
+    if (mode === 'DEC_VS_NOV') return (item.deltaDecNov !== undefined ? item.deltaDecNov : 0);
+    if (mode === 'DEC_VS_AUG') return (item.deltaDecAug !== undefined ? item.deltaDecAug : item.deltaNovAug);
     if (mode === 'NOV_VS_SEP') return item.deltaNovSep;
     if (mode === 'SEP_VS_AUG') return item.deltaSepAug;
-    return item.deltaNovAug; // default NOV_VS_AUG
+    return item.deltaNovAug;
   };
 
   window.getActivePedStatus = function(item) {
@@ -12124,9 +12130,13 @@ Action Plan
       let barLeftLaneHtml = '';
       let barRightLaneHtml = '';
 
-      const modeBadge = (cycleMode === 'NOV_VS_AUG') 
-        ? (isHi ? '3-चक्र संचयी' : '3-Cycle') 
-        : ((cycleMode === 'NOV_VS_SEP') ? (isHi ? 'नवंबर बदलाव' : 'Nov Shift') : (isHi ? 'सितंबर बनाम अगस्त' : 'Sep vs Aug'));
+      const modeBadge = (cycleMode === 'DEC_VS_AUG')
+        ? (isHi ? '4-चक्र संचयी' : '4-Cycle')
+        : (cycleMode === 'DEC_VS_NOV'
+          ? (isHi ? 'दिसंबर बदलाव' : 'Dec Shift')
+          : (cycleMode === 'NOV_VS_AUG'
+            ? (isHi ? '3-चक्र संचयी' : '3-Cycle')
+            : ((cycleMode === 'NOV_VS_SEP') ? (isHi ? 'नवंबर बदलाव' : 'Nov Shift') : (isHi ? 'सितंबर बनाम अगस्त' : 'Sep vs Aug'))));
 
       if (status === 'IMPROVED') {
         // Positive Improvement (Right Lane in Green)
@@ -12176,6 +12186,8 @@ Action Plan
               <span>Sep: <strong style="color: #0284c7;">${item.sep.toFixed(2)}%</strong></span>
               <span>➔</span>
               <span>Nov: <strong style="color: var(--peepul-teal);">${item.nov.toFixed(2)}%</strong></span>
+              <span>➔</span>
+              <span>Dec: <strong style="color: #059669;">${(item.dec !== undefined ? item.dec : item.nov).toFixed(2)}%</strong></span>
             </div>
           </div>
 
@@ -12311,14 +12323,14 @@ Action Plan
     const titleEl = document.getElementById('pedDeltaTitleText');
     if (titleEl) {
       titleEl.innerText = isHi 
-        ? 'शिक्षणशास्त्रीय फीडबैक बदलाव: अगस्त बनाम सितंबर बनाम नवंबर त्रि-मासिक तुलना'
-        : 'Pedagogical Feedback Shift: August vs. September vs. November Longitudinal Trajectory';
+        ? 'शिक्षणशास्त्रीय फीडबैक बदलाव: अगस्त बनाम सितंबर बनाम नवंबर बनाम दिसंबर चतुर्थ-मासिक तुलना'
+        : 'Pedagogical Feedback Shift: Aug vs. Sep vs. Nov vs. Dec Longitudinal Trajectory';
     }
     const subEl = document.getElementById('pedDeltaSubtitleText');
     if (subEl) {
       subEl.innerText = isHi
-        ? 'समान शिक्षणशास्त्रीय एवं फीडबैक प्रश्नों पर शिक्षकों की प्रतिक्रियाओं में बदलाव दर्शाने वाला डायवर्जिंग टॉरनेडो चार्ट (69,108 शिक्षक प्रतिक्रियाएं - अगस्त, सितंबर व नवंबर)'
-        : 'Tri-Cycle Diverging Horizontal Tornado Chart showing longitudinal changes across matching teacher survey questions (N = 69,108 Total Responses).';
+        ? 'समान शिक्षणशास्त्रीय एवं फीडबैक प्रश्नों पर शिक्षकों की प्रतिक्रियाओं में बदलाव दर्शाने वाला डायवर्जिंग टॉरनेडो चार्ट (87,860 शिक्षक प्रतिक्रियाएं - अगस्त, सितंबर, नवंबर व दिसंबर)'
+        : '4-Cycle Diverging Horizontal Tornado Chart showing longitudinal changes across matching teacher survey questions (N = 87,860 Total Responses).';
     }
     const refEl = document.getElementById('pedDeltaRefText');
     if (refEl) {
@@ -12330,14 +12342,20 @@ Action Plan
 
     const cycleSel = document.getElementById('pedDeltaCycleSelect');
     if (cycleSel && cycleSel.options && cycleSel.options.length >= 3) {
-      if (isHi) {
-        cycleSel.options[0].text = 'नवंबर बनाम अगस्त (पूर्ण 3-चक्र तुलना)';
-        cycleSel.options[1].text = 'नवंबर बनाम सितंबर (मासिक बदलाव)';
-        cycleSel.options[2].text = 'सितंबर बनाम अगस्त (प्रथम चरण)';
-      } else {
-        cycleSel.options[0].text = 'Nov vs. Aug (Full 3-Cycle Trajectory)';
-        cycleSel.options[1].text = 'Nov vs. Sep (Latest Monthly Shift)';
-        cycleSel.options[2].text = 'Sep vs. Aug (Phase 1 Baseline Shift)';
+      if (cycleSel.options.length >= 5) {
+        if (isHi) {
+          cycleSel.options[0].text = 'दिसंबर बनाम अगस्त (पूर्ण 4-चक्र तुलना)';
+          cycleSel.options[1].text = 'दिसंबर बनाम नवंबर (नवीनतम मासिक बदलाव)';
+          cycleSel.options[2].text = 'नवंबर बनाम अगस्त (3-चक्र तुलना)';
+          cycleSel.options[3].text = 'नवंबर बनाम सितंबर (द्वितीय चरण)';
+          cycleSel.options[4].text = 'सितंबर बनाम अगस्त (प्रथम चरण)';
+        } else {
+          cycleSel.options[0].text = 'Dec vs. Aug (Full 4-Cycle Trajectory)';
+          cycleSel.options[1].text = 'Dec vs. Nov (Latest Monthly Shift)';
+          cycleSel.options[2].text = 'Nov vs. Aug (3-Cycle Trajectory)';
+          cycleSel.options[3].text = 'Nov vs. Sep (Phase 2 Monthly Shift)';
+          cycleSel.options[4].text = 'Sep vs. Aug (Phase 1 Baseline Shift)';
+        }
       }
     }
 
@@ -12346,9 +12364,9 @@ Action Plan
     if (lblTornado) lblTornado.innerText = isHi ? 'टॉरनेडो चार्ट' : 'Tornado Chart';
     if (lblTable) lblTable.innerText = isHi ? 'डेटा तालिका' : 'Data Table';
 
-    const cycleMode = window.currentPedDeltaCycle || 'NOV_VS_AUG';
-    const cycleTagHi = (cycleMode === 'NOV_VS_AUG') ? '3-चक्र में' : ((cycleMode === 'NOV_VS_SEP') ? 'नवंबर में' : 'सितंबर में');
-    const cycleTagEn = (cycleMode === 'NOV_VS_AUG') ? 'IN 3-CYCLE TRAJECTORY' : ((cycleMode === 'NOV_VS_SEP') ? 'IN NOVEMBER' : 'IN SEPTEMBER');
+    const cycleMode = window.currentPedDeltaCycle || 'DEC_VS_AUG';
+    const cycleTagHi = (cycleMode === 'DEC_VS_AUG') ? '4-चक्र में' : (cycleMode === 'DEC_VS_NOV' ? 'दिसंबर में' : ((cycleMode === 'NOV_VS_AUG') ? '3-चक्र में' : ((cycleMode === 'NOV_VS_SEP') ? 'नवंबर में' : 'सितंबर में')));
+    const cycleTagEn = (cycleMode === 'DEC_VS_AUG') ? 'IN 4-CYCLE TRAJECTORY' : (cycleMode === 'DEC_VS_NOV' ? 'IN DECEMBER' : ((cycleMode === 'NOV_VS_AUG') ? 'IN 3-CYCLE TRAJECTORY' : ((cycleMode === 'NOV_VS_SEP') ? 'IN NOVEMBER' : 'IN SEPTEMBER')));
 
     const lblDec = document.getElementById('lblTornadoDeclined');
     const lblImp = document.getElementById('lblTornadoImproved');
@@ -12360,12 +12378,12 @@ Action Plan
     const c1L = document.getElementById('pedCard1Lbl');
     const c1S = document.getElementById('pedCard1Sub');
     if (c1L) c1L.innerText = isHi ? 'कुल तुलनात्मक संकेतक' : 'TOTAL INDICATORS COMPARED';
-    if (c1S) c1S.innerText = isHi ? '69,108 प्रमाणित प्रतिक्रियाएं (अगस्त, सितंबर व नवंबर)' : '69,108 verified responses across Aug, Sep & Nov';
+    if (c1S) c1S.innerText = isHi ? '87,860 प्रमाणित प्रतिक्रियाएं (अगस्त, सितंबर, नवंबर व दिसंबर)' : '87,860 verified responses across Aug, Sep, Nov & Dec';
 
     const c2L = document.getElementById('pedCard2Lbl');
     const c2S = document.getElementById('pedCard2Sub');
     if (c2L) c2L.innerText = isHi ? 'सकारात्मक सुधार' : 'PEDAGOGICAL IMPROVEMENTS';
-    if (c2S) c2S.innerText = isHi ? 'सर्वोत्तम सुधार: Q82 संवाद उद्देश्य (+4.15% संचयी / +1.63% नवंबर)' : 'Top Gain: Q82 Purpose Clarity (+4.15% 3-Cycle / +1.63% Nov)';
+    if (c2S) c2S.innerText = isHi ? 'शीर्ष सुधार: Q82 उद्देश्य (+1.37% 4-चक्र) एवं Q13 भरोसा (+6.91% दिसंबर)' : 'Top Gain: Q82 Purpose Clarity (+1.37% 4-Cycle) & Q13 Trust Recovery (+6.91% Dec)';
 
     const c3L = document.getElementById('pedCard3Lbl');
     const c3S = document.getElementById('pedCard3Sub');
@@ -12387,9 +12405,9 @@ Action Plan
     if (th1) th1.innerHTML = isHi ? 'संकेतक एवं सर्वेक्षण प्रश्न' : 'INDICATOR &amp; SURVEY QUESTION';
     if (th2) th2.innerHTML = isHi ? 'अगस्त 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 23,785</span>' : 'AUGUST 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 23,785</span>';
     if (th3) th3.innerHTML = isHi ? 'सितंबर 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 23,169</span>' : 'SEPTEMBER 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 23,169</span>';
-    if (th4) th4.innerHTML = isHi ? 'नवंबर 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 22,154</span>' : 'NOVEMBER 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 22,154</span>';
-    if (th5) th5.innerHTML = isHi ? 'नवंबर बनाम सितंबर (Δ)' : 'NOV vs SEP (Δ)';
-    if (th6) th6.innerHTML = isHi ? '3-चक्र शुद्ध अंतर (Δ)' : '3-CYCLE DELTA (Δ)';
+    if (th4) th4.innerHTML = isHi ? 'नव→दिसं 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 22,154 / 18,752</span>' : 'NOV → DEC 2026<br><span style="font-size: 10px; font-weight: 600; color: var(--text-muted);">N = 22,154 / 18,752</span>';
+    if (th5) th5.innerHTML = isHi ? 'दिसंबर बनाम नवंबर (Δ)' : 'DEC vs NOV (Δ)';
+    if (th6) th6.innerHTML = isHi ? '4-चक्र शुद्ध अंतर (Δ)' : '4-CYCLE DELTA (Δ)';
     if (th7) th7.innerHTML = isHi ? 'कक्षा शिक्षणशास्त्रीय प्रभाव एवं निष्कर्ष' : 'PEDAGOGICAL FIELD TAKEAWAY';
   };
 
@@ -12446,8 +12464,8 @@ Action Plan
             : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_September.xlsx</em> | Sheets: <strong>Participants</strong> (23,169 responses)]';
         } else if (isConsolidated) {
           pedMisconRef.innerHTML = isHi
-            ? '[संदर्भ: <em>समेकित सर्वेक्षण टेलीमेट्री (अगस्त + सितंबर + नवंबर)</em> | शीट्स: <strong>Participants</strong> (69,108 कुल शिक्षक प्रतिक्रियाएं)]'
-            : '[Ref: <em>Consolidated Survey Telemetry (August + September + November)</em> | Sheets: <strong>Participants</strong> (69,108 total responses)]';
+            ? '[संदर्भ: <em>समेकित सर्वेक्षण टेलीमेट्री (अगस्त + सितंबर + नवंबर + दिसंबर)</em> | शीट्स: <strong>Participants</strong> (87,856 कुल शिक्षक प्रतिक्रियाएं)]'
+            : '[Ref: <em>Consolidated Survey Telemetry (August + September + November + December)</em> | Sheets: <strong>Participants</strong> (87,856 total responses)]';
         } else {
           pedMisconRef.innerHTML = isHi
             ? '[संदर्भ: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | शीट्स: <strong>Participants</strong> (23,785 शिक्षक प्रतिक्रियाएं)]'
@@ -12526,7 +12544,7 @@ Action Plan
                 <span class="pill-badge" style="background: rgba(16, 185, 129, 0.12); color: #059669; border-color: rgba(16, 185, 129, 0.3); font-size: 10px;">99.3% Agreement</span>
               </div>
               <div style="color: var(--text-secondary); font-size: 12.5px; line-height: 1.5;">
-                Across <strong>69,108 teacher responses</strong> in August, September, and November, <strong>99.3%</strong> say the monthly cluster discussions help solve real classroom problems.
+                Across <strong>87,856 teacher responses</strong> in August, September, November, and December, <strong>99.3%</strong> say the monthly cluster discussions help solve real classroom problems.
               </div>
             </div>
             <div style="background: rgba(2, 132, 199, 0.05); border-left: 3px solid #0284c7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin-bottom: 8px;">
@@ -13328,6 +13346,31 @@ Action Plan
               </div>
             </div>
           </div>
+
+          <!-- December Card -->
+          <div style="${cardStyle('#059669')}">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px;">
+              <div style="min-width: 0;">
+                <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #059669;">Dec 2026</div>
+                <strong style="color: var(--text-primary); font-size: 12px; line-height: 1.25; display: block;">${isHi ? 'दिसंबर: सहयोगात्मक अधिगम' : 'December: Collaborative Learning'}</strong>
+              </div>
+              <span style="${avgStyle('rgba(5, 150, 105, 0.12)', '#059669')}">CLSS 52.4% · DO 61.8%</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('DEC_CLSS_P_Q10', 'Q10')} <span>${isHi ? 'समूह कार्य' : 'Group Work'}</span></span>
+                ${renderPair(47.6, 58.8)}
+              </div>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('DEC_CLSS_P_Q11', 'Q11')} <span>${isHi ? 'सहयोग सिद्धांत' : 'Principles'}</span></span>
+                ${renderPair(54.4, 70.3)}
+              </div>
+              <div style="${rowStyle}">
+                <span style="${lblStyle}">${renderQBadge('DEC_CLSS_P_Q12', 'Q12')} <span>${isHi ? 'साझा समाधान' : 'Facilitation'}</span></span>
+                ${renderPair(55.1, 56.2)}
+              </div>
+            </div>
+          </div>
         `;
       }
     }
@@ -13763,8 +13806,8 @@ Action Plan
             : '[Ref: <em>SS_ResponseDetail_Cluster Level_Grades 6-8_August.xlsx</em> | Sheets: <strong>Participants</strong> (23,785), <strong>Facilitator</strong> (4,814), <strong>Monitor</strong> (516)]';
         } else {
           govRef.innerHTML = isHi
-            ? '[संदर्भ: <em>मास्टर बहु-चक्र सर्वेक्षण टेलीमेट्री</em> (69,108 शिक्षक + 14,170 सहजकर्ता + 1,452 पर्यवेक्षक)]'
-            : '[Ref: <em>Master Multi-Cycle Telemetry</em> (69,108 Teachers + 14,170 Facilitators + 1,452 Observers)]';
+            ? '[संदर्भ: <em>मास्टर बहु-चक्र सर्वेक्षण टेलीमेट्री</em> (87,856 शिक्षक + 18,063 सहजकर्ता + 1,739 पर्यवेक्षक)]'
+            : '[Ref: <em>Master Multi-Cycle Telemetry</em> (87,856 Teachers + 18,063 Facilitators + 1,739 Observers)]';
         }
       }
 
@@ -16963,10 +17006,10 @@ function renderQuestionBankTable() {
       } else {
         if (hTitle) hTitle.innerText = isHi ? '🤖 कार्यपालक एआई अंतर्दृष्टि और बहु-चक्र गहन विश्लेषण' : '🤖 Executive AI Insights & Multi-Cycle Deep Analysis';
         if (hSub) hSub.innerHTML = isHi ? 
-          '[व्यापक त्रि-चक्र संश्लेषण: <strong>अगस्त + सितंबर + नवंबर 2026</strong> | 39,717 विशिष्ट शिक्षक (58.0% पहुंच), 21,026 पुनरावृत्ति चैंपियन एवं 52.9% प्रतिधारण दर]' :
-          '[Comprehensive Tri-Cycle Synthesis: <strong>Aug + Sep + Nov 2026</strong> | 39,717 Net Unique Teachers (58.0% Reach), 21,026 Repeaters & 52.9% Retention Rate]';
+          '[व्यापक 4-चक्र संश्लेषण: <strong>अगस्त + सितंबर + नवंबर + दिसंबर 2026</strong> | 42,631 विशिष्ट शिक्षक (62.3% पहुंच), +2,915 नए शिक्षक (दिसंबर) एवं 5,504 सभी 4 चक्रों में सक्रिय]' :
+          '[Comprehensive 4-Cycle Synthesis: <strong>Aug + Sep + Nov + Dec 2026</strong> | 42,631 Net Unique Teachers (62.3% Reach), +2,915 New in Dec & 5,504 All-4-Cycle Streak]';
         if (badge) {
-          badge.innerText = isHi ? 'त्रि-चक्र तुलनात्मक' : 'Tri-Cycle Comparative';
+          badge.innerText = isHi ? '4-चक्र तुलनात्मक' : '4-Cycle Comparative';
           badge.style.color = '#7c3aed';
           badge.style.background = 'rgba(124, 58, 237, 0.12)';
         }
@@ -16994,7 +17037,7 @@ function renderQuestionBankTable() {
         } else if (isSep) {
           c1Desc.innerHTML = isHi ? 'सितंबर में <strong>23,169 शिक्षक</strong> शामिल हुए, जिसमें <strong>10,081 नए शिक्षक (43.5%)</strong> पहली बार जुड़े।' : 'September recorded <strong>23,169 teachers</strong> with strong intake of <strong>10,081 fresh teachers (43.5%)</strong>.';
         } else {
-          c1Desc.innerHTML = isHi ? 'तीनों चक्रों को मिलाकर <strong>39,717 विशिष्ट शिक्षक (58.0% यूनिवर्स)</strong> तक पहुंच बनी। <strong>21,026 शिक्षक (52.9%)</strong> बहु-चक्र में उपस्थित रहे।' : 'Cumulative reach achieved <strong>39,717 net unique teachers (58.0% reach)</strong>, anchored by <strong>21,026 multi-cycle repeaters (52.9% retention)</strong>.';
+          c1Desc.innerHTML = isHi ? 'चारों चक्रों को मिलाकर <strong>42,631 विशिष्ट शिक्षक (62.3% यूनिवर्स)</strong> तक पहुंच बनी। दिसंबर में <strong>2,915 नए शिक्षक</strong> जुड़े और <strong>5,504 शिक्षक</strong> सभी 4 चक्रों में उपस्थित रहे।' : 'Cumulative 4-cycle reach achieved <strong>42,631 net unique teachers (62.3% reach)</strong>, with <strong>+2,915 new in Dec</strong> and <strong>5,504 attending all 4 cycles</strong>.';
         }
       }
 
@@ -17020,7 +17063,7 @@ function renderQuestionBankTable() {
         } else if (isSep) {
           c2Desc.innerHTML = isHi ? 'सितंबर में <strong>2,683 संकुलों</strong> ने रिपोर्ट किया, दूरस्थ ग्रामीण संकुलों में पहुंच का विस्तार हुआ।' : 'September covered <strong>2,683 clusters</strong> (2,920 reporting units), expanding coverage in rural CRC zones.';
         } else {
-          c2Desc.innerHTML = isHi ? 'राज्य के कुल <strong>3,014 विशिष्ट संकुलों</strong> में संवाद संपन्न हुआ, जिसमें सभी 52 ज़िले व 322 ब्लॉक शामिल रहे।' : 'Master footprint saturated <strong>3,014 net unique CRC clusters</strong> across 52 districts and 322 blocks through November.';
+          c2Desc.innerHTML = isHi ? 'राज्य के कुल <strong>3,050 विशिष्ट संकुलों</strong> में संवाद संपन्न हुआ, जिसमें सभी 52 ज़िले व 322 ब्लॉक शामिल रहे।' : 'Master footprint saturated <strong>3,050 net unique CRC clusters</strong> across 52 districts and 322 blocks through December.';
         }
       }
 
@@ -17046,7 +17089,7 @@ function renderQuestionBankTable() {
         } else if (isSep) {
           c3Desc.innerHTML = isHi ? 'सितंबर में <strong>4,740 फैसिलिटेटर</strong> सक्रिय रहे, 87.4% गाइड निष्ठा के साथ।' : 'September maintained <strong>4,740 facilitators</strong> with 87.4% guide adherence.';
         } else {
-          c3Desc.innerHTML = isHi ? 'तीनों चक्रों में कुल <strong>14,170 फैसिलिटेटर सत्र</strong> संचालित हुए (नवंबर में 4,616 सक्रिय)।' : 'Tri-cycle facilitator mobilization totaled <strong>14,170 sessions</strong> (4,616 active in November with 88.4% guide fidelity).';
+          c3Desc.innerHTML = isHi ? 'चारों चक्रों में कुल <strong>18,063 फैसिलिटेटर सत्र</strong> संचालित हुए (दिसंबर में 3,893 सक्रिय, 2,570 DO-प्रशिक्षित)।' : '4-cycle facilitator mobilization totaled <strong>18,063 sessions</strong> (3,893 active in Dec, 2,570 verified DO-trained / 66.0%).';
         }
       }
 
@@ -17072,7 +17115,7 @@ function renderQuestionBankTable() {
         } else if (isSep) {
           c4Desc.innerHTML = isHi ? '⚠️ <strong>414 मॉनिटर्स (-27.6% गिरावट)</strong>: जिला एवं ब्लॉक स्तरीय पर्यवेक्षकों की उपस्थिति में गिरावट दर्ज की गई।' : '⚠️ <strong>414 observers (-27.6% dip)</strong>: Field monitoring visits softened in Sep before recovering in Nov.';
         } else {
-          c4Desc.innerHTML = isHi ? 'तीनों माह में कुल <strong>1,452 संकुल निरीक्षण</strong> पूरे किए गए (नवंबर में +12.6% सुधार)।' : 'Field monitoring rebounded to <strong>466 visits in November (+12.6% vs Sep)</strong>, totaling 1,452 tri-cycle cluster observations.';
+          c4Desc.innerHTML = isHi ? 'चारों माह में कुल <strong>1,739 संकुल निरीक्षण</strong> पूरे किए गए (दिसंबर में 343)।' : 'Totaled <strong>1,739 cluster monitoring visits</strong> across 4 cycles (516 Aug + 414 Sep + 466 Nov + 343 Dec).';
         }
       }
 
@@ -17080,6 +17123,7 @@ function renderQuestionBankTable() {
       const gHead = document.getElementById('insGainHeading');
       if (gHead) {
         if (isAug) gHead.innerHTML = isHi ? '🚀 अगस्त 2026 शीर्ष प्रदर्शनकारी ज़िले (Turnout Leaders)' : '🚀 August 2026 Top Performing Districts (Turnout Leaders)';
+        else if (currentCycle === 'DEC') gHead.innerHTML = isHi ? '🚀 दिसंबर 2026 शीर्ष प्रदर्शनकारी ज़िले (Turnout & Pedagogy Leaders)' : '🚀 December 2026 Top Performing Districts (Turnout & Pedagogy Leaders)';
         else if (currentCycle === 'NOV') gHead.innerHTML = isHi ? '🚀 नवंबर 2026 शीर्ष प्रदर्शनकारी ज़िले (Turnout & Pedagogy Leaders)' : '🚀 November 2026 Top Performing Districts (Turnout & Pedagogy Leaders)';
         else if (isSep) gHead.innerHTML = isHi ? '🚀 शीर्ष प्रगतिशील ज़िले एवं बदलाव चैंपियंस (Sep vs. Aug)' : '🚀 Top Breakthrough Turnarounds & Gainers (Sep vs. Aug)';
         else gHead.innerHTML = isHi ? '🚀 बहु-चक्र संचयी नेतृत्व एवं निरंतर सहभागिता' : '🚀 Multi-Cycle Cumulative Leaders & High Consistency';
@@ -17088,6 +17132,7 @@ function renderQuestionBankTable() {
       const lHead = document.getElementById('insLossHeading');
       if (lHead) {
         if (isAug) lHead.innerHTML = isHi ? '⚠️ अगस्त बेसलाइन सहायता प्राथमिकता ज़िले' : '⚠️ August Baseline Support Priority Districts';
+        else if (currentCycle === 'DEC') lHead.innerHTML = isHi ? '⚠️ त्वरित हस्तक्षेप एवं सहायता आवश्यकता ज़िले (Dec Focus)' : '⚠️ Districts Requiring Focus & Rapid Intervention (Dec Focus)';
         else if (currentCycle === 'NOV') lHead.innerHTML = isHi ? '⚠️ त्वरित हस्तक्षेप एवं सहायता आवश्यकता ज़िले (Nov Focus)' : '⚠️ Districts Requiring Focus & Rapid Intervention (Nov Focus)';
         else if (isSep) lHead.innerHTML = isHi ? '⚠️ त्वरित हस्तक्षेप एवं सहायता आवश्यकता ज़िले (Sep Dips)' : '⚠️ Districts Requiring Focus & Rapid Intervention';
         else lHead.innerHTML = isHi ? '⚠️ समग्र कवरेज अंतराल एवं लक्षित हस्तक्षेप ज़िले' : '⚠️ Longitudinal Saturation Deficit & Focus Districts';
@@ -17096,28 +17141,31 @@ function renderQuestionBankTable() {
       const aHead = document.getElementById('insAspHeading');
       if (aHead) {
         if (isAug) aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — अगस्त बेसलाइन विश्लेषण' : '⭐ NITI Aspirational Districts (8) — August Baseline Analysis';
+        else if (currentCycle === 'DEC') aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — दिसंबर प्रगति एवं 4-चक्र गतिशीलता' : '⭐ NITI Aspirational Districts (8) — December & 4-Cycle Trajectory Matrix';
         else if (currentCycle === 'NOV') aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — नवंबर प्रगति एवं गतिशीलता' : '⭐ NITI Aspirational Districts (8) — November Trajectory & Momentum';
         else if (isSep) aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — सितंबर प्रगति एवं गतिशीलता' : '⭐ NITI Aspirational Districts (8) — September Trajectory & Momentum';
-        else aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — बहु-चक्र तुलनात्मक मेट्रिक्स' : '⭐ NITI Aspirational Districts (8) — Multi-Cycle Trajectory Matrix';
+        else aHead.innerHTML = isHi ? '⭐ नीति आयोग आकांक्षी ज़िले (8) — 4-चक्र तुलनात्मक मेट्रिक्स (अगस्त–दिसंबर)' : '⭐ NITI Aspirational Districts (8) — 4-Cycle Trajectory Matrix (Aug–Dec)';
       }
 
       const pHead = document.getElementById('insPedHeading');
       if (pHead) {
         if (isAug) pHead.innerHTML = isHi ? '🧠 अगस्त शिक्षाशास्त्र निदान: संज्ञानात्मक सहभागिता एवं कक्षा अपनापन (Q95 & Q97)' : '🧠 August Pedagogy Diagnostic: Cognitive Engagement & Belongingness (Q95 & Q97)';
+        else if (currentCycle === 'DEC') pHead.innerHTML = isHi ? '🧠 दिसंबर शिक्षाशास्त्र निदान: सहयोगात्मक अधिगम (Q10, Q11, Q12)' : '🧠 December Pedagogy Diagnostic: Collaborative Learning (Q10, Q11, Q12)';
         else if (currentCycle === 'NOV') pHead.innerHTML = isHi ? '🧠 नवंबर शिक्षाशास्त्र निदान: एआई पाठ योजना व वीडियो शिक्षणशास्त्र (Q219, Q220, Q218)' : '🧠 November Pedagogy Diagnostic: AI Lesson Planning & Video Pedagogy (Q219, Q220, Q218)';
         else if (isSep) pHead.innerHTML = isHi ? '🧠 सितंबर शिक्षाशास्त्र निदान: टीएलएम चक्रीय अनुभव एवं चिंतनशील जांच (Q177 & Q178)' : '🧠 September Pedagogy Diagnostic: TLM Experiential Cycle & Reflective Inquiry (Q177 & Q178)';
-        else pHead.innerHTML = isHi ? '🧠 3-चक्र शिक्षाशास्त्रीय दक्षताएं एवं भ्रांति विश्लेषण (Q95, Q97, Q177, Q178, Q220, Q219, Q218)' : '🧠 Pedagogical Competencies & Survey Understanding Growth';
+        else pHead.innerHTML = isHi ? '🧠 4-चक्र शिक्षाशास्त्रीय दक्षताएं एवं भ्रांति विश्लेषण (Aug–Dec)' : '🧠 4-Cycle Pedagogical Competencies & Survey Understanding Growth';
       }
 
       const actHead = document.getElementById('insActionHeading');
       if (actHead) {
         if (isAug) actHead.innerHTML = isHi ? '🎯 अगस्त बेसलाइन से प्राप्त प्रमुख प्रशासनिक निर्देश' : '🎯 Key Administrative Directives from August Baseline';
+        else if (currentCycle === 'DEC') actHead.innerHTML = isHi ? '🎯 दिसंबर परिणामों पर आधारित प्राथमिकता प्रशासनिक निर्देश' : '🎯 Priority Governance Directives from December Telemetry';
         else if (currentCycle === 'NOV') actHead.innerHTML = isHi ? '🎯 नवंबर परिणामों पर आधारित प्राथमिकता प्रशासनिक निर्देश' : '🎯 Priority Governance Directives from November Telemetry';
         else if (isSep) actHead.innerHTML = isHi ? '🎯 सितंबर परिणामों पर आधारित प्राथमिकता प्रशासनिक निर्देश' : '🎯 Priority Governance Directives from September Telemetry';
-        else actHead.innerHTML = isHi ? '🎯 दिसंबर 2026 चक्र हेतु प्राथमिकता प्रशासनिक एवं अकादमिक निर्देश' : '🎯 Priority Governance Directives for December 2026 Cycle';
+        else actHead.innerHTML = isHi ? '🎯 आगामी चक्र हेतु प्राथमिकता प्रशासनिक एवं अकादमिक निर्देश' : '🎯 Priority Governance Directives for Next Cycle';
       }
 
-      // Dynamically render 8 NITI Aspirational Districts Tri-Cycle Matrix
+      // Dynamically render 8 NITI Aspirational Districts 4-Cycle Matrix
       const aspTbody = document.getElementById('insAspTbody');
       if (aspTbody && typeof dataPackage !== 'undefined' && dataPackage.cycles) {
         const aspNames = ['Damoh', 'Chhatarpur', 'Singrauli', 'Rajgarh', 'Guna', 'Khandwa', 'Barwani', 'Vidisha'];
@@ -17130,29 +17178,31 @@ function renderQuestionBankTable() {
           const aug = getDistAtt('AUG', name);
           const sep = getDistAtt('SEP', name);
           const nov = getDistAtt('NOV', name);
-          const delta = nov - sep;
+          const dec = getDistAtt('DEC', name);
+          const delta = dec - nov;
           const deltaStr = delta >= 0 ? `+${delta}` : `${delta}`;
-          const deltaColor = delta > 0 ? '#059669' : (delta >= -20 ? '#d97706' : '#dc2626');
-          const cRow = (typeof cohortDistrictData !== 'undefined') ? cohortDistrictData.find(c => c.district === name) : null;
-          const uniqStr = cRow ? `${Number(cRow.cumulative_unique || 0).toLocaleString()} (${cRow.cumulative_reach_pct || 0}%)` : `${(aug + sep + nov).toLocaleString()} Gross`;
+          const deltaColor = delta > 0 ? '#059669' : (delta >= -25 ? '#d97706' : '#dc2626');
+          const gross4 = aug + sep + nov + dec;
           let badge = '';
           if (delta > 0) {
-            badge = `<span class="status-chip" style="background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 800;">🟢 Nov Gainer (${deltaStr})</span>`;
-          } else if (delta >= -20) {
+            badge = `<span class="status-chip" style="background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 800;">🟢 Dec Gainer (${deltaStr})</span>`;
+          } else if (delta >= -25) {
             badge = `<span class="status-chip" style="background: rgba(0, 138, 171, 0.12); color: var(--peepul-teal); font-weight: 700;">🟡 Steady Base</span>`;
-          } else if (delta >= -65) {
+          } else if (delta >= -75) {
             badge = `<span class="status-chip" style="background: rgba(234, 88, 12, 0.12); color: #ea580c; font-weight: 700;">🟠 Seasonal Dip</span>`;
           } else {
             badge = `<span class="status-chip" style="background: rgba(239, 68, 68, 0.12); color: #dc2626; font-weight: 800;">🔴 Priority Mobilization</span>`;
           }
+          const doNote = (name === 'Rajgarh') ? ' <span style="font-size:9.5px;color:#dc2626;font-weight:700;">(Dec DO Missing)</span>' : '';
           return `
             <tr>
-              <td><strong style="color: var(--text-primary);">${name}</strong></td>
+              <td><strong style="color: var(--text-primary);">${name}</strong>${doNote}</td>
               <td class="font-mono" style="text-align: right;">${aug.toLocaleString()}</td>
               <td class="font-mono" style="text-align: right;">${sep.toLocaleString()}</td>
-              <td class="font-mono" style="text-align: right; font-weight: 800; color: ${delta > 0 ? '#059669' : 'var(--text-primary)'};">${nov.toLocaleString()}</td>
+              <td class="font-mono" style="text-align: right;">${nov.toLocaleString()}</td>
+              <td class="font-mono" style="text-align: right; font-weight: 800; color: ${delta > 0 ? '#059669' : 'var(--text-primary)'};">${dec.toLocaleString()}</td>
               <td class="font-mono" style="text-align: right; font-weight: 800; color: ${deltaColor};">${deltaStr}</td>
-              <td class="font-mono" style="text-align: right;">${uniqStr}</td>
+              <td class="font-mono" style="text-align: right; font-weight: 700;">${gross4.toLocaleString()} Gross</td>
               <td>${badge}</td>
             </tr>
           `;
@@ -17409,7 +17459,7 @@ function renderQuestionBankTable() {
             यह अनुभवजन्य एवं गुणात्मक शोध मध्य प्रदेश के राज्य शिक्षा केंद्र (RSK) द्वारा संचालित <strong>शिक्षक संवाद</strong> कार्यक्रम के माध्यम से माध्यमिक शालाओं (कक्षा 6–8) के इन-सर्विस शिक्षकों के सतत व्यावसायिक विकास (CPD) में आए व्यवस्थागत बदलाव का गहन विश्लेषण प्रस्तुत करता है। पारंपरिक प्रशिक्षण विधियों से इतर, यह पहल राज्य के सभी 52 जिलों और 322 विकासखंडों में विकेंद्रीकृत, मासिक संकुल-स्तरीय प्रोफेशनल लर्निंग कम्युनिटीज (PLCs) को सक्रिय करती है, जो 30:70 के सुगमकर्ता-से-प्रतिभागी टॉक-टाइम अनुपात पर आधारित है।
           </p>
           <p style="margin: 0 0 10px 0; line-height: 1.65; color: var(--text-secondary);">
-            अगस्त, सितंबर एवं नवंबर 2026 के तीन क्रमिक चक्रों में संकलित <strong>69,108 कुल शिक्षक उपस्थिति (39,717 विशिष्ट शिक्षक, 58.0% पहुंच)</strong> तथा 68,427 शिक्षकों के समग्र राज्य काडर डेटा के आधार पर, यह शोध शिक्षाशास्त्रीय प्रभावशीलता और कोहॉर्ट निरंतरता का मूल्यांकन करता है। अनुदैर्ध्य विश्लेषण से स्पष्ट होता है कि <strong>21,026 शिक्षक (52.9%)</strong> बहु-चक्र में जुड़े रहे, जबकि नवंबर में <strong>5,851 नए</strong> व <strong>3,910 पुनर्प्रवृत्त शिक्षक</strong> शामिल हुए। नवंबर के <strong>11,443 ठोस मुक्त-प्रतिक्रिया उत्तरों</strong> (17,049 कुल प्रविष्टियों) के Qwen 2.5 विषयगत विश्लेषण से AI पाठ सत्यापन (73.9%) में उच्च आत्मविश्वास, परंतु प्रॉम्प्ट निर्माण (27.8%) हेतु लाइव डेमो व पूर्व-तैयारी की आवश्यकता स्पष्ट होती है।
+            अगस्त, सितंबर, नवंबर एवं दिसंबर 2026 के चार क्रमिक चक्रों में संकलित <strong>87,856 कुल शिक्षक उपस्थिति (42,631 विशिष्ट शिक्षक, 62.3% पहुंच)</strong> तथा 68,427 शिक्षकों के समग्र राज्य काडर डेटा के आधार पर, यह शोध शिक्षाशास्त्रीय प्रभावशीलता और कोहॉर्ट निरंतरता का मूल्यांकन करता है। अनुदैर्ध्य विश्लेषण से स्पष्ट होता है कि <strong>21,026 शिक्षक (52.9%)</strong> बहु-चक्र में जुड़े रहे, जबकि नवंबर में <strong>5,851 नए</strong> व <strong>3,910 पुनर्प्रवृत्त शिक्षक</strong> शामिल हुए। नवंबर के <strong>11,443 ठोस मुक्त-प्रतिक्रिया उत्तरों</strong> (17,049 कुल प्रविष्टियों) के Qwen 2.5 विषयगत विश्लेषण से AI पाठ सत्यापन (73.9%) में उच्च आत्मविश्वास, परंतु प्रॉम्प्ट निर्माण (27.8%) हेतु लाइव डेमो व पूर्व-तैयारी की आवश्यकता स्पष्ट होती है।
           </p>
           <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); border-top: 1px dashed var(--border-hairline); padding-top: 8px; margin-top: 8px;">
             <strong>प्रमुख शब्द (Keywords):</strong> शिक्षक व्यावसायिक विकास (CPD), प्रोफेशनल लर्निंग कम्युनिटीज (PLCs), विकेंद्रीकृत शैक्षणिक शासन, राज्य शिक्षा केंद्र मध्य प्रदेश, राष्ट्रीय शिक्षा नीति 2020, मनोवैज्ञानिक सुरक्षा, कोहॉर्ट विश्लेषण।
@@ -17424,7 +17474,7 @@ function renderQuestionBankTable() {
             This empirical and qualitative study investigates the systemic transformation of in-service teacher continuous professional development (CPD) in Madhya Pradesh, India, through the <strong>Shikshak Samvad</strong> (Academic Dialogue) initiative for middle school educators (Grades 6–8). Departing from legacy hierarchical cascade models, the program operationalizes a decentralized, monthly Cluster-Level Professional Learning Community (PLC) model across all 52 districts and 322 blocks, grounded in seven core design principles and a mandated 30:70 facilitator-to-participant talk-time ratio.
           </p>
           <p style="margin: 0 0 10px 0; line-height: 1.65; color: var(--text-secondary);">
-            Utilizing a tri-cycle longitudinal dataset spanning <strong>August, September, and November 2026 (69,108 gross teacher attendances; 39,717 net unique teachers or 58.0% of the 68,427 Varg-2 cadre)</strong>, this paper evaluates pedagogical efficacy, cohort retention, and AI-era readiness. Longitudinal tracking reveals <strong>21,026 multi-cycle repeaters (52.9%)</strong>, <strong>3,910 re-engaged veterans</strong>, and <strong>5,851 first-time entrants</strong> in November. Braun &amp; Clarke thematic synthesis via Qwen 2.5 across <strong>N = 11,443 substantive November open-ended responses</strong> (from 17,049 non-trivial entries across Monitors, Facilitators, and Teachers) triangulates quantitative pedagogy scores: while teachers confidently verify AI lesson quality (73.9%, Q218), authoring structured prompts (27.8%, Q219) and active video pausing (48.4%, Q220) require live projector/TV demos and advance Facilitator Guide preparation.
+            Utilizing a 4-cycle longitudinal dataset spanning <strong>August, September, November, and December 2026 (87,856 gross teacher attendances; 42,631 net unique teachers or 58.0% of the 68,427 Varg-2 cadre)</strong>, this paper evaluates pedagogical efficacy, cohort retention, and AI-era readiness. Longitudinal tracking reveals <strong>21,026 multi-cycle repeaters (52.9%)</strong>, <strong>3,910 re-engaged veterans</strong>, and <strong>5,851 first-time entrants</strong> in November. Braun &amp; Clarke thematic synthesis via Qwen 2.5 across <strong>N = 11,443 substantive November open-ended responses</strong> (from 17,049 non-trivial entries across Monitors, Facilitators, and Teachers) triangulates quantitative pedagogy scores: while teachers confidently verify AI lesson quality (73.9%, Q218), authoring structured prompts (27.8%, Q219) and active video pausing (48.4%, Q220) require live projector/TV demos and advance Facilitator Guide preparation.
           </p>
           <div style="font-size: 11.5px; color: var(--text-muted); font-family: var(--font-mono); border-top: 1px dashed var(--border-hairline); padding-top: 8px; margin-top: 8px;">
             <strong>Keywords:</strong> Teacher Professional Development (CPD), Professional Learning Communities (PLCs), Decentralized Educational Governance, Madhya Pradesh Rajya Shiksha Kendra, Pedagogical Transformation, Constructivist Learning, Psychological Safety, Cohort Retention Dynamics, NEP 2020.
@@ -17500,7 +17550,7 @@ function renderQuestionBankTable() {
       const counterEl = document.getElementById('resActiveThemeCounter');
       if (counterEl) {
         const themeLabels = {
-          ALL: isHi ? 'सभी चयनित अनुभव (त्रि-चक्र)' : 'All Curated Voices (Tri-Cycle)',
+          ALL: isHi ? 'सभी चयनित अनुभव (4-चक्र)' : 'All Curated Voices (4-Cycle)',
           ACADEMIC: isHi ? 'AI व शिक्षणशास्त्रीय गहराई (32.5%)' : 'AI & Pedagogical Depth (32.5%)',
           JOYFUL: isHi ? 'संवाद उपयोगिता व सहभागिता (17.5%)' : 'Workshop Utility & Joyful (17.5%)',
           INFRA: isHi ? 'व्यावहारिक डेमो व समय प्रबंधन (18.3%)' : 'Demos & Scheduling (18.3%)',
