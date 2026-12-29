@@ -411,7 +411,7 @@
       else if (t.traj === 'PERSISTENT_SUPPORT') trajSupp++;
 
       scoreSum += t.sc;
-      if (t.cy === 'BOTH' || t.cy === 'ALL_3' || t.cy === 'AUG+NOV' || t.cy === 'SEP+NOV') persistent++;
+      if (t.cy && t.cy !== 'AUG' && t.cy !== 'SEP' && t.cy !== 'NOV' && t.cy !== 'DEC') persistent++;
     }
 
     const avgScore = total > 0 ? (scoreSum / total).toFixed(1) : '0.0';
