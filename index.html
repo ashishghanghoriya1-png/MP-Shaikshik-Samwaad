@@ -15212,9 +15212,17 @@ Action Plan
         return {
           turnoutPct: 35.0,
           pedagogy: 56,
-          turnoutLabel: '≥35.0% of Expected Q72 (3-Cycle Average)',
+          turnoutLabel: '≥35.0% of Expected Q72/Q6 (4-Cycle Average)',
           pedagogyLabel: '56% Accuracy (Subject Benchmark)',
-          cycleDescription: 'Combined 3-Cycle Aug + Sep + Nov (Standardized Scale: Turnout ≥ 35.0% of Expected Q72, Pedagogy ≥ 56%)'
+          cycleDescription: 'Combined 4-Cycle Aug + Sep + Nov + Dec (Standardized Scale: Turnout ≥ 35.0% of Expected Q72/Q6, Pedagogy ≥ 56%)'
+        };
+      } else if (currentCycle === 'DEC') {
+        return {
+          turnoutPct: 35.0,
+          pedagogy: 56,
+          turnoutLabel: '≥35.0% of Expected Q6 (Monthly Benchmark)',
+          pedagogyLabel: '56% Accuracy (Subject Benchmark)',
+          cycleDescription: 'December 2026 (Monthly Scale: Turnout ≥ 35.0% of Expected Q6, Pedagogy ≥ 56%)'
         };
       } else if (currentCycle === 'NOV') {
         return {
@@ -15275,7 +15283,12 @@ Action Plan
         return (val / tot) * 100;
       }
 
-      if (currentCycle === 'NOV') {
+      if (currentCycle === 'DEC') {
+        const p10 = getQScore('DEC_CLSS_P_Q10', 'DEC_CLSS_P_Q10.1');
+        const p11 = getQScore('DEC_CLSS_P_Q11', 'DEC_CLSS_P_Q11.1');
+        const p12 = getQScore('DEC_CLSS_P_Q12', 'DEC_CLSS_P_Q12.1');
+        return Math.round((p10 + p11 + p12) / 3);
+      } else if (currentCycle === 'NOV') {
         const p220 = getQScore('220', 'Q220.1');
         const p219 = getQScore('219', 'Q219.2');
         const p218 = getQScore('218', 'Q218.2');
@@ -15288,9 +15301,11 @@ Action Plan
         const p82 = getQScore('82', 'Q82.1');
         return Math.round((p177 + p178 + p179 + p82) / 4);
       } else if (currentCycle === 'CONSOLIDATED') {
-        // True multi-cycle pedagogy average across August & September subject questions (without non-pedagogy Q90 inflation)
+        // True 4-cycle pedagogy average across August, September, November & December subject questions
         const augSurveys = (dataPackage && dataPackage.cycles && dataPackage.cycles.AUG) ? dataPackage.cycles.AUG.surveys : ((dataPackage && dataPackage.surveys) || []);
         const sepSurveys = (dataPackage && dataPackage.cycles && dataPackage.cycles.SEP) ? dataPackage.cycles.SEP.surveys : [];
+        const novSurveys = (dataPackage && dataPackage.cycles && dataPackage.cycles.NOV) ? dataPackage.cycles.NOV.surveys : [];
+        const decSurveys = (dataPackage && dataPackage.cycles && dataPackage.cycles.DEC) ? dataPackage.cycles.DEC.surveys : [];
 
         function getCyclePedScore(survList, qItems) {
           if (!survList || survList.length === 0) return 55;
@@ -15334,23 +15349,37 @@ Action Plan
           { qid: '82', col: 'Q82.1' }
         ]);
 
-        // Attendance-weighted multi-cycle pedagogy score
-        let attAug = 0, attSep = 0;
+        const pedNov = getCyclePedScore(novSurveys, [
+          { qid: '220', col: 'Q220.1' },
+          { qid: '219', col: 'Q219.2' },
+          { qid: '218', col: 'Q218.2' },
+          { qid: '82', col: 'Q82.1' }
+        ]);
+
+        const pedDec = getCyclePedScore(decSurveys, [
+          { qid: 'DEC_CLSS_P_Q10', col: 'DEC_CLSS_P_Q10.1' },
+          { qid: 'DEC_CLSS_P_Q11', col: 'DEC_CLSS_P_Q11.1' },
+          { qid: 'DEC_CLSS_P_Q12', col: 'DEC_CLSS_P_Q12.1' }
+        ]);
+
+        // Attendance-weighted 4-cycle pedagogy score
+        let attAug = 0, attSep = 0, attNov = 0, attDec = 0;
         if (dataPackage && dataPackage.cycles) {
-          if (dataPackage.cycles.AUG && dataPackage.cycles.AUG.districtSummary) {
-            const dAug = dataPackage.cycles.AUG.districtSummary.find(d => d.district === dname);
-            if (dAug) attAug = dAug.attendees || 0;
-          }
-          if (dataPackage.cycles.SEP && dataPackage.cycles.SEP.districtSummary) {
-            const dSep = dataPackage.cycles.SEP.districtSummary.find(d => d.district === dname);
-            if (dSep) attSep = dSep.attendees || 0;
-          }
+          const getAtt = (ck) => {
+            const ds = dataPackage.cycles[ck] && dataPackage.cycles[ck].districtSummary;
+            const row = ds ? ds.find(d => d.district === dname) : null;
+            return row ? (row.attendees || 0) : 0;
+          };
+          attAug = getAtt('AUG');
+          attSep = getAtt('SEP');
+          attNov = getAtt('NOV');
+          attDec = getAtt('DEC');
         }
-        const totAtt = attAug + attSep;
+        const totAtt = attAug + attSep + attNov + attDec;
         if (totAtt > 0) {
-          return Math.round(((attAug * pedAug) + (attSep * pedSep)) / totAtt);
+          return Math.round(((attAug * pedAug) + (attSep * pedSep) + (attNov * pedNov) + (attDec * pedDec)) / totAtt);
         }
-        return Math.round((pedAug + pedSep) / 2);
+        return Math.round((pedAug + pedSep + pedNov + pedDec) / 4);
       } else {
         const p82 = getQScore('82', 'Q82.1');
         const p84 = getQScore('84', 'Q84.1');
