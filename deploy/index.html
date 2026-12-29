@@ -12400,14 +12400,17 @@ Action Plan
       const isConsolidated = (currentCycle === 'CONSOLIDATED');
 
       const pedRadarHead = document.getElementById('pedRadarHeadTitle') || document.getElementById('pedRadarHeading');
+      const isDec = (currentCycle === 'DEC');
       const isNov = (currentCycle === 'NOV');
       if (pedRadarHead) {
-        if (isNov) {
+        if (isDec) {
+          pedRadarHead.innerText = isHi ? '🧠 शिक्षक शिक्षणशास्त्र क्षमता रडार (सहयोगात्मक अधिगम - दिसंबर 2026)' : '🧠 Teacher Pedagogy Competency Radar (Collaborative Learning - Dec 2026)';
+        } else if (isNov) {
           pedRadarHead.innerText = isHi ? '🧠 शिक्षक शिक्षणशास्त्र क्षमता रडार (एआई एवं वीडियो शिक्षणशास्त्र - नवंबर 2026)' : '🧠 Teacher Pedagogy Competency Radar (AI & Video Pedagogy - Nov 2026)';
         } else if (isSep) {
           pedRadarHead.innerText = isHi ? '🧠 शिक्षक शिक्षणशास्त्र क्षमता रडार (TLM शिक्षणशास्त्र - सितंबर 2026)' : '🧠 Teacher Pedagogy Competency Radar (TLM Pedagogy - Sept 2026)';
         } else if (isConsolidated) {
-          pedRadarHead.innerText = isHi ? '🧠 राज्य समेकित शिक्षणशास्त्र क्षमता रडार (अगस्त + सितंबर + नवंबर 2026 | 69,108 उपस्थिति)' : '🧠 State Consolidated Pedagogy Competency Radar (Aug + Sep + Nov 2026 | 69,108 Attendances)';
+          pedRadarHead.innerText = isHi ? '🧠 राज्य समेकित शिक्षणशास्त्र क्षमता रडार (अगस्त + सितंबर + नवंबर + दिसंबर 2026 | 87,856 उपस्थिति)' : '🧠 State Consolidated Pedagogy Competency Radar (Aug + Sep + Nov + Dec 2026 | 87,856 Attendances)';
         } else {
           pedRadarHead.innerText = isHi ? '🧠 शिक्षक शिक्षणशास्त्र क्षमता रडार (अगस्त 2026)' : '🧠 Teacher Pedagogy Competency Radar (Aug 2026)';
         }
@@ -12597,7 +12600,62 @@ Action Plan
       const labelColor = isDark ? '#f8fafc' : '#0f172a';
 
       let clssRadar, doRadar, radarLabels, radarDatasets;
-      if (isNov) {
+      if (isDec) {
+        // December: Collaborative Learning 5-Axis Mapping (CLSS n=18,752 & DO n=3,729)
+        const getDecPct = (qid, colCode, fallback) => {
+          const sv = (dataPackage && dataPackage.cycles && dataPackage.cycles.DEC && dataPackage.cycles.DEC.surveys) || [];
+          const s = sv.find(x => x.questionId === qid);
+          if (!s || !s.districtData) return fallback;
+          const tot = s.districtData.reduce((a, r) => a + (r.totalRespondents || 0), 0);
+          if (!tot) return fallback;
+          const cnt = s.districtData.reduce((a, r) => a + (r[colCode] || 0), 0);
+          return Number(((cnt / tot) * 100).toFixed(1));
+        };
+        clssRadar = [
+          getDecPct('DEC_CLSS_P_Q1', 'DEC_CLSS_P_Q1.1', 63.8),
+          getDecPct('DEC_CLSS_P_Q10', 'DEC_CLSS_P_Q10.1', 47.6),
+          getDecPct('DEC_CLSS_P_Q11', 'DEC_CLSS_P_Q11.1', 54.4),
+          getDecPct('DEC_CLSS_P_Q12', 'DEC_CLSS_P_Q12.1', 55.1),
+          getDecPct('DEC_CLSS_P_Q9', 'DEC_CLSS_P_Q9.1', 99.2)
+        ];
+        doRadar = [
+          getDecPct('DEC_DO_P_Q2', 'DEC_DO_P_Q2.1', 81.9),
+          getDecPct('DEC_DO_P_Q10', 'DEC_DO_P_Q10.1', 58.8),
+          getDecPct('DEC_DO_P_Q11', 'DEC_DO_P_Q11.1', 70.3),
+          getDecPct('DEC_DO_P_Q12', 'DEC_DO_P_Q12.1', 56.2),
+          getDecPct('DEC_DO_P_Q7', 'DEC_DO_P_Q7.1', 71.7)
+        ];
+        radarLabels = isHi
+          ? ['1. उद्देश्य बोध (Q1/Q2)', '2. समूह कार्य भावना (Q10)', '3. सहयोग सिद्धांत (Q11)', '4. शिक्षक सहजीकरण (Q12)', '5. कक्षा उपयोगिता / तैयारी (Q9/Q7)']
+          : ['1. Session Purpose (Q1/Q2)', '2. Group Work Spirit (Q10)', '3. Collaboration Principles (Q11)', '4. Teacher Facilitation (Q12)', '5. Classroom Use / Readiness (Q9/Q7)'];
+
+        radarDatasets = [
+          {
+            label: isHi ? '👨‍🏫 शिक्षक शुद्धता % (CLSS - दिसंबर)' : '👨‍🏫 Teachers % (CLSS - Dec)',
+            data: clssRadar,
+            borderColor: '#2563eb',
+            backgroundColor: isDark ? 'rgba(37, 99, 235, 0.35)' : 'rgba(37, 99, 235, 0.22)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#2563eb',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          },
+          {
+            label: isHi ? '🤝 अधिकारी बेसलाइन % (DO - दिसंबर)' : '🤝 Leaders % (DO - Dec)',
+            data: doRadar,
+            borderColor: '#ea580c',
+            backgroundColor: isDark ? 'rgba(234, 88, 12, 0.30)' : 'rgba(245, 158, 11, 0.22)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#ea580c',
+            pointBorderColor: '#ffffff',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }
+        ];
+      } else if (isNov) {
         // November: 5 Standardized Core Pedagogical Dimensions
         // 1. Purpose (Q82): 66.6% | 2. Active Engagement (Video Inquiry Q220): 48.4% | 3. Psychological Safety (Trust Q91): 80.6% | 4. Deep Belongingness (Inclusivity Q218): 74.5% | 5. Classroom Utility (Q90): 99.3%
         clssRadar = [
