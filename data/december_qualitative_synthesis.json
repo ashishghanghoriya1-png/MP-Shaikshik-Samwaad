@@ -1,0 +1,367 @@
+{
+  "decDoPed": {
+    "n": 3729,
+    "q10Pct": 58.8,
+    "q11Pct": 70.3,
+    "q12Pct": 56.2
+  },
+  "totals": {
+    "raw": 20074,
+    "substantive": 12025
+  },
+  "clss": {
+    "Participants": {
+      "raw": 13847,
+      "substantive": 8558,
+      "counts": {
+        "logistics_refreshment": 1085,
+        "attendance_monitoring": 403,
+        "collab_pedagogy": 1661,
+        "facilitator_quality": 813,
+        "subject_specific": 195,
+        "digital_infra": 104,
+        "guide_materials": 53,
+        "timing_schedule": 289
+      },
+      "samples": {
+        "timing_schedule": [
+          "कक्षा कक्ष में सहभागिता बढ़ाने एवं पूर्व ज्ञान से नए topic से जोड़ना",
+          "आज का शैक्षिक संवाद बहुत ही अच्छा और रोचक रहा है इस समय बहुत कुछ सीखने को मिलता है"
+        ],
+        "digital_infra": [
+          "सहज कर्ता को प्रोजेक्टर एवं पीपीटी उपलब्ध करवाई जावे ताकि प्रभावी ढंग से वो प्रतिभागी की समझ को विकसित कर सके।",
+          "यह प्रोग्राम ऑनलाइन आयोजित किए जाएँ।"
+        ],
+        "guide_materials": [
+          "सहज कर्ता को प्रोजेक्टर एवं पीपीटी उपलब्ध करवाई जावे ताकि प्रभावी ढंग से वो प्रतिभागी की समझ को विकसित कर सके।",
+          "यह संवाद रोचक था और इसे सालासर और अधिक रोचक बना सकते हैं सहायक शिक्षक सामग्री रोचक तथ्यों का उपयोग करके"
+        ],
+        "collab_pedagogy": [
+          "सकारात्मक, कक्षा अध्यापन में सहयोग मिलेगा",
+          "आज का प्रशिक्षण बहुत ही बढ़िया रहा है"
+        ],
+        "logistics_refreshment": [
+          "Samaj achcha Raha aur behtar tarike Se bhi Kiya Ja sakta tha",
+          "Bahut hi shandar AVN achcha Raha"
+        ],
+        "attendance_monitoring": [
+          "Mobil se baccho ko vovel  sikhana  sentence ko bna a",
+          "सहज कर्ता को प्रोजेक्टर एवं पीपीटी उपलब्ध करवाई जावे ताकि प्रभावी ढंग से वो प्रतिभागी की समझ को विकसित कर सके।"
+        ],
+        "subject_specific": [
+          "छात्र-छात्राओं को समूह से अलग किस प्रकार से अध्यापन कार्य करवाया जाए और उन्हें नई गतिविधि सिखाई जाए कमजोर बच्चों को किस आधारित शिक्षण प्रशिक्षण कार्य करवाया",
+          "Vishay vastu aadharit shaikshik samatha."
+        ],
+        "facilitator_quality": [
+          "आज का प्रशिक्षण बहुत ही बढ़िया रहा है",
+          "छात्र-छात्राओं को समूह से अलग किस प्रकार से अध्यापन कार्य करवाया जाए और उन्हें नई गतिविधि सिखाई जाए कमजोर बच्चों को किस आधारित शिक्षण प्रशिक्षण कार्य करवाया"
+        ]
+      }
+    },
+    "Facilitator": {
+      "raw": 3117,
+      "substantive": 1820,
+      "counts": {
+        "collab_pedagogy": 293,
+        "logistics_refreshment": 240,
+        "digital_infra": 43,
+        "guide_materials": 46,
+        "subject_specific": 54,
+        "facilitator_quality": 179,
+        "timing_schedule": 168,
+        "attendance_monitoring": 178
+      },
+      "samples": {
+        "timing_schedule": [
+          "संवाद में भाषा सरल बनायी जाये, ताकि सभी प्रतिभागियों को कम समय में बहुत कुछ बता सके।",
+          "संवाद महीने के पहले सप्ताह हो"
+        ],
+        "digital_infra": [
+          "संवाद के लिए डिजिटल सामग्री उपलब्ध कराने की कृपा करें",
+          "संकुल स्तरीय संवाद में भी यदि प्रोजेक्टर दिया जाता तो संवाद की गुणवत्ता और बढ़ जाती"
+        ],
+        "guide_materials": [
+          "संवाद के लिए डिजिटल सामग्री उपलब्ध कराने की कृपा करें",
+          "संवाद पाठयपुस्तक से संबंधित हो।"
+        ],
+        "collab_pedagogy": [
+          "प्रतिभागियों के विचार साझा समाज के साथ बढ़ते हुए विद्यालय गतिविधियों को सुचारू संचालित कर",
+          "समूह चर्चा से एक दुसरे के सुझाव को आपस मै समझा"
+        ],
+        "logistics_refreshment": [
+          "Aj ka shekshik sawad gunvata purn raha",
+          "Sabhi ki purn shahbhagita"
+        ],
+        "attendance_monitoring": [
+          "शैक्षिक संवाद में उपस्थित प्रतिभागियों को सुझाव दिया गया कि छात्रों में सहयोग की भावना विकसित करना है",
+          "Shaikshik samaj ka aayojan Karma karna bacchon ke liye utsah hua hai"
+        ],
+        "subject_specific": [
+          "विषय संबंधित संवाद भी जोड़ें।",
+          "The best thing this subject."
+        ],
+        "facilitator_quality": [
+          "शैक्षिक संवाद बहुत अच्छा रहा",
+          "शिक्षण गतिविधि का उचित मार्गदर्शन"
+        ]
+      }
+    },
+    "Monitor": {
+      "raw": 281,
+      "substantive": 182,
+      "counts": {
+        "collab_pedagogy": 41,
+        "attendance_monitoring": 27,
+        "subject_specific": 19,
+        "logistics_refreshment": 27,
+        "facilitator_quality": 23,
+        "timing_schedule": 21,
+        "digital_infra": 1,
+        "guide_materials": 7
+      },
+      "samples": {
+        "timing_schedule": [
+          "समय सीमा का पालन किया जाए।",
+          "शैक्षिक संवाद का समय अधिक होना चाहिए"
+        ],
+        "digital_infra": [
+          "Aaj Kya shaikshik samvad samuh mein karya karne AVN ek dusre ko Sahyog kar Vishesh dakshata hasil karne per mahatvpurn sabit hoga"
+        ],
+        "guide_materials": [
+          "मार्गदर्शिका की हार्ड कॉपी जरूर देवे",
+          "मार्गदर्शिका अनुसार बहुत अच्छा संवाद कार्यक्रम संचालन किया गया। सहजकर्ता एवम प्रतिभागियों द्वारा सक्रिय भूमिका का निर्वहन किया गया।"
+        ],
+        "collab_pedagogy": [
+          "संवाद को अधिक प्रभावी एवं सहभागितापूर्ण बनाने के लिए अकादमिक विषयों पर केंद्रित चर्चा की जाए।",
+          "उपस्थित अच्छी रही सभी बिंदुओं पर चर्चा हुई एवं सभी शिक्षकों ने अपनी कक्षा के अनुभव बताएं"
+        ],
+        "logistics_refreshment": [
+          "उपस्थित अच्छी रही सभी बिंदुओं पर चर्चा हुई एवं सभी शिक्षकों ने अपनी कक्षा के अनुभव बताएं",
+          "Aaj Kya shaikshik samvad samuh mein karya karne AVN ek dusre ko Sahyog kar Vishesh dakshata hasil karne per mahatvpurn sabit hoga"
+        ],
+        "attendance_monitoring": [
+          "संवाद को अधिक प्रभावी एवं सहभागितापूर्ण बनाने के लिए अकादमिक विषयों पर केंद्रित चर्चा की जाए।",
+          "उपस्थित अच्छी रही सभी बिंदुओं पर चर्चा हुई एवं सभी शिक्षकों ने अपनी कक्षा के अनुभव बताएं"
+        ],
+        "subject_specific": [
+          "संवाद को अधिक प्रभावी एवं सहभागितापूर्ण बनाने के लिए अकादमिक विषयों पर केंद्रित चर्चा की जाए।",
+          "सभी विषय वस्तु को कंप्लीट किया गया,"
+        ],
+        "facilitator_quality": [
+          "उपस्थित अच्छी रही सभी बिंदुओं पर चर्चा हुई एवं सभी शिक्षकों ने अपनी कक्षा के अनुभव बताएं",
+          "शैक्षिक संवाद मे सहजकर्ता और शिक्षक के बीच 30:70 का अनुपात है यही बात कक्षा स्तर पर होना चाहिए"
+        ]
+      }
+    }
+  },
+  "do": {
+    "Participants": {
+      "raw": 2770,
+      "substantive": 1430,
+      "counts": {
+        "collab_pedagogy": 240,
+        "facilitator_quality": 317,
+        "timing_schedule": 139,
+        "attendance_monitoring": 64,
+        "subject_specific": 39,
+        "logistics_refreshment": 201,
+        "guide_materials": 35,
+        "digital_infra": 26
+      },
+      "samples": {
+        "timing_schedule": [
+          "प्रत्येक विषय पर स्पष्ट चर्चा के लिए पर्याप्त समय निर्धारित किया जाए और सत्र समय पर शुरू वह समाप्त हो",
+          "शैक्षिक संवाद बहुत बढ़िया था इस समय से बहुत कुछ सीखने को मिला"
+        ],
+        "digital_infra": [
+          "इस समय ठंडी बहुत ज्यादा है इसलिये वीडियो कॉन्फ्रेंस द्वारा उन्मुखीकरण किया जाए",
+          "Online prashikshan ki vyavastha honi chahiye"
+        ],
+        "guide_materials": [
+          "पाठ्य पुस्तक से संबंधित उदाहरण दिया जाना चाहिए",
+          "मार्गदर्शिका के सभी सत्र को अच्छे से कंप्लीट करें ताकि सत्रों की जानकारी अच्छे से हो"
+        ],
+        "collab_pedagogy": [
+          "गतिविधियों को रुचिकर बनाये",
+          "बच्चों के साथ मिलकर सजा करेंगे।"
+        ],
+        "logistics_refreshment": [
+          "प्रत्येक शालाओं में शैक्षिक संवाद पहुंचना चाहिए साथ ही संकुल केंद्र का स्थान बदलते रहना चाहिए",
+          "Jila stariy banne ke Karan bahut achcha raha hai shaikshik sawal sankul star per ISI tarah shaikshik sawal Kiya jaega Aadhar kanch"
+        ],
+        "attendance_monitoring": [
+          "जिला स्तरीय डाइट भवन अलीराजपुर, बहुत अच्छा सीखना सीखने का मौका मिला है, कुछ नहीं विषय वस्तु के बारे में चर्चा हुई हमें अच्छा लगा !",
+          "संवाद को सफल बनाने के लिए हमारे कई संकुल मै शिक्षकों की संख्या कम रहती है जिससे संवाद इतना रोचक नहीं होता है इसलिए एक से अधिक संकुलों को मिलकर किया जय"
+        ],
+        "subject_specific": [
+          "जिला स्तरीय डाइट भवन अलीराजपुर, बहुत अच्छा सीखना सीखने का मौका मिला है, कुछ नहीं विषय वस्तु के बारे में चर्चा हुई हमें अच्छा लगा !",
+          "प्रत्येक विषय पर स्पष्ट चर्चा के लिए पर्याप्त समय निर्धारित किया जाए और सत्र समय पर शुरू वह समाप्त हो"
+        ],
+        "facilitator_quality": [
+          "अच्छा  हैं अच्छे अनुभवी लोगो को मौका मिलना चाहिए _xD83D__xDE4F__xD83D__xDE4F_सभी को अवसर मिले MT _xD83D__xDC4D_",
+          "अभी तक के सभी जिला स्तरीय उन्मुखीकरण बहुत ही बेहतर रहे है किसी भी प्रकार की कोई परेशानी नही आई है । उन्मुखीकरण बहुत ही लाभप्रद रहा ।।"
+        ]
+      }
+    },
+    "Facilitator": {
+      "raw": 36,
+      "substantive": 27,
+      "counts": {
+        "timing_schedule": 9,
+        "facilitator_quality": 9,
+        "attendance_monitoring": 3,
+        "collab_pedagogy": 4,
+        "digital_infra": 2,
+        "subject_specific": 1,
+        "logistics_refreshment": 5,
+        "guide_materials": 1
+      },
+      "samples": {
+        "timing_schedule": [
+          "Time thoda aur dena chahiye",
+          "1.मार्गदर्शिका अध्ययन हेतु और समय \n2.शैक्षिक संवाद का समय ओर अधिक हो जाए तो बहुत अच्छा होगा _xD83D__xDE4F__xD83C__xDFFB_"
+        ],
+        "digital_infra": [
+          "apply this training in school class also"
+        ],
+        "guide_materials": [
+          "1.मार्गदर्शिका अध्ययन हेतु और समय \n2.शैक्षिक संवाद का समय ओर अधिक हो जाए तो बहुत अच्छा होगा _xD83D__xDE4F__xD83C__xDFFB_"
+        ],
+        "collab_pedagogy": [
+          "प्रशिक्षण पीपुल संस्था के सदस्यों द्वारा दीया जाए",
+          "जिला स्तर उनमुखीकरण मे राज्य से VC के माध्यम से अधिकारी वर्ग की उपस्थिती कराते हुवे शिक्षकों से चर्चा की जाए"
+        ],
+        "logistics_refreshment": [
+          "Time thoda aur dena chahiye",
+          "is bar nirdesh spasht nahi hai margdarshika me"
+        ],
+        "attendance_monitoring": [
+          "जिला उन्मुखीकरण सहजकर्ता को जन शिक्षा केंद्र स्तरीय शैक्षिक संवाद में अवलोकनकर्ता की भूमिका दी जाए।",
+          "सभी सहजकर्ताओं की उपस्थिति होना चाहिए"
+        ],
+        "subject_specific": [
+          "बहुत अच्छा रहा शैक्षिक संवाद इसी प्रकार नए विषयों के साथ आयोजन हो।"
+        ],
+        "facilitator_quality": [
+          "जिला उन्मुखीकरण बहुत अच्छा रहा।",
+          "जिला उन्मुखीकरण सहजकर्ता को जन शिक्षा केंद्र स्तरीय शैक्षिक संवाद में अवलोकनकर्ता की भूमिका दी जाए।"
+        ]
+      }
+    },
+    "Monitor": {
+      "raw": 23,
+      "substantive": 8,
+      "counts": {
+        "collab_pedagogy": 2,
+        "facilitator_quality": 3,
+        "timing_schedule": 1,
+        "attendance_monitoring": 1,
+        "logistics_refreshment": 1
+      },
+      "samples": {
+        "timing_schedule": [
+          "Jan me samvad na kare to achha hoga,exam ke karan"
+        ],
+        "digital_infra": [],
+        "guide_materials": [],
+        "collab_pedagogy": [
+          "जनवरी माह मे  शैक्षिक संवाद आयोजित नहीं करे क्योंकि जनगणना प्रशिक्षण एव जनगणना कार्य शूरू होने वाला है",
+          "उन्मुखीकरण कार्यक्रम में दी गई सीख को कक्षा में लागू करें|"
+        ],
+        "logistics_refreshment": [
+          "उन्मुखीकरण कार्यक्रम में दी गई सीख को कक्षा में लागू करें|"
+        ],
+        "attendance_monitoring": [
+          "सीहोर जिले में आज दिनांक तक सीएससी एवं BAC की नियुक्तियां नहीं हो पाई है जबकि यह हो जाना चाहिए थी इसलिए शैक्षिक संवाद प्रभावित होता है। कृपया आप इस संबंध में कुछ करें"
+        ],
+        "subject_specific": [],
+        "facilitator_quality": [
+          "जनवरी माह मे  शैक्षिक संवाद आयोजित नहीं करे क्योंकि जनगणना प्रशिक्षण एव जनगणना कार्य शूरू होने वाला है",
+          "उन्मुखीकरण कार्यक्रम में दी गई सीख को कक्षा में लागू करें|"
+        ]
+      }
+    }
+  },
+  "themes": [
+    {
+      "id": "collab_pedagogy",
+      "labelEn": "Collaborative Learning, Group Work & Activities",
+      "labelHi": "सहयोगात्मक अधिगम, समूह कार्य एवं गतिविधि",
+      "count": 2241,
+      "pct": 18.6,
+      "clssCount": 1995,
+      "doCount": 246,
+      "sample": "सकारात्मक, कक्षा अध्यापन में सहयोग मिलेगा"
+    },
+    {
+      "id": "logistics_refreshment",
+      "labelEn": "Venue, Seating, Drinking Water & Refreshments",
+      "labelHi": "स्थल, बैठक व्यवस्था, जल एवं स्वल्पाहार",
+      "count": 1559,
+      "pct": 13.0,
+      "clssCount": 1352,
+      "doCount": 207,
+      "sample": "Samaj achcha Raha aur behtar tarike Se bhi Kiya Ja sakta tha"
+    },
+    {
+      "id": "facilitator_quality",
+      "labelEn": "Facilitator Prep, Clarity & Training Quality",
+      "labelHi": "सहजकर्ता तैयारी, स्पष्टता एवं गुणवत्ता",
+      "count": 1344,
+      "pct": 11.2,
+      "clssCount": 1015,
+      "doCount": 329,
+      "sample": "आज का प्रशिक्षण बहुत ही बढ़िया रहा है"
+    },
+    {
+      "id": "attendance_monitoring",
+      "labelEn": "Attendance, Strict Compliance & Monitoring",
+      "labelHi": "उपस्थिति, अनिवार्य सहभागिता एवं मॉनिटरिंग",
+      "count": 676,
+      "pct": 5.6,
+      "clssCount": 608,
+      "doCount": 68,
+      "sample": "Mobil se baccho ko vovel  sikhana  sentence ko bna a"
+    },
+    {
+      "id": "timing_schedule",
+      "labelEn": "Session Timing, Schedule & Exam Conflicts",
+      "labelHi": "समय, तिथि एवं परीक्षा टकराव",
+      "count": 627,
+      "pct": 5.2,
+      "clssCount": 478,
+      "doCount": 149,
+      "sample": "कक्षा कक्ष में सहभागिता बढ़ाने एवं पूर्व ज्ञान से नए topic से जोड़ना"
+    },
+    {
+      "id": "subject_specific",
+      "labelEn": "Subject-Wise & Grade-Specific Content",
+      "labelHi": "विषयवार एवं कक्षावार प्रशिक्षण",
+      "count": 308,
+      "pct": 2.6,
+      "clssCount": 268,
+      "doCount": 40,
+      "sample": "छात्र-छात्राओं को समूह से अलग किस प्रकार से अध्यापन कार्य करवाया जाए और उन्हें नई गतिविधि सिखाई जाए कमजोर बच्चों को किस आधारित शिक्षण प्रशिक्षण कार्य करवाया"
+    },
+    {
+      "id": "digital_infra",
+      "labelEn": "Digital Infrastructure, Network & Projector/Video",
+      "labelHi": "प्रोजेक्टर, नेटवर्क एवं वीडियो संसाधन",
+      "count": 176,
+      "pct": 1.5,
+      "clssCount": 148,
+      "doCount": 28,
+      "sample": "सहज कर्ता को प्रोजेक्टर एवं पीपीटी उपलब्ध करवाई जावे ताकि प्रभावी ढंग से वो प्रतिभागी की समझ को विकसित कर सके।"
+    },
+    {
+      "id": "guide_materials",
+      "labelEn": "Facilitator Guide, Printouts & TLM Materials",
+      "labelHi": "मार्गदर्शिका प्रिंट, टीएलएम एवं सामग्री",
+      "count": 142,
+      "pct": 1.2,
+      "clssCount": 106,
+      "doCount": 36,
+      "sample": "सहज कर्ता को प्रोजेक्टर एवं पीपीटी उपलब्ध करवाई जावे ताकि प्रभावी ढंग से वो प्रतिभागी की समझ को विकसित कर सके।"
+    }
+  ]
+}
