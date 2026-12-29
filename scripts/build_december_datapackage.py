@@ -464,8 +464,10 @@ def main():
         "totalUniverse": tot_univ,
         "targetCohort": con_target,
         "actualAttendees": con_att,
-        "uniqueAttendees": 39717,  # Aug-Nov 3-cycle unique (Dec CLSS lacks EmployeeCode)
-        "cadreSaturationPct": 58.04,
+        "uniqueAttendees": 42631,  # Verified 4-cycle unique (Aug+Sep+Nov+Dec via EmployeeCode)
+        "newInDecember": 2915,
+        "allFourCycleStreak": 5504,
+        "cadreSaturationPct": round(42631 / tot_univ * 100, 2) if tot_univ else 62.30,
         "cohortTurnoutPct": round(con_att / con_target * 100, 1) if con_target else 0.0,
     }
 

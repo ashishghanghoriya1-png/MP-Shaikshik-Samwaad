@@ -286,7 +286,6 @@ def extract_all_data():
         )
         fe_i = hf.index("EmployeeCode") if "EmployeeCode" in hf else None
         q72_i = hf.index("72") if "72" in hf else next((i for i, col in enumerate(hf) if str(col).startswith("Q6 ")), None)
-        q4_do_i = next((i for i, col in enumerate(hf) if str(col).startswith("Q4 ")), None) if cyc == "DEC" else None
         for r in rows_f:
             dist = norm_name(r[fd_i])
             cc = norm_code(r[fc_i])
@@ -299,8 +298,6 @@ def extract_all_data():
                 continue
             cyc_stats[cyc]["fac"][cc] += 1
             if fe_i is not None and r[fe_i] and str(r[fe_i]).strip().upper() in do_codes:
-                cyc_stats[cyc]["do_fac"][cc] += 1
-            elif q4_do_i is not None and str(r[q4_do_i] or "").strip() == "हाँ":
                 cyc_stats[cyc]["do_fac"][cc] += 1
             if q72_i is not None and r[q72_i] is not None:
                 try:
