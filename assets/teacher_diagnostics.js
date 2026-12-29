@@ -301,6 +301,7 @@
       const augScore = row[6] !== null ? Number(row[6]) : null;
       const sepScore = row[7] !== null ? Number(row[7]) : null;
       const novScore = (row[16] !== undefined && row[16] !== null) ? Number(row[16]) : null;
+      const decScore = (row[17] !== undefined && row[17] !== null) ? Number(row[17]) : null;
       const overallScore = Number(row[8]);
       const tier = row[9];
       const gaps = row[10] ? row[10].split(',').filter(Boolean) : [];
@@ -313,7 +314,7 @@
       // Trajectory calculation across attended cycles
       let trajectory = 'SINGLE';
       let delta = null;
-      const attendedScores = [augScore, sepScore, novScore].filter(s => s !== null);
+      const attendedScores = [augScore, sepScore, novScore, decScore].filter(s => s !== null);
       if (attendedScores.length >= 2) {
         const firstScore = attendedScores[0];
         const latestScore = attendedScores[attendedScores.length - 1];
@@ -342,6 +343,7 @@
         as: augScore,
         ss: sepScore,
         ns: novScore,
+        ds: decScore,
         sc: overallScore,
         tr: trustScore,
         t: tier,
@@ -631,8 +633,8 @@
     // 4. Prioritize teachers who attended BOTH sessions first, then score or trajectory delta
     filteredTeachers.sort((a, b) => {
       // 1. Multi-cycle sessions priority
-      const aBoth = (a.cy === 'ALL_3' || a.cy === 'BOTH' || a.cy === 'AUG+NOV' || a.cy === 'SEP+NOV') ? 1 : 0;
-      const bBoth = (b.cy === 'ALL_3' || b.cy === 'BOTH' || b.cy === 'AUG+NOV' || b.cy === 'SEP+NOV') ? 1 : 0;
+      const aBoth = (a.cy && a.cy !== 'AUG' && a.cy !== 'SEP' && a.cy !== 'NOV' && a.cy !== 'DEC') ? 1 : 0;
+      const bBoth = (b.cy && b.cy !== 'AUG' && b.cy !== 'SEP' && b.cy !== 'NOV' && b.cy !== 'DEC') ? 1 : 0;
       if (aBoth !== bBoth) {
         return bBoth - aBoth; // BOTH comes first
       }
